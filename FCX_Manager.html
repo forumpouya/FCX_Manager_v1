@@ -770,7 +770,7 @@ input,button,select,textarea{font-family:inherit}
 #stadiumPreview .bigScreen{font-size:clamp(9px,1.3vw,12px)}
 
 /* ===== v13 ===== */
-.trainRow{grid-template-columns:1fr!important}
+.trainRow{grid-template-columns:minmax(0,1fr)}
 .ringRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:2px 0 4px}
 .ringItem{text-align:center;font-size:10.5px;color:var(--muted);line-height:1.25;min-width:0}
 .ring{position:relative;width:100%;max-width:58px;aspect-ratio:1/1;margin:0 auto 4px}
@@ -788,7 +788,8 @@ input,button,select,textarea{font-family:inherit}
 .tGroup{display:inline-flex;align-items:center;flex-shrink:0}
 .tItem{font-size:12.5px;color:#dbe7df;padding:0 22px;border-left:1px solid var(--line)}
 .tItem:first-child{border-left:0}
-@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* RTL marquee: slide right by one of the two identical news groups. */
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(50%)}}
 
 /* faces without a photo */
 .mysteryFace{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:inherit}
@@ -811,6 +812,48 @@ input,button,select,textarea{font-family:inherit}
 
 /* market background: pattern (no photo) */
 #sec-transfers.marketPage .card{background:rgba(6,16,24,.86)}
+
+/* ===== v14: dashboard & team-status layout cleanup ===== */
+/* News ticker text is intentionally unwrapped; bound its intrinsic width so it
+   can never stretch the grid track and squeeze the next-match card. */
+#sec-dashboard .gridHome{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:stretch;margin-bottom:18px}
+#sec-dashboard .gridHome>*,#sec-dashboard .dashStats>*,#sec-dashboard .dashTrain>*{min-width:0}
+#sec-dashboard .dashSide{display:flex;flex-direction:column;gap:14px;min-width:0}
+#sec-dashboard .statusCard{flex:1;display:flex;flex-direction:column;justify-content:center;padding:16px 18px;min-width:0}
+#sec-dashboard .statusCard h3{margin-bottom:12px;font-size:16px}
+#sec-dashboard .newsCard{flex:0 0 auto;padding:12px 16px;margin-top:0;min-width:0}
+#sec-dashboard .newsCard h3{margin-bottom:8px;font-size:14px}
+#sec-dashboard .tickerWrap{position:relative;width:100%;max-width:100%;min-width:0;overflow:hidden;white-space:nowrap;direction:rtl}
+#sec-dashboard .tickerTrack{display:inline-flex;align-items:center;width:max-content;min-width:0}
+#sec-dashboard .tGroup{flex-shrink:0}
+#sec-dashboard .tItem{padding:0 16px;font-size:12.5px;white-space:nowrap}
+
+/* Fixed five-ring row for team status, with readable labels at every width. */
+#sec-dashboard .ringRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;margin:2px 0 0}
+#sec-dashboard .ringItem{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center;font-size:11px;line-height:1.3;color:var(--muted)}
+#sec-dashboard .ringItem span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+#sec-dashboard .ring{position:relative;width:100%;max-width:58px;aspect-ratio:1/1;margin:0}
+#sec-dashboard .ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block;overflow:visible}
+#sec-dashboard .rBg{fill:none;stroke:rgba(255,255,255,.10);stroke-width:3.6}
+#sec-dashboard .rFg{fill:none;stroke:var(--rc);stroke-width:3.6;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--rc));transition:stroke-dasharray .6s ease}
+#sec-dashboard .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(11px,1.1vw,15px);font-weight:900;direction:ltr;color:var(--text)}
+#sec-dashboard .statusFoot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:1.8;color:var(--muted);text-align:center}
+#sec-dashboard .statusFoot b{color:var(--gold2)}
+
+/* Balanced dashboard widgets and compact training/finance grids. */
+#sec-dashboard .dashStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px;align-items:start}
+#sec-dashboard .trainingVisual{display:block;width:100%;height:150px;object-fit:cover;border-radius:14px;margin-bottom:16px}
+#sec-dashboard .trainGrid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#sec-dashboard .infoGrid{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}
+@media(max-width:1180px){#sec-dashboard .gridHome{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){#sec-dashboard .dashStats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+  #sec-dashboard .ringRow{gap:4px}
+  #sec-dashboard .ring{max-width:46px}
+  #sec-dashboard .ringItem{font-size:10px;gap:3px}
+  #sec-dashboard .ring b{font-size:12px}
+  #sec-dashboard .trainingVisual{height:120px}
+}
 </style>
 </head>
 <body>
@@ -910,7 +953,7 @@ input,button,select,textarea{font-family:inherit}
     <section id="sec-dashboard" class="page active">
       <div class="gridHome">
         <div id="nextMatchCard"></div>
-        <div>
+        <div class="dashSide">
           <div class="card statusCard">
             <h3>❤️ وضعیت تیم</h3>
             <div id="statusBars"></div>
@@ -921,13 +964,13 @@ input,button,select,textarea{font-family:inherit}
           </div>
         </div>
       </div>
-      <div class="grid2" style="margin-bottom:18px">
+      <div class="grid2 dashStats">
         <div class="card"><h3>🏆 جدول لیگ (خلاصه)</h3><div id="miniTable"></div></div>
         <div class="card"><h3>⚽ آقای گل‌های لیگ</h3><div id="scorerList"></div></div>
-        <div class="card" style="margin-top:14px"><h3>🎯 آقای پاس گل‌های لیگ</h3><div id="assistList"></div></div>
-        <div class="card" style="margin-top:14px"><h3>🧤 بهترین دروازه‌بان‌ها (کلین‌شیت)</h3><div id="cleanList"></div></div>
+        <div class="card"><h3>🎯 آقای پاس گل‌های لیگ</h3><div id="assistList"></div></div>
+        <div class="card"><h3>🧤 بهترین دروازه‌بان‌ها (کلین‌شیت)</h3><div id="cleanList"></div></div>
       </div>
-      <div class="grid2 trainRow">
+      <div class="grid2 trainRow dashTrain">
         <div class="card">
           <img class="trainingVisual" src="assets/images/training-ground.jpg" alt="تمرین فوتبال در زمین چمن" loading="lazy" width="720" height="405"><h3>🏋️ تمرین این هفته</h3>
           <div class="trainGrid">
@@ -1739,7 +1782,7 @@ function openCupMatch(){
 function currentFixture(){
  return S.fixtures.find(f=>f.round===S.week&&(f.home===S.myTeamId||f.away===S.myTeamId));
 }
-function ringGauge(label,val,color){const v=Math.round(clamp(val,0,100));return `<div class="ringItem"><div class="ring" style="--rc:${color}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rBg" cx="18" cy="18" r="15.5"/><circle class="rFg" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="${v} 100"/></svg><b>${fa(v)}</b></div><span>${label}</span></div>`}
+function ringGauge(label,val,color){const v=Math.round(clamp(val,0,100));return `<div class="ringItem" aria-label="${label}: ${fa(v)}"><div class="ring" style="--rc:${color}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rBg" cx="18" cy="18" r="15.5"/><circle class="rFg" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="${v} 100"/></svg><b>${fa(v)}</b></div><span>${label}</span></div>`}
 function renderDashboard(){
  const me=myTeam();
  const fx=currentFixture();
@@ -1784,7 +1827,7 @@ function renderDashboard(){
  }
  const st=teamStrengths(me,S.tactic,true);
  const ringRow=[ringGauge('قدرت حمله',st.att,'#ff7a59'),ringGauge('خط میانی',st.mid,'#4da3ff'),ringGauge('قدرت دفاع',st.def,'#f5c542'),ringGauge('روحیه',st.morale,'#ff5fa2'),ringGauge('آمادگی',st.fitness,'#2ee57a')].join('');
- $('statusBars').innerHTML=`<div class="ringRow">${ringRow}</div><p class="muted" style="font-size:12px;line-height:1.8;margin-top:2px">سیستم فعلی: <b class="gold">${fa(S.tactic)}</b> ـ ${FORMATIONS[S.tactic].label}${S.streak>=2?` ـ 🔥 ${fa(S.streak)} برد پیاپی`:''}</p>`;
+ $('statusBars').innerHTML=`<div class="ringRow">${ringRow}</div><div class="statusFoot">قدرت کلی: <b>${fa(Math.round(st.ovr))}</b> · سیستم فعلی: <b>${fa(S.tactic)}</b> (${FORMATIONS[S.tactic].label})${S.streak>=2?` · 🔥 ${fa(S.streak)} برد پیاپی`:''}</div>`;
  // mini table
  const tbl=sortedTable();
  $('miniTable').innerHTML=`<table><tr><th>#</th><th style="text-align:right">تیم</th><th>بازی</th><th>برد</th><th>امتیاز</th></tr>${
