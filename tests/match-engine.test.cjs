@@ -136,7 +136,7 @@ test('home and away scores bind to separate RTL team-aligned elements',()=>{
  }
 });
 test('all management sections include a local photographic header',()=>{
- for(const id of ['squad','formation','career','shop','league']){
+ for(const id of ['squad','formation','career','shop']){
   const section=html.slice(html.indexOf(`id="sec-${id}"`)).split('</section>')[0];
   const image=section.match(/class="sectionVisual[^]*?<img src="([^"]+)"/);
   assert.ok(image,`${id} needs its own photographic header`);

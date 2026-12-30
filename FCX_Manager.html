@@ -616,7 +616,6 @@ input,button,select,textarea{font-family:inherit}
 .ppGoal{position:absolute;top:50%;transform:translateY(-50%);width:8px;height:20%;background:repeating-linear-gradient(0deg,rgba(255,255,255,.85) 0 2px,rgba(255,255,255,.15) 2px 6px);border:2px solid #fff;border-radius:3px;z-index:3}
 .ppGoal.gl{left:7px}.ppGoal.gr{right:7px}
 .ppScreen{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:#050505;border:1px solid var(--gold);border-radius:6px;color:#ffe08a;font-weight:bold;padding:1px 10px;font-size:10px;z-index:5;white-space:nowrap;display:none}
-.noPhoto .photoPh{position:absolute;right:2px;bottom:2px;font-size:11px;line-height:1;background:rgba(0,0,0,.6);border:1px solid var(--line);border-radius:50%;width:19px;height:19px;display:flex;align-items:center;justify-content:center;z-index:4}
 .stadiumNote{font-size:12.5px;color:var(--muted);line-height:1.9;margin-top:10px}
 .stadiumNote b{color:var(--gold2)}
 
@@ -706,7 +705,7 @@ input,button,select,textarea{font-family:inherit}
 .dropHot{outline:3px solid var(--gold);box-shadow:0 0 0 6px rgba(245,197,66,.35)!important}
 
 /* transfers market with club photo background */
-#sec-transfers.marketPage{position:relative;border-radius:20px;padding:18px;border:1px solid #8bb3b92d;background:linear-gradient(90deg,rgba(4,12,18,.78) 0%,rgba(4,12,18,.42) 55%,rgba(4,12,18,.68) 100%),url('assets/images/transfer-market-bg.jpg') center/cover no-repeat}
+#sec-transfers.marketPage{position:relative;border-radius:20px;padding:18px;border:1px solid #8bb3b92d;background:linear-gradient(180deg,rgba(7,21,32,.55),rgba(10,28,39,.9)),url('assets/images/transfer-market-bg.jpg') center/cover no-repeat;background-color:#0a1c27}
 #sec-transfers.marketPage .card{background:rgba(6,16,24,.84);backdrop-filter:blur(3px)}
 
 /* ===== v11 ===== */
@@ -769,6 +768,49 @@ input,button,select,textarea{font-family:inherit}
 #stadiumPreview.stadiumFrame{width:100%!important;max-width:940px;padding:0!important;margin-inline:auto;border-radius:14px}
 #stadiumPreview .stadiumCaption{font-size:clamp(7px,1.1vw,10px)}
 #stadiumPreview .bigScreen{font-size:clamp(9px,1.3vw,12px)}
+
+/* ===== v13 ===== */
+.trainRow{grid-template-columns:1fr!important}
+.ringRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:2px 0 4px}
+.ringItem{text-align:center;font-size:11px;color:var(--muted);line-height:1.3}
+.ring{position:relative;width:70px;height:70px;margin:0 auto 5px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.rBg{fill:none;stroke:rgba(255,255,255,.09);stroke-width:3.6}
+.rFg{fill:none;stroke:var(--rc);stroke-width:3.6;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--rc))}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;direction:ltr}
+.statusCard{padding:14px 16px}
+.statusCard h3{margin-bottom:8px}
+.newsCard{padding:12px 16px;margin-top:12px}
+.newsCard h3{margin-bottom:6px;font-size:14px}
+.tickerWrap{overflow:hidden;white-space:nowrap;direction:rtl;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tickerTrack{display:inline-flex;animation:tickerMove 40s linear infinite;will-change:transform}
+.tickerWrap:hover .tickerTrack{animation-play-state:paused}
+.tGroup{display:inline-flex;align-items:center;flex-shrink:0}
+.tItem{font-size:12.5px;color:#dbe7df;padding:0 22px;border-left:1px solid var(--line)}
+.tItem:first-child{border-left:0}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* faces without a photo */
+.mysteryFace{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:inherit}
+.mysteryFace svg{width:100%;height:100%;display:block}
+
+/* formation page */
+#tacticBtns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tacCard{display:flex;flex-direction:column;gap:6px;width:136px;padding:8px 8px 9px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:#fff;cursor:pointer;text-align:center;transition:transform .18s,border-color .18s,box-shadow .18s}
+.tacCard:hover{transform:translateY(-2px);border-color:rgba(245,197,66,.6)}
+.tacCard.on{border-color:var(--gold);background:rgba(245,197,66,.1);box-shadow:0 0 0 2px rgba(245,197,66,.25)}
+.tacCard b{font-size:16px;direction:ltr;letter-spacing:.5px}
+.tacCard small{font-size:10.5px;color:var(--muted);line-height:1.4}
+.miniPitch{position:relative;display:block;width:100%;aspect-ratio:5/3;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:repeating-linear-gradient(90deg,#1f8a52 0 14px,#197444 14px 28px)}
+.miniPitch::before{content:'';position:absolute;inset:6px;border:1px solid rgba(255,255,255,.35);border-radius:3px}
+.miniPitch::after{content:'';position:absolute;left:50%;top:6px;bottom:6px;width:0;border-left:1px solid rgba(255,255,255,.3)}
+.miniPitch i{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #0007;z-index:1}
+.tacCard.on .miniPitch i{background:var(--gold)}
+#pitchEl.pitch{aspect-ratio:5/4!important;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08)}
+@media(max-width:700px){#pitchEl.pitch{aspect-ratio:4/5!important}#pitchEl .token{transform:translate(-50%,-50%) scale(.78)}}
+
+/* market background: pattern (no photo) */
+#sec-transfers.marketPage .card{background:rgba(6,16,24,.86)}
 </style>
 </head>
 <body>
@@ -868,9 +910,15 @@ input,button,select,textarea{font-family:inherit}
     <section id="sec-dashboard" class="page active">
       <div class="gridHome">
         <div id="nextMatchCard"></div>
-        <div class="card">
-          <h3>❤️ وضعیت تیم</h3>
-          <div id="statusBars"></div>
+        <div>
+          <div class="card statusCard">
+            <h3>❤️ وضعیت تیم</h3>
+            <div id="statusBars"></div>
+          </div>
+          <div class="card newsCard">
+            <h3>📰 اخبار باشگاه و لیگ</h3>
+            <div class="tickerWrap"><div id="newsList" class="tickerTrack"></div></div>
+          </div>
         </div>
       </div>
       <div class="grid2" style="margin-bottom:18px">
@@ -879,7 +927,7 @@ input,button,select,textarea{font-family:inherit}
         <div class="card" style="margin-top:14px"><h3>🎯 آقای پاس گل‌های لیگ</h3><div id="assistList"></div></div>
         <div class="card" style="margin-top:14px"><h3>🧤 بهترین دروازه‌بان‌ها (کلین‌شیت)</h3><div id="cleanList"></div></div>
       </div>
-      <div class="grid2">
+      <div class="grid2 trainRow">
         <div class="card">
           <img class="trainingVisual" src="assets/images/training-ground.jpg" alt="تمرین فوتبال در زمین چمن" loading="lazy" width="720" height="405"><h3>🏋️ تمرین این هفته</h3>
           <div class="trainGrid">
@@ -892,7 +940,6 @@ input,button,select,textarea{font-family:inherit}
           <div id="packArea" style="margin-top:10px"></div>
           <div id="financeCard" style="margin-top:6px"></div>
         </div>
-        <div class="card"><h3>📰 اخبار باشگاه و لیگ</h3><div id="newsList"></div></div>
       </div>
     </section>
 
@@ -938,7 +985,6 @@ input,button,select,textarea{font-family:inherit}
 
     <!-- CAREER -->
     <section id="sec-career" class="page">
-      <div class="sectionVisual trophyVisual"><img src="assets/images/club-trophy.jpg" alt="جام قهرمانی و تجهیزات باشگاه در دفتر مدیریت" loading="lazy" width="1440" height="900"><div><span class="eyebrow">BUILD A LEGACY</span><h3>جای تو در تالار افتخارات</h3><p>مسیر مربیگری، دستاوردها و جام‌هایی که داستان تو را می‌نویسند.</p></div><span class="visualTag">CAREER / HONOURS</span></div>
       <div class="card"><h3>👤 کارنامهٔ مربیگری</h3><div id="careerInfo"></div></div>
       <div class="card" style="margin-top:16px"><h3>🏅 افتخارات و دستاوردها</h3><div id="achieveList"></div></div>
       <div class="card" style="margin-top:16px"><h3>🗂️ تاریخچهٔ جام‌ها و فصل‌ها</h3><div id="careerHistory"></div></div>
@@ -1225,17 +1271,11 @@ const FORMATIONS={
  '4-1-4-1':{def:4,mid:5,fwd:1,label:'کنترل و ضدحمله'},
  '5-4-1':{def:5,mid:4,fwd:1,label:'فوق دفاعی'}
 };
-const COORDS={
- '4-3-3':[[50,90],[16,72],[38,76],[62,76],[84,72],[28,52],[50,57],[72,52],[20,26],[50,17],[80,26]],
- '4-4-2':[[50,90],[16,72],[38,76],[62,76],[84,72],[14,48],[38,54],[62,54],[86,48],[32,20],[68,20]],
- '4-2-3-1':[[50,90],[16,72],[38,76],[62,76],[84,72],[20,38],[50,33],[80,38],[50,14],[34,58],[66,58]],
- '3-5-2':[[50,90],[24,74],[50,78],[76,74],[12,50],[32,56],[50,60],[68,56],[88,50],[32,20],[68,20]],
- '5-3-2':[[50,90],[10,68],[30,75],[50,78],[70,75],[90,68],[30,52],[50,57],[70,52],[32,20],[68,20]],
- '3-4-3':[[50,90],[25,74],[50,79],[75,74],[15,50],[38,56],[62,56],[85,50],[20,26],[50,17],[80,26]],
- '4-1-4-1':[[50,90],[16,72],[38,76],[62,76],[84,72],[50,62],[15,44],[38,40],[62,40],[85,44],[50,16]],
- '5-4-1':[[50,90],[10,68],[30,75],[50,78],[70,75],[90,68],[14,48],[38,54],[62,54],[86,48],[50,16]]
-};
-COORDS['4-2-3-1']=[[50,90],[16,72],[38,76],[62,76],[84,72],[34,58],[66,58],[20,38],[50,33],[80,38],[50,14]];
+/* Lines per formation: [players, depth]. Coordinates are generated so every system is evenly spaced. */
+const FORM_LINES={'4-3-3':[[4,74],[3,52],[3,22]],'4-4-2':[[4,74],[4,52],[2,20]],'4-2-3-1':[[4,74],[2,58],[3,36],[1,14]],'3-5-2':[[3,74],[5,52],[2,20]],'5-3-2':[[5,74],[3,52],[2,20]],'3-4-3':[[3,74],[4,52],[3,20]],'4-1-4-1':[[4,74],[1,60],[4,38],[1,14]],'5-4-1':[[5,74],[4,50],[1,18]]};
+const LINE_GAP={1:0,2:36,3:26,4:22,5:20};
+function buildCoords(f){const out=[[50,90]];for(const [n,dp] of FORM_LINES[f]){for(let i=0;i<n;i++)out.push([+(50+(i-(n-1)/2)*LINE_GAP[n]).toFixed(1),dp])}return out}
+const COORDS={};for(const f of Object.keys(FORMATIONS))COORDS[f]=buildCoords(f);
 function makeStats(pos,rating,R){
  const j=()=>rnd(-4,4);
  let s;
@@ -1350,9 +1390,8 @@ function faceSVG(p,team){
  </svg>`;
 }
 function faceHTML(p,team){
- const svg=faceSVG(p,team);
- if(!p.photo) return `<span class="faceWrap noPhoto">${svg}<span class="photoPh" title="عکس این بازیکن موجود نیست">📷</span></span>`;
- return `<span class="faceWrap">${svg}<img class="realPhoto" src="${p.photo}" alt="${p.name}" loading="lazy" onerror="this.remove()"></span>`;
+ if(!p.photo) return `<span class="faceWrap mysteryFace"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#1d2a37"/><circle cx="50" cy="38" r="17" fill="#2e4054"/><path d="M16 100 C18 70 33 60 50 60 C67 60 82 70 84 100 Z" fill="#2e4054"/><text x="50" y="66" text-anchor="middle" font-size="54" font-weight="900" font-family="Tahoma,Arial,sans-serif" fill="rgba(255,255,255,.9)">?</text></svg></span>`;
+ return `<span class="faceWrap">${faceSVG(p,team)}<img class="realPhoto" src="${p.photo}" alt="${p.name}" loading="lazy" onerror="this.remove()"></span>`;
 }
 function tierClass(r){return r>=90?'tierIcon':r>=85?'tierElite':r>=80?'tierGold':r>=72?'tierSilver':'tierBronze'}
 const TIER_NAME={tierIcon:'ICON',tierElite:'ELITE',tierGold:'GOLD',tierSilver:'SILVER',tierBronze:'BRONZE'};
@@ -1700,6 +1739,7 @@ function openCupMatch(){
 function currentFixture(){
  return S.fixtures.find(f=>f.round===S.week&&(f.home===S.myTeamId||f.away===S.myTeamId));
 }
+function ringGauge(label,val,color){const v=Math.round(clamp(val,0,100));return `<div class="ringItem"><div class="ring" style="--rc:${color}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rBg" cx="18" cy="18" r="15.5"/><circle class="rFg" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="${v} 100"/></svg><b>${fa(v)}</b></div><span>${label}</span></div>`}
 function renderDashboard(){
  const me=myTeam();
  const fx=currentFixture();
@@ -1743,10 +1783,8 @@ function renderDashboard(){
    </div>`;
  }
  const st=teamStrengths(me,S.tactic,true);
- $('statusBars').innerHTML=
-   barRow('🎯 قدرت حمله',st.att)+barRow('⚙️ خط میانی',st.mid,'blueFill')+barRow('🛡️ قدرت دفاع',st.def,'goldFill')+
-   barRow('❤️ روحیهٔ تیم',st.morale,'redFill')+barRow('🔋 آمادگی جسمی',st.fitness)+
-   `<p class="muted" style="font-size:12.5px;line-height:1.9;margin-top:6px">سیستم فعلی: <b class="gold">${fa(S.tactic)}</b> ـ ${FORMATIONS[S.tactic].label}${S.streak>=2?`<br>🔥 ${fa(S.streak)} برد پیاپی! تیم روی فرم عالیه.`:''}</p>`;
+ const ringRow=[ringGauge('قدرت حمله',st.att,'#ff7a59'),ringGauge('خط میانی',st.mid,'#4da3ff'),ringGauge('قدرت دفاع',st.def,'#f5c542'),ringGauge('روحیه',st.morale,'#ff5fa2'),ringGauge('آمادگی',st.fitness,'#2ee57a')].join('');
+ $('statusBars').innerHTML=`<div class="ringRow">${ringRow}</div><p class="muted" style="font-size:12px;line-height:1.8;margin-top:2px">سیستم فعلی: <b class="gold">${fa(S.tactic)}</b> ـ ${FORMATIONS[S.tactic].label}${S.streak>=2?` ـ 🔥 ${fa(S.streak)} برد پیاپی`:''}</p>`;
  // mini table
  const tbl=sortedTable();
  $('miniTable').innerHTML=`<table><tr><th>#</th><th style="text-align:right">تیم</th><th>بازی</th><th>برد</th><th>امتیاز</th></tr>${
@@ -1767,7 +1805,7 @@ function renderDashboard(){
  const _cl=allKeepers().slice(0,8);
  const _ce=$('cleanList');if(_ce)_ce.innerHTML=_cl.length?_cl.map(({p,t},i)=>`<div class="scorerRow" style="cursor:pointer" onclick="openPlayer(${t.id},${p.id})"><b class="gold" style="width:26px;text-align:center">${fa(i+1)}</b><div class="mFace" style="width:44px;height:44px">${faceHTML(p,t)}</div><div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:14px">${p.name}</div><div class="muted" style="font-size:12px">${t.name}</div></div><b style="color:var(--green)">🧤 ${fa(p.clean||0)}</b></div>`).join(''):'<p class="muted" style="font-size:14px;line-height:2">هنوز هیچ دروازه‌بانی کلین‌شیت نکرده!</p>';
  // news
- $('newsList').innerHTML=S.news.slice(0,9).map(n=>`<div class="newsItem">${n.txt}</div>`).join('')||'<p class="muted">خبری نیست.</p>';
+ {const items=S.news.slice(0,10).map(n=>`<span class="tItem">${n.txt}</span>`).join('');$('newsList').innerHTML=items?`<span class="tGroup">${items}</span><span class="tGroup" aria-hidden="true">${items}</span>`:'<span class="muted">خبری نیست.</span>';}
  // pack + finance
  const packUsed=S.packWeek===S.week;
  const trEl=$('trainInfo');if(trEl)trEl.innerHTML=`🏋️ سهمیه تمرین این هفته: <b class="gold">${fa(2-(S.trainingsThisWeek||0))} جلسه</b> باقی مونده | سطح کمپ تمرینی: <b>${fa((S.facilities&&S.facilities.training)||1)}</b> | 🚫 بازیکن محروم: <b>${fa(me.players.filter(p=>p.suspended).length)}</b>`;
@@ -1872,8 +1910,7 @@ function renderSquad(){
 function renderFormation(){
  if(!S)return;
  const me=myTeam();
- $('tacticBtns').innerHTML=Object.keys(FORMATIONS).map(f=>`<button class="tacticBtn ${S.tactic===f?'on':''}" onclick="setTactic('${f}')">${fa(f)}</button>`).join('')+
-   `<span class="muted" style="font-size:13px;align-self:center">${FORMATIONS[S.tactic].label}</span>`;
+ $('tacticBtns').innerHTML=Object.keys(FORMATIONS).map(f=>`<button class="tacCard ${S.tactic===f?'on':''}" onclick="setTactic('${f}')" title="${FORMATIONS[f].label}">${miniPitch(f)}<b>${fa(f)}</b><small>${FORMATIONS[f].label}</small></button>`).join('');
  const xi=bestXI(me,S.tactic);
  const spots=COORDS[S.tactic];
  const pitch=$('pitchEl');
@@ -1966,6 +2003,7 @@ function applySwap(src,t){
  else toast('🔁 بازیکن‌ها جابه‌جا شدند');
  renderAll();
 }
+function miniPitch(f){const dots=COORDS[f].map(([ac,dp])=>`<i style="left:${(6+(90-dp)*1.03).toFixed(1)}%;top:${ac}%"></i>`).join('');return `<span class="miniPitch">${dots}</span>`}
 function setCaptain(v){
  S.captainId=v?+v:null;
  const p=myTeam().players.find(x=>x.id===S.captainId);
