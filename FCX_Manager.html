@@ -759,6 +759,16 @@ input,button,select,textarea{font-family:inherit}
 .goalBig{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;white-space:nowrap;direction:ltr;font-size:clamp(64px,11vw,150px);font-weight:900;letter-spacing:6px;color:#ffe08a;text-shadow:0 0 34px #ffd23fcc,0 8px 0 #7a4b00,0 14px 30px #000a;animation:goalBigPop 1.9s ease-out forwards}
 .goalBig.opp{color:#ffb8a8;text-shadow:0 0 34px #ff6b6bcc,0 8px 0 #5a1010,0 14px 30px #000a}
 @keyframes goalBigPop{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}14%{transform:translate(-50%,-50%) scale(1.14);opacity:1}24%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{transform:translate(-50%,-72%) scale(1);opacity:0}}
+
+/* ===== v12: stadium page preview = match stadium ===== */
+#previewCanvas{display:block;width:100%;height:auto;aspect-ratio:1090/720;border-radius:10px;background:#14321f}
+#stadiumPreview.stadiumFrame{width:min(100%,940px,calc((100svh - 250px)*1.6));margin-inline:auto;padding:0;border:1px solid #9bb5c82e;border-radius:16px;background:#0a151e;box-shadow:0 18px 65px #0007;isolation:isolate}
+#stadiumPreview::before{display:none}.stadiumViewport{width:100%;direction:ltr;overflow:auto;scrollbar-width:thin;position:relative}
+#previewCanvas{width:100%;height:auto;aspect-ratio:16/10;display:block;border-radius:0;background:#10232a;max-width:none}
+#stadiumPreview .bigScreen{top:8px;direction:rtl;display:none;background:#081822e6;border-color:#69d9b64a;color:#b5fce5;font-size:11px;box-shadow:none}
+#stadiumPreview.stadiumFrame{width:100%!important;max-width:940px;padding:0!important;margin-inline:auto;border-radius:14px}
+#stadiumPreview .stadiumCaption{font-size:clamp(7px,1.1vw,10px)}
+#stadiumPreview .bigScreen{font-size:clamp(9px,1.3vw,12px)}
 </style>
 </head>
 <body>
@@ -979,10 +989,10 @@ input,button,select,textarea{font-family:inherit}
         <h3>🏟️ ورزشگاه من</h3>
         <p class="muted" style="font-size:13.5px;line-height:1.9">ورزشگاهت رو اسم‌گذاری کن، تم و طرح زمینش رو عوض کن و با آیتم‌های استادیوم ظرفیت و درآمد بازی‌های خانگی رو ببر بالا. همهٔ این تنظیمات روی تصویر ورزشگاه در پخش زندهٔ بازی‌ها اثر می‌گذارن.</p>
         <div class="stadiumPreviewWrap">
-          <div class="stadiumFrame themeClassic patV crowdHigh netFine" id="stadiumPreview">
-            <div class="flood f1"></div><div class="flood f2"></div><div class="flood f3"></div><div class="flood f4"></div>
-            <div class="ppScreen" id="ppScreen">FCP LIVE</div>
-            <div class="ppPitch" id="ppPitch"><div class="ppGoal gl" id="ppGoalL"></div><div class="ppGoal gr" id="ppGoalR"></div></div>
+          <div class="stadiumFrame" id="stadiumPreview">
+            <div class="stadiumViewport"><canvas id="previewCanvas" width="1600" height="1000" role="img" aria-label="پیش‌نمایش ورزشگاه، همان نمای پخش زنده"></canvas></div>
+            <div class="bigScreen" id="previewBigScreen" style="display:none"></div>
+            <div class="stadiumCaption"><span id="previewAdTop"></span><span id="previewAdBot">FCP LIVE</span></div>
           </div>
         </div>
         <div class="rowFlex" style="margin:13px 0">
@@ -2203,13 +2213,22 @@ function stadiumCapacityOf(team){
  if(S&&team.id===S.myTeamId){const up=(S.stadiumCustom&&S.stadiumCustom.upgrades)||{};STADIUM_ITEMS.forEach(it=>{if(up[it.id])cap+=it.cap||0})}
  return cap;
 }
-function renderStadiumPreview(){
- const pv=$('stadiumPreview');if(!pv||!S)return;
- const sc=S.stadiumCustom||{};const up=sc.upgrades||{};
- pv.className='stadiumFrame theme-'+(sc.theme||'classic')+' '+(sc.pattern||'patV')+' '+(sc.crowd||'crowdHigh')+' '+(sc.netStyle||'netFine')+(sc.pitchCond==='bad'?' pitchBad':'')+(up.led?' hasLED':'')+(up.roof?' hasRoof':'')+(up.hybrid?' hybrid':'');
- if(sc.seat)pv.style.setProperty('--seat',sc.seat);
- const sn=$('ppScreen');if(sn){sn.style.display=up.screen?'block':'none';sn.textContent=(sc.name||stadiumNameOf(myTeam())||'').slice(0,18)}
+function stadiumFrameClass(sc){
+ const up=sc.upgrades||{};
+ return 'stadiumFrame theme-'+(sc.theme||'classic')+' '+(sc.pattern||'patV')+' '+(sc.crowd||'crowdHigh')+' '+(sc.netStyle||'netFine')+(sc.pitchCond==='bad'?' pitchBad':'')+(up.led?' hasLED':'')+(up.roof?' hasRoof':'')+(up.hybrid?' hybrid':'');
 }
+/* Stadium page = the match stadium: same frame, same drawing code, same overlays. */
+function renderStadiumPreview(){
+ const fr=$('stadiumPreview'),cv=$('previewCanvas');if(!fr||!cv||!S)return;
+ const sc=S.stadiumCustom||{};const up=sc.upgrades||{};
+ fr.className=stadiumFrameClass(sc);
+ if(sc.seat)fr.style.setProperty('--seat',sc.seat);
+ const bs=$('previewBigScreen');if(bs){bs.style.display=up.screen?'block':'none';bs.textContent=`🏟️ ${stadiumNameOf(myTeam())} · ${fa(0)} - ${fa(0)}`}
+ const me=myTeam();const txt=sc.boardText||`${me?me.name:''} ـ خانهٔ ${stadiumNameOf(me)}`;
+ const t1=$('previewAdTop'),t2=$('previewAdBot');if(t1)t1.textContent='🪧 '+txt;if(t2)t2.textContent='🪧 '+txt;
+ paintStadium(cv.getContext('2d'),sc);
+}
+stadiumArtwork.addEventListener('load',()=>renderStadiumPreview());
 function renderStadiumCard(){
  const inp=$('stadiumNameInput');if(!inp||!S)return;
  const me=myTeam();
@@ -2252,7 +2271,7 @@ function applyStadiumVisuals(){
  const f=$('stadiumFrame');if(!f||!S)return;
  const sc=S.stadiumCustom||{theme:'classic',upgrades:{}};
  const up=sc.upgrades||{};
- f.className='stadiumFrame theme-'+(sc.theme||'classic')+' '+(sc.pattern||'patV')+' '+(sc.crowd||'crowdHigh')+' '+(sc.netStyle||'netFine')+(sc.pitchCond==='bad'?' pitchBad':'')+(up.led?' hasLED':'')+(up.roof?' hasRoof':'')+(up.hybrid?' hybrid':'');
+ f.className=stadiumFrameClass(sc);
  if(sc.seat)f.style.setProperty('--seat',sc.seat);
  const bs=$('bigScreen');if(bs)bs.style.display=up.screen?'block':'none';
  const me=myTeam();const txt=sc.boardText||`${me?me.name:''} ـ خانهٔ ${stadiumNameOf(me)}`;
@@ -2528,120 +2547,8 @@ const stadiumArtwork=new Image();stadiumArtwork.src='assets/images/stadium-aeria
 
 /* Canvas gameplay supplied in match-engine.html, scoped to one managed fixture.
    Physics, decisions, restarts and half-time run in this engine only. */
-function createMatchEngine(options){
-
-const $=id=>({value:options.controls(id)}),fa=n=>n.toLocaleString('fa-IR'),R=Math.random,H=Math.hypot,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-const NAME=options.names,COL=options.colors;
-const FORM=[[4,34],[22,10],[18,26],[18,42],[22,58],[42,20],[38,34],[42,48],[62,12],[66,34],[62,56]];
 const GOAL_HALF_WIDTH=4.25,GOAL_HEIGHT=2.65;
-let P,B,M;
-const dir=t=>(t^(M.half-1))?-1:1,goalX=t=>dir(t)>0?105:0,dist=(a,b)=>H(a.x-b.x,a.y-b.y),team=t=>P.filter(p=>p.t==t&&!p.off);
-function attributes(p,record){
- p.record=record;p.n=Number.isInteger(+record.num)&&+record.num>0?+record.num:p.i+1;
- const s=record.st||{},skill=k=>cl((s[k]??record.rating??70)/100,.2,.99);
- p.spd=4.8+skill('pac')*3;p.pas=skill('pas');p.sho=skill('sho');p.tac=skill('def');p.dri=skill('dri');
-}
-function init(){P=[];for(let t=0;t<2;t++)options.lineups[t].forEach((record,i)=>{
- const p={t,i,n:i+1,gk:i==0,f:options.formation(t)[i]||FORM[i],x:0,y:0,cd:0,yc:0,off:false,g:0,a:0,r:6};
- attributes(p,record);P.push(p);
- });
- M={half:1,time:0,score:[0,0],poss:[0,0],sh:[0,0],on:[0,0],pa:[0,0],pc:[0,0],cor:[0,0],fl:[0,0],ofs:[0,0],saves:[0,0],xg:[0,0],ev:[],done:false,msg:'',mt:0};kickoff(options.kickoff,true)}
-function log(s){options.onLog(s,Math.min(90,M.time/60|0));M.ev.unshift(`${fa(Math.min(90,M.time/60|0))}' ${s}`);M.ev.length=Math.min(M.ev.length,8)}
-function show(s,d=2){M.msg=s;M.mt=d}
-function home(p,bx,by,atk){if(p.gk)return{x:dir(p.t)>0?3:102,y:cl(34+(by-34)*.2,30,38)};
-const men=p.t?0:+$('men').value;let x=dir(p.t)>0?p.f[0]:105-p.f[0],y=dir(p.t)>0?p.f[1]:68-p.f[1];
-x+=(bx-52.5)*.62+dir(p.t)*((atk?13:-5)+men);y+=(by-y)*(atk?.08:.3);return{x:cl(x,6,99),y:cl(y,3,65)}}
-function reset(){Object.assign(B,{vx:0,vy:0,z:0,vz:0,owner:null,pass:null,shot:null})}
-function kickoff(t,snap){for(const p of P)p.from=null;trail.length=0;B={x:52.5,y:34,z:0,last:null};reset();const k=team(t).at(-2),k2=team(t).at(-1),spot=new Map();
-for(const p of P){const d=dir(p.t);let h=home(p,52.5,34,false);h.x=d>0?Math.min(h.x,50):Math.max(h.x,55);if(p.t!=t&&H(h.x-52.5,h.y-34)<10.5)h.x=52.5-d*11;
-if(p==k)h={x:52.5,y:34};if(p==k2)h={x:52.5-d*1.2,y:37};spot.set(p,h);p.down=0;if(snap)Object.assign(p,h,{vx:0,vy:0})}
-M.dead={t:snap?1:9,type:'setup',p:k,spot}}
-function restart(type,t,x,y){reset();B.x=x;B.y=y;let p=type=='goal'?team(t).find(q=>q.gk):null;
-if(type=='pen')p=team(t).filter(q=>!q.gk).sort((a,b)=>b.sho-a.sho)[0];
-p=p||team(t).filter(q=>!q.gk).sort((a,b)=>dist(a,B)-dist(b,B))[0];B.last=p;M.dead={t:{pen:4,free:3.2,corner:3,goal:2,throw:1.2}[type],type,p};
-const gx=goalX(t),gd=H(gx-x,34-y);if(type=='free'&&gd<30){const ux=(gx-x)/gd,uy=(34-y)/gd;M.dead.wall=new Map(team(1-t).filter(q=>!q.gk).sort((a,b)=>dist(a,B)-dist(b,B)).slice(0,gd<23?5:3).map((q,i,a)=>[q,{x:x+ux*9.15-uy*(i-(a.length-1)/2)*1.4,y:y+uy*9.15+ux*(i-(a.length-1)/2)*1.4}]))}}
-function kick(p,tx,ty,v,z=0){B.owner=null;B.last=p;p.cd=.5;const d=H(tx-B.x,ty-B.y)||1;B.vx=(tx-B.x)/d*v;B.vy=(ty-B.y)/d*v;B.vz=z;B.z=z?.1:0;B.pass=B.shot=null}
-const err=s=>(R()+R()-1)*s;
-function offside(p,q){const d=dir(p.t),xs=team(1-p.t).map(o=>o.x*d).sort((a,b)=>b-a);return q.x*d>Math.max(xs[1]??99,B.x*d,52.5*d)+.5}
-function lane(a,b,t){let m=9;const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1;for(const o of team(t)){const u=cl(((o.x-a.x)*dx+(o.y-a.y)*dy)/l,.1,1);m=Math.min(m,H(a.x+dx*u-o.x,a.y+dy*u-o.y))}return m}
-function pass(p,q,loft,thru=0){const d0=dist(p,q),tt=d0/17,tx=cl(q.x+(q.vx||0)*tt*.7+dir(p.t)*thru,1,104),ty=cl(q.y+(q.vy||0)*tt*.7,1,67),d=H(tx-p.x,ty-p.y),e=(1-p.pas)*d*.08;
-const off=offside(p,q)&&M.dead==null;
-if(loft||d>30){const T=cl(d/19,.8,2.2);kick(p,tx+err(e),ty+err(e),d/T,4.9*T)}else kick(p,tx+err(e),ty+err(e),d*.8+7);
-B.pass={from:p,to:q,off};M.pa[p.t]++}
-function shoot(p,fk){const gx=goalX(p.t),d=H(gx-p.x,34-p.y),ty=34+(R()<.5?-1:1)*R()*3.3+err((1-p.sho)*(8+d*.6));
-kick(p,gx,ty,23+p.sho*9,fk?6.8:R()<.25?R()*(d>18?6:3):0);B.shot=p;M.sh[p.t]++;M.xg[p.t]+=cl((30-d)/55,.03,.65);const on=Math.abs(ty-34)<GOAL_HALF_WIDTH;if(on)M.on[p.t]++;log(`شوت ${NAME[p.t]} (شماره ${fa(p.n)})${on?' در چارچوب':''}`)}
-function decide(p){const d=H(goalX(p.t)-p.x,34-p.y),opp=team(1-p.t),press=Math.min(...opp.map(o=>dist(o,p)));
-if(!p.gk&&d<30&&R()<(d<14?.9:d<21?.6:.2))return shoot(p);
-const direct=p.t?0:+$('sty').value,ad=dir(p.t);
-if(!p.gk&&Math.abs(goalX(p.t)-p.x)<26&&Math.abs(p.y-34)>15&&R()<.45){const m=team(p.t).filter(q=>q!=p&&Math.abs(goalX(p.t)-q.x)<20&&Math.abs(q.y-34)<18);if(m.length){pass(p,m[R()*m.length|0],true);B.pass.cross=true;log(`سانتر ${NAME[p.t]}`);return}}let best=null,bs=-1e9;
-for(const q of team(p.t)){if(q==p||q.gk)continue;const L=dist(p,q);if(L<5||L>(direct?50:34)||offside(p,q)&&R()<.5)continue;
-const open=Math.min(...opp.map(o=>dist(o,q))),s=(q.x-p.x)*dir(p.t)*(direct?.4:.24)+Math.min(open,10)*.6+Math.min(lane(p,q,1-p.t),5)*(L>30?.3:1.3)-L*.05+R()*3;if(s>bs){bs=s;best=q}}
-if(best&&(p.gk||press<4||bs>9.5||R()<.16))pass(p,best,false,(best.x-p.x)*ad>8&&R()<.3+direct*.3?7:0)}
-function move(p,tx,ty,f,dt){const dx=tx-p.x,dy=ty-p.y,d=H(dx,dy),v=p.spd*f*Math.min(1,d/1.5),a=Math.min(1,dt*5);
-p.vx=(p.vx||0)*(1-a)+(d?dx/d*v:0)*a;p.vy=(p.vy||0)*(1-a)+(d?dy/d*v:0)*a;p.x=cl(p.x+p.vx*dt,0,105);p.y=cl(p.y+p.vy*dt,0,68)}
-function players(dt){const o=B.owner,dead=M.dead,pt=o?o.t:B.last?.t??0;
-const fx=cl(B.x+B.vx*.5,0,105),fy=cl(B.y+B.vy*.5,0,68);
-const chase=[0,1].map(t=>team(t).filter(p=>!p.gk).sort((a,b)=>H(a.x-fx,a.y-fy)-H(b.x-fx,b.y-fy)).slice(0,o&&o.t!=t&&t==0?+$('prs').value:1));
-for(const p of team(0).concat(team(1))){p.cd-=dt;if(p.down>0){p.down-=dt;p.vx=p.vy=0;continue}
-if(dead?.type=='setup'){const q=dead.spot.get(p);move(p,q.x,q.y,1.9,dt);continue}
-if(dead&&p==dead.p){if(dead.type!='cele')move(p,B.x,B.y,1.8,dt);continue}let h=home(p,B.x,B.y,pt==p.t),f=.7,d=dir(p.t);
-if(dead){if(dead.type=='corner'&&!p.gk&&p.i>2)h={x:goalX(dead.p.t)-dir(dead.p.t)*(5+p.i%5*2),y:25+p.i*7%19};
-f=1.5;const gx=goalX(dead.p.t),ad=dir(dead.p.t);
-if(dead.type=='pen'){h=p.gk?(p.t==dead.p.t?h:{x:gx-ad*.4,y:34}):{x:gx-ad*(21+p.t*2.5),y:14+p.i*4}}
-if(dead.type=='cele'&&p.t==dead.s.t)h={x:dead.s.x+p.i%4-2,y:dead.s.y+p.i%3-1};
-else if(dead.wall?.has(p))h=dead.wall.get(p);
-else if(dead.type!='pen'&&p.t!=dead.p.t&&H(h.x-B.x,h.y-B.y)<9)h.x=cl(B.x-d*10,1,104)}
-else if(p==o){const near=team(1-p.t).sort((a,b)=>dist(a,p)-dist(b,p))[0];let ay=34-p.y;if(near&&dist(near,p)<6&&(near.x-p.x)*d>0)ay=(p.y-near.y)*9;h={x:p.gk?p.x:p.x+d*10,y:cl(p.y+cl(ay,-8,8),2,66)};f=.78}
-else if(p.gk){const inbox=Math.abs(B.x-goalX(1-p.t))<15&&Math.abs(B.y-34)<18;
-if(B.shot&&B.shot.t!=p.t&&B.vx){const ty=B.y+B.vy*(p.x-B.x)/B.vx;h={x:p.x,y:cl(ty,29,39)};f=.65+p.tac*.25}else if(inbox&&(!o||o.t!=p.t&&dist(o,B)<9)){h={x:fx,y:fy};f=.9}}
-else if(B.pass?.to==p){h={x:fx,y:fy};f=1}
-else if(chase[p.t].includes(p)&&(!o||o.t!=p.t)){h={x:fx,y:fy};f=1}
-else if(pt==p.t&&p.i>7)h.x=cl(h.x+d*(5+8*Math.sin(M.time/90+p.i)),4,101);
-move(p,h.x,h.y,f,dt)}}
-function foul(a,v){M.fl[a.t]++;v.down=1.6;M.card=null;const box=Math.abs(v.x-goalX(v.t))<16.5&&Math.abs(v.y-34)<20;
-if(R()<.18){M.card='#ffd400';if(++a.yc==2){a.off=true;M.card='#e11';options.onCard(a,'red');log(`🟥 اخراج شماره ${fa(a.n)} ${NAME[a.t]}`)}else {options.onCard(a,'yellow');log(`🟨 کارت زرد شماره ${fa(a.n)} ${NAME[a.t]}`)}}
-if(box){log('پنالتی!');show('پنالتی!',3);restart('pen',v.t,goalX(v.t)-dir(v.t)*11,34)}else{log(`خطا روی ${NAME[v.t]} (شماره ${fa(v.n)})`);show('خطا — ضربه آزاد',2);restart('free',v.t,v.x,v.y)}}
-function ball(dt){const o=B.owner;
-if(o){B.x=cl(o.x+dir(o.t)*.8,0,105);B.y=o.y;B.z=0;M.poss[o.t]+=dt;
-for(const q of team(1-o.t))if(!q.gk&&q.cd<=0&&dist(q,o)<1.5){q.cd=1;const r=R();if(r<.12+q.tac*.3-o.dri*.12){o.cd=.8;B.owner=q;B.last=q;q.from=null;return}if(r>.89)return foul(q,o)}
-if(o.cd<=0){o.cd=.25;decide(o)}return}
-B.x+=B.vx*dt;B.y+=B.vy*dt;
-if(B.z>0||B.vz>0){B.vz-=9.8*dt;B.z+=B.vz*dt;if(B.z<=0){B.z=0;B.vz=B.vz<-4?-B.vz*.4:0;B.vx*=.7;B.vy*=.7}}else{const k=Math.exp(-.8*dt);B.vx*=k;B.vy*=k}
-const v=H(B.vx,B.vy);
-for(const p of team(0).concat(team(1)).sort((a,b)=>dist(a,B)-dist(b,B))){const gk=p.gk&&Math.abs(B.x-goalX(1-p.t))<16.5&&Math.abs(B.y-34)<20;
-if(p.cd>0||dist(p,B)>(gk?1.9:B.pass?.to==p?1.5:1)||B.z>(gk?2.5:1.8))continue;
-if(B.pass?.off&&p==B.pass.to){M.ofs[p.t]++;log(`آفساید ${NAME[p.t]}`);return restart('free',1-p.t,p.x,p.y)}
-const shot=B.shot&&B.shot.t!=p.t;p.cd=.35;
-if(v>15&&R()<(shot?gk?.3-p.tac*.15:.6:.35)){if(!shot){B.vx*=.6;B.vy+=err(8);B.last=p}continue}
-if(shot&&R()<(gk?.45:Math.abs(p.x-goalX(1-p.t))<20?.35:0)){const e=goalX(1-p.t),a=1-p.t;M.cor[a]++;if(gk)M.saves[p.t]++;log(gk?'🧤 مهار دروازه‌بان؛ کرنر':'دفع مدافع؛ کرنر');return restart('corner',a,e?104.7:.3,p.y<34?.3:67.7)}if(gk&&shot){M.saves[p.t]++;log(`🧤 مهار دروازه‌بان ${NAME[p.t]}`);if(v>24&&R()<.55){B.vx*=.12;B.vy=(B.y<34?-1:1)*(16+R()*6);B.shot=null;B.last=p;return}}
-else if(shot&&v>15){B.vx*=R()<.5?-.25:.3;B.vy+=err(24);B.shot=null;B.last=p;log('مدافع شوت را دفع کرد');return}
-if(B.pass&&B.pass.from.t==p.t&&B.pass.from!=p){M.pc[p.t]++;p.from=B.pass.from}else if(B.last?.t!=p.t)p.from=null;
-const head=B.pass?.cross&&B.pass.to==p&&Math.abs(goalX(p.t)-p.x)<17;B.owner=B.last=p;B.pass=B.shot=null;if(head){log('ضربه سر!');return shoot(p)}B.vx=B.vy=B.vz=B.z=0;p.cd=p.gk?1.2:.3;return}
-const lt=B.last?.t??0;
-if(B.y<0||B.y>68)return restart('throw',1-lt,cl(B.x,1,104),cl(B.y,.3,67.7));
-if(B.x<0||B.x>105){const att=goalX(0)==(B.x<0?0:105)?0:1,def=1-att,off=Math.abs(B.y-34);
-if(Math.abs(off-GOAL_HALF_WIDTH)<.3&&B.z<2.6){log('توپ به تیر دروازه خورد!');show('تیرک!');B.x=cl(B.x,.2,104.8);B.vx*=-.5;B.vy+=err(8);B.shot=null;return}
-if(off<GOAL_HALF_WIDTH&&B.z<GOAL_HEIGHT){M.score[att]++;const s=B.last,own=s.t!=att;if(!own){s.g++;if(s.from)s.from.a++}options.onGoal(att,s,own?null:s.from,own,M.time);
-log(`⚽ گل ${NAME[att]} — شماره ${fa(s.n)}${own?' (گل به خودی)':s.from?`، پاس گل ${fa(s.from.n)}`:''}`);show('گل!!!',3);B.vx=B.vy=0;M.dead={t:3.5,type:'cele',p:s,s,next:def};return}
-if(lt==def){M.cor[att]++;log(`کرنر ${NAME[att]}`);return restart('corner',att,B.x<0?.3:104.7,B.y<34?.3:67.7)}
-return restart('goal',def,dir(def)>0?5.5:99.5,34)}}
-function step(dt){if(M.done)return;M.mt-=dt;const d=M.dead;
-if(d){d.t-=dt;players(dt);
-if(d.type=='half'){if(d.t>0)return;M.half=2;show('نیمه دوم — تعویض زمین',3);return kickoff(1-options.kickoff)}
-if(d.type=='setup'){const ready=P.every(p=>p.off||H(p.x-d.spot.get(p).x,p.y-d.spot.get(p).y)<.6);if(d.t>0&&(!ready||d.t>8))return;for(const p of P)if(!p.off)Object.assign(p,d.spot.get(p),{vx:0,vy:0});B.owner=d.p;M.dead={t:1.2,type:'kick',p:d.p};return}
-if(d.t>0)return;M.dead=null;
-if(d.type=='cele')return kickoff(d.next);const p=d.p;p.cd=0;p.x=B.x;p.y=B.y;B.owner=p;
-if(d.type=='pen'||d.type=='free'&&H(goalX(p.t)-p.x,34-p.y)<27)return shoot(p,d.type=='free');
-const m=team(p.t).filter(q=>q!=p&&!q.gk),gx=goalX(p.t);
-m.sort(d.type=='corner'?(a,b)=>Math.abs(a.x-gx)-Math.abs(b.x-gx):(a,b)=>dist(a,p)-dist(b,p));
-return pass(p,m[R()*3|0],d.type=='corner'||d.type=='goal')}
-M.time+=dt*12;players(dt);ball(dt);
-if(M.half==1&&M.time>=2700&&!M.dead){log('پایان نیمه اول');show('پایان نیمه اول',3);reset();M.dead={t:3,type:'half',p:B.last||P[9]}}
-if(M.time>=5400){M.done=true;const best=[...P].sort((a,b)=>b.g*3+b.a*2-a.g*3-a.a*2)[0];log(`پایان بازی — بهترین بازیکن: شماره ${fa(best.n)} ${NAME[best.t]}`);show('پایان مسابقه',1e9)}}
-// Rendering is separate from physics: a cached photographic stadium, then live entities.
-const g=options.canvas.getContext('2d');
 const VIEW={width:1600,height:1000,x:240,y:170,sx:1120/105,sy:660/68};
-const trail=[];
 const backdrop=typeof document!=='undefined'?document.createElement('canvas'):null;
 if(backdrop){backdrop.width=VIEW.width;backdrop.height=VIEW.height}
 let backdropKey='';
@@ -2649,7 +2556,7 @@ function circ(ctx,x,y,r,color,fill=true){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI
 function pitchTransform(ctx){ctx.setTransform(VIEW.sx,0,0,VIEW.sy,VIEW.x,VIEW.y)}
 function paintStadium(ctx,visual){
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#0a141d';ctx.fillRect(0,0,1600,1000);
- const image=options.stadiumImage;
+ const image=stadiumArtwork;
  if(image?.complete&&image.naturalWidth)ctx.drawImage(image,0,0,1600,1000);
  else{
   // Offline/image-error fallback still provides a complete, playable stadium.
@@ -2765,6 +2672,118 @@ function paintCustomStadium(ctx,visual){
  if(tint){ctx.fillStyle=tint;ctx.fillRect(0,0,1600,1000)}
  ctx.setTransform(1,0,0,1,0,0);
 }
+function createMatchEngine(options){
+
+const $=id=>({value:options.controls(id)}),fa=n=>n.toLocaleString('fa-IR'),R=Math.random,H=Math.hypot,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const NAME=options.names,COL=options.colors;
+const FORM=[[4,34],[22,10],[18,26],[18,42],[22,58],[42,20],[38,34],[42,48],[62,12],[66,34],[62,56]];
+let P,B,M;
+const dir=t=>(t^(M.half-1))?-1:1,goalX=t=>dir(t)>0?105:0,dist=(a,b)=>H(a.x-b.x,a.y-b.y),team=t=>P.filter(p=>p.t==t&&!p.off);
+function attributes(p,record){
+ p.record=record;p.n=Number.isInteger(+record.num)&&+record.num>0?+record.num:p.i+1;
+ const s=record.st||{},skill=k=>cl((s[k]??record.rating??70)/100,.2,.99);
+ p.spd=4.8+skill('pac')*3;p.pas=skill('pas');p.sho=skill('sho');p.tac=skill('def');p.dri=skill('dri');
+}
+function init(){P=[];for(let t=0;t<2;t++)options.lineups[t].forEach((record,i)=>{
+ const p={t,i,n:i+1,gk:i==0,f:options.formation(t)[i]||FORM[i],x:0,y:0,cd:0,yc:0,off:false,g:0,a:0,r:6};
+ attributes(p,record);P.push(p);
+ });
+ M={half:1,time:0,score:[0,0],poss:[0,0],sh:[0,0],on:[0,0],pa:[0,0],pc:[0,0],cor:[0,0],fl:[0,0],ofs:[0,0],saves:[0,0],xg:[0,0],ev:[],done:false,msg:'',mt:0};kickoff(options.kickoff,true)}
+function log(s){options.onLog(s,Math.min(90,M.time/60|0));M.ev.unshift(`${fa(Math.min(90,M.time/60|0))}' ${s}`);M.ev.length=Math.min(M.ev.length,8)}
+function show(s,d=2){M.msg=s;M.mt=d}
+function home(p,bx,by,atk){if(p.gk)return{x:dir(p.t)>0?3:102,y:cl(34+(by-34)*.2,30,38)};
+const men=p.t?0:+$('men').value;let x=dir(p.t)>0?p.f[0]:105-p.f[0],y=dir(p.t)>0?p.f[1]:68-p.f[1];
+x+=(bx-52.5)*.62+dir(p.t)*((atk?13:-5)+men);y+=(by-y)*(atk?.08:.3);return{x:cl(x,6,99),y:cl(y,3,65)}}
+function reset(){Object.assign(B,{vx:0,vy:0,z:0,vz:0,owner:null,pass:null,shot:null})}
+function kickoff(t,snap){for(const p of P)p.from=null;trail.length=0;B={x:52.5,y:34,z:0,last:null};reset();const k=team(t).at(-2),k2=team(t).at(-1),spot=new Map();
+for(const p of P){const d=dir(p.t);let h=home(p,52.5,34,false);h.x=d>0?Math.min(h.x,50):Math.max(h.x,55);if(p.t!=t&&H(h.x-52.5,h.y-34)<10.5)h.x=52.5-d*11;
+if(p==k)h={x:52.5,y:34};if(p==k2)h={x:52.5-d*1.2,y:37};spot.set(p,h);p.down=0;if(snap)Object.assign(p,h,{vx:0,vy:0})}
+M.dead={t:snap?1:9,type:'setup',p:k,spot}}
+function restart(type,t,x,y){reset();B.x=x;B.y=y;let p=type=='goal'?team(t).find(q=>q.gk):null;
+if(type=='pen')p=team(t).filter(q=>!q.gk).sort((a,b)=>b.sho-a.sho)[0];
+p=p||team(t).filter(q=>!q.gk).sort((a,b)=>dist(a,B)-dist(b,B))[0];B.last=p;M.dead={t:{pen:4,free:3.2,corner:3,goal:2,throw:1.2}[type],type,p};
+const gx=goalX(t),gd=H(gx-x,34-y);if(type=='free'&&gd<30){const ux=(gx-x)/gd,uy=(34-y)/gd;M.dead.wall=new Map(team(1-t).filter(q=>!q.gk).sort((a,b)=>dist(a,B)-dist(b,B)).slice(0,gd<23?5:3).map((q,i,a)=>[q,{x:x+ux*9.15-uy*(i-(a.length-1)/2)*1.4,y:y+uy*9.15+ux*(i-(a.length-1)/2)*1.4}]))}}
+function kick(p,tx,ty,v,z=0){B.owner=null;B.last=p;p.cd=.5;const d=H(tx-B.x,ty-B.y)||1;B.vx=(tx-B.x)/d*v;B.vy=(ty-B.y)/d*v;B.vz=z;B.z=z?.1:0;B.pass=B.shot=null}
+const err=s=>(R()+R()-1)*s;
+function offside(p,q){const d=dir(p.t),xs=team(1-p.t).map(o=>o.x*d).sort((a,b)=>b-a);return q.x*d>Math.max(xs[1]??99,B.x*d,52.5*d)+.5}
+function lane(a,b,t){let m=9;const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1;for(const o of team(t)){const u=cl(((o.x-a.x)*dx+(o.y-a.y)*dy)/l,.1,1);m=Math.min(m,H(a.x+dx*u-o.x,a.y+dy*u-o.y))}return m}
+function pass(p,q,loft,thru=0){const d0=dist(p,q),tt=d0/17,tx=cl(q.x+(q.vx||0)*tt*.7+dir(p.t)*thru,1,104),ty=cl(q.y+(q.vy||0)*tt*.7,1,67),d=H(tx-p.x,ty-p.y),e=(1-p.pas)*d*.08;
+const off=offside(p,q)&&M.dead==null;
+if(loft||d>30){const T=cl(d/19,.8,2.2);kick(p,tx+err(e),ty+err(e),d/T,4.9*T)}else kick(p,tx+err(e),ty+err(e),d*.8+7);
+B.pass={from:p,to:q,off};M.pa[p.t]++}
+function shoot(p,fk){const gx=goalX(p.t),d=H(gx-p.x,34-p.y),ty=34+(R()<.5?-1:1)*R()*3.3+err((1-p.sho)*(8+d*.6));
+kick(p,gx,ty,23+p.sho*9,fk?6.8:R()<.25?R()*(d>18?6:3):0);B.shot=p;M.sh[p.t]++;M.xg[p.t]+=cl((30-d)/55,.03,.65);const on=Math.abs(ty-34)<GOAL_HALF_WIDTH;if(on)M.on[p.t]++;log(`شوت ${NAME[p.t]} (شماره ${fa(p.n)})${on?' در چارچوب':''}`)}
+function decide(p){const d=H(goalX(p.t)-p.x,34-p.y),opp=team(1-p.t),press=Math.min(...opp.map(o=>dist(o,p)));
+if(!p.gk&&d<30&&R()<(d<14?.9:d<21?.6:.2))return shoot(p);
+const direct=p.t?0:+$('sty').value,ad=dir(p.t);
+if(!p.gk&&Math.abs(goalX(p.t)-p.x)<26&&Math.abs(p.y-34)>15&&R()<.45){const m=team(p.t).filter(q=>q!=p&&Math.abs(goalX(p.t)-q.x)<20&&Math.abs(q.y-34)<18);if(m.length){pass(p,m[R()*m.length|0],true);B.pass.cross=true;log(`سانتر ${NAME[p.t]}`);return}}let best=null,bs=-1e9;
+for(const q of team(p.t)){if(q==p||q.gk)continue;const L=dist(p,q);if(L<5||L>(direct?50:34)||offside(p,q)&&R()<.5)continue;
+const open=Math.min(...opp.map(o=>dist(o,q))),s=(q.x-p.x)*dir(p.t)*(direct?.4:.24)+Math.min(open,10)*.6+Math.min(lane(p,q,1-p.t),5)*(L>30?.3:1.3)-L*.05+R()*3;if(s>bs){bs=s;best=q}}
+if(best&&(p.gk||press<4||bs>9.5||R()<.16))pass(p,best,false,(best.x-p.x)*ad>8&&R()<.3+direct*.3?7:0)}
+function move(p,tx,ty,f,dt){const dx=tx-p.x,dy=ty-p.y,d=H(dx,dy),v=p.spd*f*Math.min(1,d/1.5),a=Math.min(1,dt*5);
+p.vx=(p.vx||0)*(1-a)+(d?dx/d*v:0)*a;p.vy=(p.vy||0)*(1-a)+(d?dy/d*v:0)*a;p.x=cl(p.x+p.vx*dt,0,105);p.y=cl(p.y+p.vy*dt,0,68)}
+function players(dt){const o=B.owner,dead=M.dead,pt=o?o.t:B.last?.t??0;
+const fx=cl(B.x+B.vx*.5,0,105),fy=cl(B.y+B.vy*.5,0,68);
+const chase=[0,1].map(t=>team(t).filter(p=>!p.gk).sort((a,b)=>H(a.x-fx,a.y-fy)-H(b.x-fx,b.y-fy)).slice(0,o&&o.t!=t&&t==0?+$('prs').value:1));
+for(const p of team(0).concat(team(1))){p.cd-=dt;if(p.down>0){p.down-=dt;p.vx=p.vy=0;continue}
+if(dead?.type=='setup'){const q=dead.spot.get(p);move(p,q.x,q.y,1.9,dt);continue}
+if(dead&&p==dead.p){if(dead.type!='cele')move(p,B.x,B.y,1.8,dt);continue}let h=home(p,B.x,B.y,pt==p.t),f=.7,d=dir(p.t);
+if(dead){if(dead.type=='corner'&&!p.gk&&p.i>2)h={x:goalX(dead.p.t)-dir(dead.p.t)*(5+p.i%5*2),y:25+p.i*7%19};
+f=1.5;const gx=goalX(dead.p.t),ad=dir(dead.p.t);
+if(dead.type=='pen'){h=p.gk?(p.t==dead.p.t?h:{x:gx-ad*.4,y:34}):{x:gx-ad*(21+p.t*2.5),y:14+p.i*4}}
+if(dead.type=='cele'&&p.t==dead.s.t)h={x:dead.s.x+p.i%4-2,y:dead.s.y+p.i%3-1};
+else if(dead.wall?.has(p))h=dead.wall.get(p);
+else if(dead.type!='pen'&&p.t!=dead.p.t&&H(h.x-B.x,h.y-B.y)<9)h.x=cl(B.x-d*10,1,104)}
+else if(p==o){const near=team(1-p.t).sort((a,b)=>dist(a,p)-dist(b,p))[0];let ay=34-p.y;if(near&&dist(near,p)<6&&(near.x-p.x)*d>0)ay=(p.y-near.y)*9;h={x:p.gk?p.x:p.x+d*10,y:cl(p.y+cl(ay,-8,8),2,66)};f=.78}
+else if(p.gk){const inbox=Math.abs(B.x-goalX(1-p.t))<15&&Math.abs(B.y-34)<18;
+if(B.shot&&B.shot.t!=p.t&&B.vx){const ty=B.y+B.vy*(p.x-B.x)/B.vx;h={x:p.x,y:cl(ty,29,39)};f=.65+p.tac*.25}else if(inbox&&(!o||o.t!=p.t&&dist(o,B)<9)){h={x:fx,y:fy};f=.9}}
+else if(B.pass?.to==p){h={x:fx,y:fy};f=1}
+else if(chase[p.t].includes(p)&&(!o||o.t!=p.t)){h={x:fx,y:fy};f=1}
+else if(pt==p.t&&p.i>7)h.x=cl(h.x+d*(5+8*Math.sin(M.time/90+p.i)),4,101);
+move(p,h.x,h.y,f,dt)}}
+function foul(a,v){M.fl[a.t]++;v.down=1.6;M.card=null;const box=Math.abs(v.x-goalX(v.t))<16.5&&Math.abs(v.y-34)<20;
+if(R()<.18){M.card='#ffd400';if(++a.yc==2){a.off=true;M.card='#e11';options.onCard(a,'red');log(`🟥 اخراج شماره ${fa(a.n)} ${NAME[a.t]}`)}else {options.onCard(a,'yellow');log(`🟨 کارت زرد شماره ${fa(a.n)} ${NAME[a.t]}`)}}
+if(box){log('پنالتی!');show('پنالتی!',3);restart('pen',v.t,goalX(v.t)-dir(v.t)*11,34)}else{log(`خطا روی ${NAME[v.t]} (شماره ${fa(v.n)})`);show('خطا — ضربه آزاد',2);restart('free',v.t,v.x,v.y)}}
+function ball(dt){const o=B.owner;
+if(o){B.x=cl(o.x+dir(o.t)*.8,0,105);B.y=o.y;B.z=0;M.poss[o.t]+=dt;
+for(const q of team(1-o.t))if(!q.gk&&q.cd<=0&&dist(q,o)<1.5){q.cd=1;const r=R();if(r<.12+q.tac*.3-o.dri*.12){o.cd=.8;B.owner=q;B.last=q;q.from=null;return}if(r>.89)return foul(q,o)}
+if(o.cd<=0){o.cd=.25;decide(o)}return}
+B.x+=B.vx*dt;B.y+=B.vy*dt;
+if(B.z>0||B.vz>0){B.vz-=9.8*dt;B.z+=B.vz*dt;if(B.z<=0){B.z=0;B.vz=B.vz<-4?-B.vz*.4:0;B.vx*=.7;B.vy*=.7}}else{const k=Math.exp(-.8*dt);B.vx*=k;B.vy*=k}
+const v=H(B.vx,B.vy);
+for(const p of team(0).concat(team(1)).sort((a,b)=>dist(a,B)-dist(b,B))){const gk=p.gk&&Math.abs(B.x-goalX(1-p.t))<16.5&&Math.abs(B.y-34)<20;
+if(p.cd>0||dist(p,B)>(gk?1.9:B.pass?.to==p?1.5:1)||B.z>(gk?2.5:1.8))continue;
+if(B.pass?.off&&p==B.pass.to){M.ofs[p.t]++;log(`آفساید ${NAME[p.t]}`);return restart('free',1-p.t,p.x,p.y)}
+const shot=B.shot&&B.shot.t!=p.t;p.cd=.35;
+if(v>15&&R()<(shot?gk?.3-p.tac*.15:.6:.35)){if(!shot){B.vx*=.6;B.vy+=err(8);B.last=p}continue}
+if(shot&&R()<(gk?.45:Math.abs(p.x-goalX(1-p.t))<20?.35:0)){const e=goalX(1-p.t),a=1-p.t;M.cor[a]++;if(gk)M.saves[p.t]++;log(gk?'🧤 مهار دروازه‌بان؛ کرنر':'دفع مدافع؛ کرنر');return restart('corner',a,e?104.7:.3,p.y<34?.3:67.7)}if(gk&&shot){M.saves[p.t]++;log(`🧤 مهار دروازه‌بان ${NAME[p.t]}`);if(v>24&&R()<.55){B.vx*=.12;B.vy=(B.y<34?-1:1)*(16+R()*6);B.shot=null;B.last=p;return}}
+else if(shot&&v>15){B.vx*=R()<.5?-.25:.3;B.vy+=err(24);B.shot=null;B.last=p;log('مدافع شوت را دفع کرد');return}
+if(B.pass&&B.pass.from.t==p.t&&B.pass.from!=p){M.pc[p.t]++;p.from=B.pass.from}else if(B.last?.t!=p.t)p.from=null;
+const head=B.pass?.cross&&B.pass.to==p&&Math.abs(goalX(p.t)-p.x)<17;B.owner=B.last=p;B.pass=B.shot=null;if(head){log('ضربه سر!');return shoot(p)}B.vx=B.vy=B.vz=B.z=0;p.cd=p.gk?1.2:.3;return}
+const lt=B.last?.t??0;
+if(B.y<0||B.y>68)return restart('throw',1-lt,cl(B.x,1,104),cl(B.y,.3,67.7));
+if(B.x<0||B.x>105){const att=goalX(0)==(B.x<0?0:105)?0:1,def=1-att,off=Math.abs(B.y-34);
+if(Math.abs(off-GOAL_HALF_WIDTH)<.3&&B.z<2.6){log('توپ به تیر دروازه خورد!');show('تیرک!');B.x=cl(B.x,.2,104.8);B.vx*=-.5;B.vy+=err(8);B.shot=null;return}
+if(off<GOAL_HALF_WIDTH&&B.z<GOAL_HEIGHT){M.score[att]++;const s=B.last,own=s.t!=att;if(!own){s.g++;if(s.from)s.from.a++}options.onGoal(att,s,own?null:s.from,own,M.time);
+log(`⚽ گل ${NAME[att]} — شماره ${fa(s.n)}${own?' (گل به خودی)':s.from?`، پاس گل ${fa(s.from.n)}`:''}`);show('گل!!!',3);B.vx=B.vy=0;M.dead={t:3.5,type:'cele',p:s,s,next:def};return}
+if(lt==def){M.cor[att]++;log(`کرنر ${NAME[att]}`);return restart('corner',att,B.x<0?.3:104.7,B.y<34?.3:67.7)}
+return restart('goal',def,dir(def)>0?5.5:99.5,34)}}
+function step(dt){if(M.done)return;M.mt-=dt;const d=M.dead;
+if(d){d.t-=dt;players(dt);
+if(d.type=='half'){if(d.t>0)return;M.half=2;show('نیمه دوم — تعویض زمین',3);return kickoff(1-options.kickoff)}
+if(d.type=='setup'){const ready=P.every(p=>p.off||H(p.x-d.spot.get(p).x,p.y-d.spot.get(p).y)<.6);if(d.t>0&&(!ready||d.t>8))return;for(const p of P)if(!p.off)Object.assign(p,d.spot.get(p),{vx:0,vy:0});B.owner=d.p;M.dead={t:1.2,type:'kick',p:d.p};return}
+if(d.t>0)return;M.dead=null;
+if(d.type=='cele')return kickoff(d.next);const p=d.p;p.cd=0;p.x=B.x;p.y=B.y;B.owner=p;
+if(d.type=='pen'||d.type=='free'&&H(goalX(p.t)-p.x,34-p.y)<27)return shoot(p,d.type=='free');
+const m=team(p.t).filter(q=>q!=p&&!q.gk),gx=goalX(p.t);
+m.sort(d.type=='corner'?(a,b)=>Math.abs(a.x-gx)-Math.abs(b.x-gx):(a,b)=>dist(a,p)-dist(b,p));
+return pass(p,m[R()*3|0],d.type=='corner'||d.type=='goal')}
+M.time+=dt*12;players(dt);ball(dt);
+if(M.half==1&&M.time>=2700&&!M.dead){log('پایان نیمه اول');show('پایان نیمه اول',3);reset();M.dead={t:3,type:'half',p:B.last||P[9]}}
+if(M.time>=5400){M.done=true;const best=[...P].sort((a,b)=>b.g*3+b.a*2-a.g*3-a.a*2)[0];log(`پایان بازی — بهترین بازیکن: شماره ${fa(best.n)} ${NAME[best.t]}`);show('پایان مسابقه',1e9)}}
+// Rendering is separate from physics: a cached photographic stadium, then live entities.
+const g=options.canvas.getContext('2d');
+const trail=[];
 function shirtPath(x,y,s){
  const q=(a,b)=>[x+a*s,y+b*s];
  g.beginPath();

@@ -6,13 +6,15 @@ const vm=require('node:vm');
 const html=fs.readFileSync(require('node:path').join(__dirname,'../FCX_Manager.html'),'utf8');
 const script=html.split('<script>')[1].split('</script>')[0];
 const source=script.slice(script.indexOf('function createMatchEngine('),script.indexOf('/* Adapter:'));
+// Shared stadium drawing helpers (used by both the match and the stadium page) live above the engine.
+const drawSource=script.slice(script.indexOf('const GOAL_HALF_WIDTH='),script.indexOf('function createMatchEngine('));
 const formation=[[4,34],[22,10],[18,26],[18,42],[22,58],[42,20],[38,34],[42,48],[62,12],[66,34],[62,56]];
 function fixture(seed=1,kickoff=0){
  let value=seed;
  const math=Object.create(Math);
  math.random=()=>{value=(Math.imul(value,1664525)+1013904223)>>>0;return value/4294967296};
- const context=vm.createContext({Math:math});
- vm.runInContext(source,context);
+ const context=vm.createContext({Math:math,stadiumArtwork:{complete:false,naturalWidth:0}});
+ vm.runInContext(drawSource+'\n'+source,context);
  const lineups=[0,1].map(t=>formation.map((_,i)=>({id:t*100+i,num:i===9?99:i+1,name:`Player ${t}-${i}`,rating:75,st:{pac:75,pas:75,sho:75,def:75,dri:75}})));
  const goals=[],cards=[],logs=[],controls={men:0,prs:1,sty:0};
  const drawing=new Proxy({},{get:(_,key)=>key==='createRadialGradient'||key==='createLinearGradient'?()=>({addColorStop(){}}):key==='measureText'?text=>({width:String(text).length*.55}):()=>{},set:()=>true});
