@@ -142,10 +142,10 @@ test('all management sections include a local photographic header',()=>{
  }
 });
 
-test('transfers market uses a club photo as its page background', ()=>{
+test('transfers market uses its photo as page background', ()=>{
  const css=html.slice(html.indexOf('#sec-transfers.marketPage')).split('}')[0];
- assert.ok(css.includes('assets/images/club-trophy.jpg'));
- assert.ok(fs.existsSync(require('node:path').join(__dirname,'..','assets/images/club-trophy.jpg')));
+ assert.ok(css.includes('assets/images/transfer-market-bg.jpg'));
+ assert.ok(fs.existsSync(require('node:path').join(__dirname,'..','assets/images/transfer-market-bg.jpg')));
 });
 
 test('formation labels retain their separators when localized to Persian',()=>{

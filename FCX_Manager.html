@@ -706,7 +706,59 @@ input,button,select,textarea{font-family:inherit}
 .dropHot{outline:3px solid var(--gold);box-shadow:0 0 0 6px rgba(245,197,66,.35)!important}
 
 /* transfers market with club photo background */
-#sec-transfers.marketPage{position:relative;border-radius:20px;padding:18px;border:1px solid #8bb3b92d;background:linear-gradient(180deg,rgba(5,14,22,.82),rgba(5,14,22,.94)),url('assets/images/club-trophy.jpg') center 40%/cover no-repeat}
+#sec-transfers.marketPage{position:relative;border-radius:20px;padding:18px;border:1px solid #8bb3b92d;background:linear-gradient(90deg,rgba(4,12,18,.78) 0%,rgba(4,12,18,.42) 55%,rgba(4,12,18,.68) 100%),url('assets/images/transfer-market-bg.jpg') center/cover no-repeat}
+#sec-transfers.marketPage .card{background:rgba(6,16,24,.84);backdrop-filter:blur(3px)}
+
+/* ===== v11 ===== */
+#matchOverlay .compactDugout{padding:12px!important}
+#matchOverlay .compactDugout .controlLabel{margin:0 0 6px;font-size:11px}
+#matchOverlay .compactDugout #mentalRow{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0}
+#matchOverlay .compactDugout .mentalBtn.mental5{padding:7px 3px!important;gap:2px;border-radius:9px}
+#matchOverlay .compactDugout .mentalBtn>span{font-size:14px}
+#matchOverlay .compactDugout .mentalBtn>b{font-size:11px}
+#matchOverlay .compactDugout .mentalBtn>small{display:none}
+#matchOverlay .compactDugout .tacControls{display:grid;grid-template-columns:1fr;gap:5px;margin-top:8px}
+#matchOverlay .compactDugout .tacControls label{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;font-size:11px;min-width:0;flex-basis:auto;font-weight:400}
+#matchOverlay .compactDugout .tacSel{width:150px;min-height:0;padding:5px 8px;font-size:11px}
+#matchOverlay .compactDugout .tacticalFeedback{margin-top:8px;padding:6px 9px;font-size:10.5px;line-height:1.6}
+#matchOverlay .compactDugout .subPanel{padding:10px 0 0;margin-top:0}
+#matchOverlay .compactDugout .subHeading h3{font-size:13px}
+#matchOverlay .compactDugout .subCols{grid-template-columns:1fr 1fr;gap:6px}
+#matchOverlay .compactDugout .subCols h4{font-size:10px;margin-bottom:4px}
+#matchOverlay .compactDugout .subList{max-height:128px}
+#matchOverlay .compactDugout .subCard{padding:4px 6px;margin-bottom:4px;gap:6px;border-width:1px}
+#matchOverlay .compactDugout .subCard .mFace{width:28px;height:28px}
+#matchOverlay .compactDugout .subCard .sn{font-size:11px;line-height:1.3}
+#matchOverlay .compactDugout .subCard .sm,#matchOverlay .compactDugout .subCard .sFit{display:none}
+#matchOverlay .compactDugout #applySubBtn{padding:7px 8px;font-size:11px;margin-top:8px;width:100%}
+
+#matchOverlay .matchInsights{padding:14px 16px!important;max-width:760px;margin:0 auto;border-radius:14px!important}
+#matchOverlay .insightHeading h3{font-size:15px;margin:2px 0 2px}
+#matchOverlay .insightHeading .eyebrow{font-size:8px}
+#matchOverlay .matchInsights .matchStatsBar{margin:8px 0 6px!important}
+#matchOverlay .matchInsights .msRow{margin-bottom:6px!important;gap:7px!important}
+#matchOverlay .matchInsights .msLbl{width:118px!important;font-size:10px!important}
+#matchOverlay .matchInsights .msVal{font-size:11px!important}
+#matchOverlay .matchInsights .msRow .muted{font-size:10px!important}
+#matchOverlay .matchInsights .momTrack{height:8px}
+
+#fullTimeBox .ftGrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+#fullTimeBox .ftStat{padding:9px 10px;border-radius:12px;background:linear-gradient(160deg,#10263a,#0a1622);border:1px solid #8daebc22;box-shadow:inset 0 1px 0 #ffffff0d}
+#fullTimeBox .ftStat .v{font-size:15px;letter-spacing:.3px}
+#fullTimeBox .ftStat>span:first-child{font-size:10.5px!important;display:block;margin-bottom:2px}
+#fullTimeBox .ftStat div.muted{font-size:10px!important;margin-top:2px!important;line-height:1.5}
+#fullTimeBox h4{font-size:12.5px;margin:12px 0 6px!important}
+#fullTimeBox .fullTimeColumns>div{font-size:11.5px}
+#fullTimeBox .fullTimeColumns>div>h4{font-size:12px}
+#fullTimeBox>p{font-size:11px!important}
+
+/* goal effect */
+.goalFlash{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;background:radial-gradient(circle at 50% 45%,#fff6c8aa,#ffd23f22 45%,transparent 70%)}
+.goalFlash.go{animation:goalFlashAnim .9s ease-out}
+@keyframes goalFlashAnim{0%{opacity:1}100%{opacity:0}}
+.goalBig{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;white-space:nowrap;direction:ltr;font-size:clamp(64px,11vw,150px);font-weight:900;letter-spacing:6px;color:#ffe08a;text-shadow:0 0 34px #ffd23fcc,0 8px 0 #7a4b00,0 14px 30px #000a;animation:goalBigPop 1.9s ease-out forwards}
+.goalBig.opp{color:#ffb8a8;text-shadow:0 0 34px #ff6b6bcc,0 8px 0 #5a1010,0 14px 30px #000a}
+@keyframes goalBigPop{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}14%{transform:translate(-50%,-50%) scale(1.14);opacity:1}24%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{transform:translate(-50%,-72%) scale(1);opacity:0}}
 </style>
 </head>
 <body>
@@ -869,9 +921,9 @@ input,button,select,textarea{font-family:inherit}
         </div>
         <div>
           <div class="card" style="margin-bottom:16px"><h3>📊 قدرت تیم در این سیستم</h3><div id="formationInfo"></div></div>
-          <div class="card"><h3>🪑 نیمکت‌نشین‌ها</h3><div id="benchList"></div></div>
         </div>
       </div>
+      <div class="card benchCard" style="margin-top:16px"><h3>🪑 نیمکت‌نشین‌ها <span class="muted" style="font-size:12px;font-weight:normal">از چپ به راست مرتب شده؛ برای جابه‌جایی روی زمین بکش</span></h3><div id="benchList"></div></div>
     </section>
 
     <!-- CAREER -->
@@ -1044,6 +1096,8 @@ input,button,select,textarea{font-family:inherit}
     <div class="stadiumFrame" id="stadiumFrame">
       <div class="stadiumViewport" id="stadiumViewport"><canvas id="matchCanvas" width="1600" height="1000" role="img" aria-label="نمای بالای ورزشگاه و پخش زنده مسابقه فوتبال"></canvas></div>
       <div class="goalCelebration hidden" id="goalCelebration" role="status" aria-live="polite"><span class="goalEyebrow">GOAL / گل</span><strong id="goalTeamName"></strong><span id="goalScorerName"></span></div>
+      <div class="goalFlash" id="goalFlash"></div>
+      <div class="goalBig hidden" id="goalBig" aria-hidden="true">GOAL!</div>
       <div class="bigScreen" id="bigScreen" style="display:none"></div>
       <div class="stadiumCaption"><span id="adTop"></span><span id="adBot">FCP LIVE</span></div>
     </div>
@@ -2659,6 +2713,57 @@ function paintStadium(ctx,visual){
  }
  ctx.fillStyle='#061c2b';ctx.fillRect(VIEW.x,VIEW.y-15,1120,9);ctx.fillRect(VIEW.x,VIEW.y+665,1120,9);
  ctx.fillStyle='#59e8d7';for(let i=0;i<26;i++){ctx.fillRect(VIEW.x+8+i*43,VIEW.y-13,28,2);ctx.fillRect(VIEW.x+8+i*43,VIEW.y+668,28,2)}
+ paintCustomStadium(ctx,visual);
+}
+function paintCustomStadium(ctx,visual){
+ ctx.setTransform(1,0,0,1,0,0);
+ const up=visual.upgrades||{};
+ const inPitch=(x,y)=>x>VIEW.x-24&&x<VIEW.x+1144&&y>VIEW.y-24&&y<VIEW.y+690;
+ const dens={crowdLow:.22,crowdMed:.42,crowdHigh:.62,crowdFull:.9}[visual.crowd]||.62;
+ const seat=visual.seat||'rgba(255,255,255,.13)';
+ const cols=['#e63946','#f1faee','#457b9d','#f4a261','#2a9d8f','#ffd23f','#1d3557','#e76f51'];
+ // seats and crowd in the stands (density follows the crowd setting)
+ for(let cy=0;cy<1000;cy+=14)for(let cx=0;cx<1600;cx+=14){
+   if(inPitch(cx,cy)||inPitch(cx+12,cy+12))continue;
+   const h=((cx*73856093)^(cy*19349663))>>>0;
+   ctx.fillStyle=seat;ctx.fillRect(cx,cy,12,12);
+   if((h%1000)/1000<dens){
+     ctx.fillStyle=cols[h%cols.length];
+     ctx.beginPath();ctx.arc(cx+6,cy+4.2,3.1,0,Math.PI*2);ctx.fill();
+     ctx.fillRect(cx+2.6,cy+7.6,6.8,4);
+   }
+ }
+ // roof shades the upper and lower stands
+ if(up.roof){
+   const gt=ctx.createLinearGradient(0,0,0,150);gt.addColorStop(0,'#00000099');gt.addColorStop(1,'#00000000');
+   ctx.fillStyle=gt;ctx.fillRect(0,0,1600,150);
+   const gb=ctx.createLinearGradient(0,1000,0,850);gb.addColorStop(0,'#00000099');gb.addColorStop(1,'#00000000');
+   ctx.fillStyle=gb;ctx.fillRect(0,850,1600,150);
+ }
+ // VIP box on the left stand
+ if(up.vip){ctx.fillStyle='#f5c54240';ctx.fillRect(40,300,170,400);ctx.strokeStyle='#f5c542';ctx.lineWidth=3;ctx.strokeRect(40,300,170,400)}
+ // advertising boards with the custom text
+ const txt=(visual.boardText||'').trim();
+ if(txt){
+   ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 26px Tahoma';
+   for(const y of [40,912]){
+     ctx.fillStyle='#07131cd9';ctx.fillRect(330,y,940,50);
+     ctx.strokeStyle='#f5c542';ctx.lineWidth=2;ctx.strokeRect(330,y,940,50);
+     ctx.fillStyle='#ffe08a';ctx.fillText(txt.slice(0,60),800,y+25);
+   }
+   ctx.direction='ltr';
+ }
+ // modern floodlights: brighter corner glows
+ if(up.led){
+   for(const [x,y] of [[60,40],[1540,40],[60,960],[1540,960]]){
+     const gr=ctx.createRadialGradient(x,y,0,x,y,320);gr.addColorStop(0,'#fff6d66e');gr.addColorStop(1,'#fff6d600');
+     ctx.fillStyle=gr;ctx.fillRect(x-320,y-320,640,640);
+   }
+ }
+ // theme tint over the whole bowl
+ const tint={night:'#050d2a40',royal:'#4a1d7a2e',gold:'#ffb70024'}[visual.theme];
+ if(tint){ctx.fillStyle=tint;ctx.fillRect(0,0,1600,1000)}
+ ctx.setTransform(1,0,0,1,0,0);
 }
 function shirtPath(x,y,s){
  const q=(a,b)=>[x+a*s,y+b*s];
@@ -2829,11 +2934,12 @@ function startLiveTimer(){
  if(!M||M.finished||M.rafRunning)return;
  M.rafRunning=true;M.lastFrame=performance.now();M.rafId=requestAnimationFrame(engineLoop);
 }
+const MATCH_BASE_SPEED=1.6;
 function engineLoop(ts){
  if(!M||M.finished)return;
  const dt=Math.min(.05,(ts-M.lastFrame)/1000);M.lastFrame=ts;
  if(!M.paused&&!M.skipMode){
-  M.acc+=dt*M.speed;
+  M.acc+=dt*M.speed*MATCH_BASE_SPEED;
   while(M.acc>=.04&&!M.engine.state.done){M.engine.step(.04);M.acc-=.04}
   syncEngine();M.engine.draw();updateClockDisplay();
   if(M.scoreChanged){updateScoreboard();M.scoreChanged=false}
@@ -2894,6 +3000,11 @@ function showGoalCelebration(t,scorer,own){
  $('goalTeamName').textContent=t===0?myTeam().name:opponent.name;
  $('goalScorerName').textContent=`${scorer.record.name} · شماره ${fa(scorer.n)}${own?' · گل به خودی':''}`;
  box.classList.toggle('opponent',t===1);box.classList.remove('hidden');
+ const gb=$('goalBig'),fl=$('goalFlash');
+ gb.classList.toggle('opp',t===1);gb.classList.remove('hidden');gb.style.animation='none';void gb.offsetWidth;gb.style.animation='';
+ fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
+ clearTimeout(M.goalBigTimeout);M.goalBigTimeout=setTimeout(()=>{gb.classList.add('hidden');fl.classList.remove('go')},1900);
+ if(t===0)confettiBurst(90);else confettiBurst(40);
  M.scoreChanged=true;
  M.goalTimeout=setTimeout(()=>{if(M===match)box.classList.add('hidden')},2400);
 }
