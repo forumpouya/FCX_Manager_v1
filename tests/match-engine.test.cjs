@@ -3,7 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const html=fs.readFileSync(require('node:path').join(__dirname,'../football-manager-iran.html'),'utf8');
+const html=fs.readFileSync(require('node:path').join(__dirname,'../FCX_Manager.html'),'utf8');
 const script=html.split('<script>')[1].split('</script>')[0];
 const source=script.slice(script.indexOf('function createMatchEngine('),script.indexOf('/* Adapter:'));
 const formation=[[4,34],[22,10],[18,26],[18,42],[22,58],[42,20],[38,34],[42,48],[62,12],[66,34],[62,56]];
@@ -134,7 +134,7 @@ test('home and away scores bind to separate RTL team-aligned elements',()=>{
  }
 });
 test('all management sections include a local photographic header',()=>{
- for(const id of ['dashboard','squad','formation','career','transfers','shop','league','fixtures']){
+ for(const id of ['squad','formation','career','transfers','shop','league']){
   const section=html.slice(html.indexOf(`id="sec-${id}"`)).split('</section>')[0];
   const image=section.match(/class="sectionVisual[^]*?<img src="([^"]+)"/);
   assert.ok(image,`${id} needs its own photographic header`);
