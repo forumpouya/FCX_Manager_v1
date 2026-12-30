@@ -134,12 +134,18 @@ test('home and away scores bind to separate RTL team-aligned elements',()=>{
  }
 });
 test('all management sections include a local photographic header',()=>{
- for(const id of ['squad','formation','career','transfers','shop','league']){
+ for(const id of ['squad','formation','career','shop','league']){
   const section=html.slice(html.indexOf(`id="sec-${id}"`)).split('</section>')[0];
   const image=section.match(/class="sectionVisual[^]*?<img src="([^"]+)"/);
   assert.ok(image,`${id} needs its own photographic header`);
   assert.ok(fs.existsSync(require('node:path').join(__dirname,'..',image[1])));
  }
+});
+
+test('transfers market uses a club photo as its page background', ()=>{
+ const css=html.slice(html.indexOf('#sec-transfers.marketPage')).split('}')[0];
+ assert.ok(css.includes('assets/images/club-trophy.jpg'));
+ assert.ok(fs.existsSync(require('node:path').join(__dirname,'..','assets/images/club-trophy.jpg')));
 });
 
 test('formation labels retain their separators when localized to Persian',()=>{

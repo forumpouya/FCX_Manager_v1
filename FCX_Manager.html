@@ -623,6 +623,90 @@ input,button,select,textarea{font-family:inherit}
 @media(max-width:960px){#stadiumFrame.stadiumFrame,.stadiumToolbar,.stadiumFooter{width:100%;max-width:820px}}
 @media(max-width:560px){#fullTimeModal{width:calc(100vw - 18px);max-height:94vh;max-height:94dvh;border-radius:14px}.fullTimeHeader{padding:16px 14px;gap:8px}.fullTimeHeader h2{font-size:17px}.fullTimeHeader p{font-size:10px}.fullTimeOutcome{font-size:11px;padding:7px 9px}.fullTimeBody{padding:15px 12px}.fullTimeFooter{padding:12px 14px 16px}.fullTimeFooter .btn{font-size:13px}.fullTimeScore{gap:7px;font-size:11px;padding:12px 8px}.fullTimeScore bdi{font-size:26px}.fullTimeColumns{grid-template-columns:1fr}#fullTimeBox .ftGrid{grid-template-columns:1fr 1fr;gap:8px}#fullTimeBox .ftStat{padding:10px 8px}#fullTimeBox .ftStat .v{font-size:17px}#fullTimeBox .ftStat>span:first-child{font-size:10px!important}}
 
+
+/* ===== v10 UPGRADE ===== */
+.pcard{position:relative;width:100%;min-height:300px;border-radius:16px 16px 12px 12px;padding:0;display:flex;flex-direction:column;align-items:stretch;cursor:pointer;overflow:hidden;border:none;color:#14110a;box-shadow:0 10px 22px rgba(0,0,0,.45);transition:transform .2s ease,box-shadow .2s ease;background:none}
+.pcard:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(0,0,0,.55)}
+.pcard::after{content:'';position:absolute;inset:6px;border:1px solid rgba(255,255,255,.4);border-radius:11px;pointer-events:none;z-index:1}
+.pcard.tierIcon{background:linear-gradient(160deg,#ffffff 0%,#c4f1ff 20%,#8f7cff 50%,#262a60 80%,#090b1c 100%);color:#0b1020}
+.pcard.tierElite{background:linear-gradient(160deg,#f5ecff,#b48cff 32%,#5a2bb8 72%,#22104d);color:#fff}
+.pcard.tierGold{background:linear-gradient(160deg,#fff7d1,#f5c542 36%,#b07c12 76%,#5b3d05);color:#2a1d03}
+.pcard.tierSilver{background:linear-gradient(160deg,#ffffff,#d9e0e8 36%,#8d99a8 78%,#4b5563);color:#1a2030}
+.pcard.tierBronze{background:linear-gradient(160deg,#ffe6cc,#d9955a 40%,#8a4a1c 80%,#4a2609);color:#2a1505}
+.pcard.tierIcon::before,.pcard.tierElite::before{background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent)}
+.fcLeft{position:absolute;left:11px;top:12px;z-index:2;display:flex;flex-direction:column;align-items:center;min-width:44px;direction:ltr}
+.fcRating{font-size:35px;font-weight:900;line-height:1}
+.fcPos{font-size:11px;font-weight:900;margin-top:3px;direction:rtl;white-space:nowrap}
+.fcCrest{margin-top:7px;line-height:0}
+.fcCrest svg,.fcCrest img{width:22px!important;height:22px!important}
+.fcNum{position:absolute;top:10px;right:13px;z-index:2;font-size:12px;font-weight:900;direction:ltr;opacity:.8}
+.fcFace{position:relative;z-index:1;height:128px;margin:26px 0 0;display:flex;justify-content:center;align-items:flex-end;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
+.fcFace .faceWrap{width:120px;height:120px}
+.fcFace svg{height:120px;width:auto}
+.fcName{position:relative;z-index:2;text-align:center;font-size:14.5px;font-weight:900;padding:0 10px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcTier{position:relative;z-index:2;text-align:center;font-size:8.5px;font-weight:900;letter-spacing:2px;direction:ltr;opacity:.75;margin-top:1px}
+.fcDiv{position:relative;z-index:2;height:1.5px;margin:6px 18px 7px;background:currentColor;opacity:.35}
+.pcard .pcStats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:5px 4px;margin:0;padding:0 10px;font-size:9.5px;text-align:center;color:inherit}
+.pcard .pcStats span{display:flex;flex-direction:column;line-height:1.15}
+.pcard .pcStats b{font-size:14px;font-weight:900}
+.pcard .pcMorale{position:relative;z-index:2;margin:auto 14px 12px;padding:3px 8px;font-size:10px;font-weight:800;text-align:center;background:rgba(0,0,0,.28);color:#fff;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:auto}
+.pcard .pcStats{margin-top:4px}
+
+/* match stage: pitch in the middle, dugout beside it */
+.matchStage{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:14px;align-items:start}
+.stageMain{min-width:0}
+.compactDugout{padding:14px!important;border-radius:16px!important;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-y:auto}
+.compactDugout .consoleHeading{margin-bottom:10px;gap:8px}
+.compactDugout .consoleHeading h3{font-size:16px;margin:2px 0 0}
+.compactDugout .consoleHeading p,.compactDugout .consoleHeading img{display:none}
+.compactDugout .controlLabel{font-size:12px;margin-bottom:6px}
+.compactDugout .mentalBtns{display:grid;grid-template-columns:1fr;gap:6px}
+.compactDugout .mentalBtn{padding:8px 10px!important;flex-direction:row;justify-content:flex-start;gap:8px;text-align:right}
+.compactDugout .mentalBtn small{font-size:10px}
+.compactDugout .tacControls{display:grid;grid-template-columns:1fr;gap:8px}
+.compactDugout .tacControls label{min-width:0!important;flex-basis:auto!important}
+.compactDugout .subCols{grid-template-columns:1fr;gap:8px}
+.compactDugout .subList{max-height:150px}
+.compactDugout .tacticalFeedback{font-size:11.5px;padding:8px 10px}
+#matchOverlay .matchGrid{grid-template-columns:1fr!important}
+#matchOverlay.focusMode .matchStage{grid-template-columns:1fr}
+#matchOverlay.focusMode .compactDugout{display:none}
+@media(max-width:960px){.matchStage{grid-template-columns:1fr}.compactDugout{position:static;max-height:none}}
+
+/* scoreboard crests */
+.sbTeam svg,.sbTeam img{width:112px!important;height:112px!important}
+@media(max-width:560px){.sbTeam svg,.sbTeam img{width:72px!important;height:72px!important}}
+
+/* full-time hero */
+.ftHero{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:22px 14px;border-radius:18px;background:radial-gradient(circle at 50% 0%,#2b4d3c,#0b1622 72%);border:1px solid #a2bdcc30;margin-bottom:16px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.ftTm{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
+.ftTm svg,.ftTm img{width:118px!important;height:118px!important}
+.ftTm b{font-size:17px;line-height:1.4}
+.ftTm span{font-size:11px}
+.ftSc{text-align:center}
+.ftSc bdi{display:block;font-size:58px;font-weight:900;direction:ltr;color:#fff;letter-spacing:4px;text-shadow:0 4px 18px #000a;line-height:1.1}
+.ftSc small{display:block;font-size:11px;letter-spacing:3px;color:var(--gold2);font-weight:700;margin-top:6px;direction:ltr}
+@media(max-width:560px){.ftTm svg,.ftTm img{width:82px!important;height:82px!important}.ftSc bdi{font-size:40px}.ftTm b{font-size:13px}}
+
+/* formation: slider bench + swap drag */
+.benchSliderWrap{display:flex;align-items:center;gap:8px}
+.sldBtn{flex:0 0 36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.sldBtn:hover{border-color:var(--gold)}
+.benchSlider{flex:1;min-width:0;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;direction:ltr;scrollbar-width:thin}
+.benchItem{flex:0 0 136px;scroll-snap-align:start;position:relative;direction:rtl;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:9px 8px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:grab;touch-action:pan-x;user-select:none;transition:border-color .15s,box-shadow .15s}
+.benchItem:hover{border-color:var(--gold)}
+.benchItem .bNum{position:absolute;top:6px;left:6px;z-index:2;background:var(--gold);color:#1a1400;font-weight:900;font-size:11.5px;border-radius:7px;padding:1px 7px;direction:ltr}
+.benchItem .bFace{width:60px;height:60px}
+.benchItem .bFace .faceWrap{width:60px;height:60px}
+.benchItem .bName{font-size:12.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.benchItem .bMeta{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.tNum{display:inline-block;margin-left:4px;background:rgba(0,0,0,.6);color:#fff;border-radius:5px;padding:0 5px;font-size:10px;direction:ltr;vertical-align:middle}
+.dragGhost{position:fixed!important;margin:0!important;transform:translate(-50%,-50%) scale(1.08)!important;z-index:999!important;pointer-events:none!important;opacity:.92;box-shadow:0 14px 30px rgba(0,0,0,.6)!important}
+.dragSrc{opacity:.35}
+.dropHot{outline:3px solid var(--gold);box-shadow:0 0 0 6px rgba(245,197,66,.35)!important}
+
+/* transfers market with club photo background */
+#sec-transfers.marketPage{position:relative;border-radius:20px;padding:18px;border:1px solid #8bb3b92d;background:linear-gradient(180deg,rgba(5,14,22,.82),rgba(5,14,22,.94)),url('assets/images/club-trophy.jpg') center 40%/cover no-repeat}
 </style>
 </head>
 <body>
@@ -781,7 +865,7 @@ input,button,select,textarea{font-family:inherit}
             <div class="goalL"></div><div class="boxL"></div><div class="boxL6"></div><div class="penSpot"></div><div class="halfLine"></div><div class="centerArc"></div>
             <span class="pitchTag">HALF PITCH · نیمهٔ زمین</span>
           </div>
-          <p class="formationHint">💡 بازیکن‌ها رو روی زمین <b>بکش و جابه‌جا کن</b> تا چیدمان دلخواهت ذخیره بشه؛ برای دیدن کارت کامل، بدون کشیدن روی بازیکن کلیک کن.</p>
+          <p class="formationHint">💡 جایگاه‌ها ثابته؛ برای تعویض، بازیکن رو <b>بکش</b> و روی هم‌تیمی روی زمین یا روی نیمکت رها کن.</p>
         </div>
         <div>
           <div class="card" style="margin-bottom:16px"><h3>📊 قدرت تیم در این سیستم</h3><div id="formationInfo"></div></div>
@@ -799,8 +883,7 @@ input,button,select,textarea{font-family:inherit}
     </section>
 
     <!-- TRANSFERS -->
-    <section id="sec-transfers" class="page">
-      <div class="sectionVisual trophyVisual"><img src="assets/images/club-trophy.jpg" alt="جام قهرمانی و تجهیزات باشگاه در دفتر مدیریت" loading="lazy" width="1440" height="900"><div><span class="eyebrow">THE NEXT SIGNING</span><h3>امضایی برای آیندهٔ باشگاه</h3><p>بازیکنان را مقایسه کن؛ استعداد مناسب، نه فقط گران‌ترین ستاره.</p></div><span class="visualTag">SCOUTING / TRANSFERS</span></div>
+    <section id="sec-transfers" class="page marketPage">
       <div class="card" style="margin-bottom:14px">
         <h3>🔄 بازار نقل‌وانتقالات لیگ برتر</h3>
         <p class="muted" style="font-size:13.5px;line-height:1.9">ستاره‌های تیم‌های دیگر لیگ رو بخر و تیم‌ت رو قهرمان کن! بودجهٔ فعلی: <b class="gold" id="marketBudget"></b> — روی هر بازیکن کلیک کن تا کارت کاملش رو ببینی.</p>
@@ -955,6 +1038,8 @@ input,button,select,textarea{font-family:inherit}
       </div>
       <div class="sbTeam"><div id="sbAwayCrest"></div><div><span class="teamVenue">میهمان</span><div class="nm" id="sbAwayName"></div></div></div>
     </div>
+    <div class="matchStage">
+    <div class="stageMain">
     <div class="stadiumToolbar"><div><span class="liveDot"></span><b id="liveStadiumName">ورزشگاه</b><span class="stadiumMeta" id="liveMatchHalf">نیمه اول</span></div><div class="viewControls"><button class="viewBtn" id="namesBtn" onclick="togglePlayerNames(this)" aria-pressed="false">نام بازیکن‌ها</button><button class="viewBtn" id="pitchZoomBtn" onclick="togglePitchZoom()" aria-pressed="false">⊕ بزرگ‌نمایی</button><button class="viewBtn" id="stadiumFocusBtn" onclick="toggleStadiumFocus()" aria-pressed="false">⛶ نمای سینمایی</button></div></div>
     <div class="stadiumFrame" id="stadiumFrame">
       <div class="stadiumViewport" id="stadiumViewport"><canvas id="matchCanvas" width="1600" height="1000" role="img" aria-label="نمای بالای ورزشگاه و پخش زنده مسابقه فوتبال"></canvas></div>
@@ -967,8 +1052,8 @@ input,button,select,textarea{font-family:inherit}
       <div class="speedRow"><button class="btn btnGhost" id="pauseBtn" onclick="togglePause()">⏸ مکث</button><div class="speedGroup" aria-label="سرعت پخش"><button class="speedBtn on" data-speed="1" onclick="setSpeed(1)">۱×</button><button class="speedBtn" data-speed="2" onclick="setSpeed(2)">۲×</button><button class="speedBtn" data-speed="4" onclick="setSpeed(4)">۴×</button><button class="speedBtn" data-speed="8" onclick="setSpeed(8)">۸×</button></div><button class="viewBtn" id="soundBtn" onclick="toggleSound(this)">🔊 صدا روشن</button></div>
       <div class="matchActions"><button class="btn btnGhost" id="skipBtn" onclick="skipMatch()">⏩ تا سوت پایان</button></div>
     </div>
-    <div class="matchGrid">
-      <div class="managerConsole">
+    </div>
+      <aside class="managerConsole compactDugout">
         <div class="consoleHeading"><div><span class="eyebrow">THE DUGOUT</span><h3>نیمکت فرماندهی</h3><p>تصمیم تو، جریان مسابقه را عوض می‌کند.</p></div><img src="assets/images/training-ground.jpg" alt="زمین تمرین و تجهیزات فوتبال" loading="lazy"></div>
         <div class="controlLabel">رویکرد تیم</div>
         <div class="mentalBtns" id="mentalRow">
@@ -987,7 +1072,9 @@ input,button,select,textarea{font-family:inherit}
           <div class="subCols"><div><h4>↗ خروج از زمین</h4><div id="subOutList" class="subList"></div></div><div><h4>↙ ورود به زمین</h4><div id="subInList" class="subList"></div></div></div>
           <button class="btn btnGreen" id="applySubBtn" onclick="applySub()" disabled>بازیکن خروجی و ورودی را انتخاب کن</button>
         </div>
-      </div>
+      </aside>
+    </div>
+    <div class="matchGrid">
       <div class="matchInsights">
         <div class="insightHeading"><span class="eyebrow">MATCH INTELLIGENCE</span><h3>نبض مسابقه</h3></div>
         <div class="matchStatsBar card" style="padding:13px 16px;margin-bottom:12px">
@@ -1203,20 +1290,23 @@ function faceHTML(p,team){
  if(!p.photo) return `<span class="faceWrap noPhoto">${svg}<span class="photoPh" title="عکس این بازیکن موجود نیست">📷</span></span>`;
  return `<span class="faceWrap">${svg}<img class="realPhoto" src="${p.photo}" alt="${p.name}" loading="lazy" onerror="this.remove()"></span>`;
 }
-function tierClass(r){return r>=86?'tierGold':r>=80?'tierLegend':r>=74?'tierRare':'tierCommon'}
+function tierClass(r){return r>=90?'tierIcon':r>=85?'tierElite':r>=80?'tierGold':r>=72?'tierSilver':'tierBronze'}
+const TIER_NAME={tierIcon:'ICON',tierElite:'ELITE',tierGold:'GOLD',tierSilver:'SILVER',tierBronze:'BRONZE'};
 function statLabels(p){
  if(p.pos==='GK') return [['واکنش',p.st.pac],['شیرجه',p.st.sho],['بازی با پا',p.st.pas],['جایگیری',p.st.dri],['دفاع',p.st.def],['قدرت',p.st.phy]];
  return [['سرعت',p.st.pac],['شوت',p.st.sho],['پاس',p.st.pas],['دریبل',p.st.dri],['دفاع',p.st.def],['قدرت',p.st.phy]];
 }
 function playerCard(p,team){
- const st=statLabels(p);
- return `<div class="pcard ${tierClass(p.rating)}" onclick="openPlayer(${team.id},${p.id})">
-   <div class="pcTop"><div class="pcRating">${fa(p.rating)}</div><span class="pcPos">${POS_FA[p.pos]}</span></div>
-   <div class="pcNum">${fa(p.num)}</div>
-   <div class="pcFace">${faceHTML(p,team)}</div>
-   <div class="pcName">${p.name}</div>
-   <div class="pcStats">${st.map(([l,v])=>`<span><b>${fa(v)}</b> ${l}</span>`).join('')}</div>
-   <div class="pcMorale">❤️ ${fa(Math.round(p.morale))} | ⚽ ${fa(p.goals)} گل${p.suspended?' | 🚫 محروم':''}</div>
+ const st=statLabels(p);const tc=tierClass(p.rating);
+ return `<div class="pcard ${tc}" onclick="openPlayer(${team.id},${p.id})">
+   <div class="fcLeft"><div class="fcRating">${fa(p.rating)}</div><div class="fcPos">${POS_FA[p.pos]}</div><div class="fcCrest">${crestSVG(team,22)}</div></div>
+   <div class="fcNum">${fa(p.num)}</div>
+   <div class="fcFace">${faceHTML(p,team)}</div>
+   <div class="fcName">${p.name}</div>
+   <div class="fcTier">${TIER_NAME[tc]}</div>
+   <div class="fcDiv"></div>
+   <div class="pcStats">${st.map(([l,v])=>`<span><b>${fa(v)}</b>${l}</span>`).join('')}</div>
+   <div class="pcMorale">❤️ ${fa(Math.round(p.morale))} | ⚽ ${fa(p.goals)}${p.suspended?' | 🚫':''}</div>
  </div>`;
 }
 
@@ -1270,6 +1360,15 @@ function newGameState(teamIdx,manager){
 /* ---------------- SQUAD / STRENGTH ---------------- */
 function effRating(p){return p.rating*(0.82+ (p.fitness/100)*0.18)}
 function bestXI(team,tactic){
+ const ov=S&&S.lineups&&team.id===S.myTeamId?S.lineups[tactic||'4-3-3']:null;
+ if(!ov||!ov.length)return autoXI(team,tactic);
+ const slots=new Array(11).fill(null);const used=new Set();
+ ov.slice(0,11).forEach((id,i)=>{const p=team.players.find(x=>x.id===id);if(p&&!p.suspended&&!used.has(p.id)){slots[i]=p;used.add(p.id)}});
+ const auto=autoXI(team,tactic).filter(p=>!used.has(p.id));
+ for(let i=0;i<11;i++){if(!slots[i]&&auto.length){slots[i]=auto.shift();used.add(slots[i].id)}}
+ return slots.filter(Boolean);
+}
+function autoXI(team,tactic){
  const f=FORMATIONS[tactic]||FORMATIONS['4-3-3'];
  const pool=[...team.players].filter(p=>!p.suspended).sort((a,b)=>effRating(b)-effRating(a));
  const xi=[];const used=new Set();
@@ -1445,6 +1544,7 @@ function ensureDefaults(){
  if(S.totalWages==null)S.totalWages=0;
  S.stadiumCustom=Object.assign({name:'',theme:'classic',pattern:'patV',postColor:'#ffffff',seat:'rgba(255,255,255,.13)',boardText:'',upgrades:{}},S.stadiumCustom||{});
  if(!S.customCoords)S.customCoords={};
+ if(!S.lineups)S.lineups={};
  if(S.captainId===undefined)S.captainId=null;
  if(!S.reports)S.reports=[];
  if(!S.cup)S.cup={stage:0,out:false};
@@ -1711,15 +1811,15 @@ function renderFormation(){
  $('tacticBtns').innerHTML=Object.keys(FORMATIONS).map(f=>`<button class="tacticBtn ${S.tactic===f?'on':''}" onclick="setTactic('${f}')">${fa(f)}</button>`).join('')+
    `<span class="muted" style="font-size:13px;align-self:center">${FORMATIONS[S.tactic].label}</span>`;
  const xi=bestXI(me,S.tactic);
- const spots=(S.customCoords&&S.customCoords[S.tactic])||COORDS[S.tactic];
+ const spots=COORDS[S.tactic];
  const pitch=$('pitchEl');
  pitch.querySelectorAll('.token').forEach(t=>t.remove());
  xi.forEach((p,i)=>{
    const [ac,dp]=spots[i]||[50,50];
    const d=document.createElement('div');
    d.className='token';d.style.left=clamp(6+(90-dp)*1.03,4,96)+'%';d.style.top=clamp(ac,5,95)+'%';d.dataset.idx=i;
-   d.innerHTML=`<div class="tRate">${fa(p.rating)}</div><div class="faceBox">${faceHTML(p,me)}</div><div class="tName">${p.name}</div>${S.captainId===p.id?'<div class="capBadge">کاپیتان</div>':''}`;
-   d.onpointerdown=ev=>startTokenDrag(ev,d,i,pitch);
+   d.innerHTML=`<div class="tRate">${fa(p.rating)}</div><div class="faceBox">${faceHTML(p,me)}</div><div class="tName"><span class="tNum">${fa(p.num)}</span>${p.name}</div>${S.captainId===p.id?'<div class="capBadge">کاپیتان</div>':''}`;
+   d.dataset.drop='slot';d.onpointerdown=ev=>startSwapDrag(ev,d,{kind:'slot',idx:i});
    pitch.appendChild(d);
  });
  if(xi.length<11){
@@ -1742,44 +1842,65 @@ function renderFormation(){
    <div style="margin-top:10px"><label class="muted" style="font-size:12.5px;font-weight:bold;display:block;margin-bottom:6px">🚩 کرنرزن تیم</label>
      <select class="inp" onchange="setCornerTaker(this.value)" style="padding:8px 10px;width:100%">${xi.map(p=>`<option value="${p.id}" ${p.id===S.cornerTakerId?'selected':''}>${p.name} ـ پاس ${fa(p.st.pas)}</option>`).join('')}</select>
      <p class="muted" style="font-size:12px;margin-top:5px">پیشنهاد خودکار: <b class="gold">${corT?corT.name:'—'}</b></p></div>
-   <p class="muted" style="font-size:12.5px;line-height:1.9">💡 بازیکن‌ها رو روی زمین <b>بکش و جابه‌جا کن</b> تا جایگیری دلخواهت ذخیره بشه و توی بازی زنده دقیقاً با همین چیدمان بازی کنن. بدون کشیدن روی بازیکن کلیک کن تا کارتش باز بشه.</p>
-   <button class="btn btnGhost" onclick="resetSpots()" style="margin-top:6px">↩️ بازنشانی چیدمان این سیستم</button>
+   <p class="muted" style="font-size:12.5px;line-height:1.9">💡 هر بازیکن رو <b>بکش</b> و روی هم‌تیمی یا روی نیمکت رها کن تا جابه‌جا بشن؛ جایگاه‌ها ثابته. بدون کشیدن، کلیک کن تا کارتش باز بشه.</p>
+   <button class="btn btnGhost" onclick="resetSpots()" style="margin-top:6px">↩️ بازنشانی ترکیب خودکار</button>
    ${S.buff.att||S.buff.def||S.buff.team?`<p style="font-size:13px;color:var(--green);line-height:1.9">🏋️ اثر تمرین فعال: حمله +${fa(S.buff.att)} | دفاع +${fa(S.buff.def)} | تیم +${fa(S.buff.team)}</p>`:''}`;
  const xiIds=new Set(xi.map(p=>p.id));
  const bench=me.players.filter(p=>!xiIds.has(p.id)).sort((a,b)=>b.rating-a.rating);
- $('benchList').innerHTML=bench.length?bench.map(p=>`
-   <div class="benchRow" onclick="openPlayer(${me.id},${p.id})">
-     <div class="mFace" style="width:38px;height:38px">${faceHTML(p,me)}</div>
-     <span class="posDot">${POS_FA[p.pos]}</span>
-     <span style="flex:1">${p.name}</span>
-     <span class="muted" style="font-size:12px">❤️ ${fa(Math.round(p.morale))} 🔋 ${fa(Math.round(p.fitness))}</span>
-     <b class="gold">${fa(p.rating)}</b>
-   </div>`).join(''):'<p class="muted" style="font-size:13.5px">نیمکت خالیه!</p>';
+ $('benchList').innerHTML=bench.length?`<div class="benchSliderWrap"><button class="sldBtn" onclick="slideBench(-1)" aria-label="قبلی">‹</button><div class="benchSlider" id="benchSlider">${bench.map(p=>`<div class="benchItem" data-drop="bench" data-id="${p.id}"><span class="bNum">${fa(p.num)}</span><div class="bFace">${faceHTML(p,me)}</div><b class="bName">${p.name}</b><span class="bMeta">${POS_FA[p.pos]} · ⭐ ${fa(p.rating)}</span><span class="bMeta">❤️ ${fa(Math.round(p.morale))} 🔋 ${fa(Math.round(p.fitness))}</span></div>`).join('')}</div><button class="sldBtn" onclick="slideBench(1)" aria-label="بعدی">›</button></div>`:'<p class="muted" style="font-size:13.5px">نیمکت خالیه!</p>';
+ $('benchList').querySelectorAll('.benchItem').forEach(el=>{el.onpointerdown=ev=>startSwapDrag(ev,el,{kind:'bench',id:+el.dataset.id})});
 }
-function startTokenDrag(ev,d,i,pitch){
+function slideBench(d){const el=$('benchSlider');if(el)el.scrollBy({left:d*240,behavior:'smooth'})}
+function startSwapDrag(ev,el,src){
+ if(ev.button!==undefined&&ev.button!==0)return;
  ev.preventDefault();
- const rect=pitch.getBoundingClientRect();
- const sx=ev.clientX,sy=ev.clientY;
- const orig=[parseFloat(d.style.left)||50,parseFloat(d.style.top)||50];
- let moved=false;
+ const sx=ev.clientX,sy=ev.clientY;let moved=false,ghost=null;
+ const clearHot=()=>document.querySelectorAll('.dropHot').forEach(x=>x.classList.remove('dropHot'));
  const mv=e=>{
-   if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>6)moved=true;
-   const dx=(e.clientX-sx)/rect.width*100,dy=(e.clientY-sy)/rect.height*100;
-   d.style.left=clamp(orig[0]+dx,4,96)+'%';d.style.top=clamp(orig[1]+dy,4,96)+'%';d.style.zIndex=9;
- };
- const up=()=>{
-   window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);
-   d.style.zIndex='';
-   if(moved){
-     if(!S.customCoords)S.customCoords={};
-     if(!S.customCoords[S.tactic])S.customCoords[S.tactic]=COORDS[S.tactic].map(c=>[...c]);
-     const _l=parseFloat(d.style.left),_t=parseFloat(d.style.top);S.customCoords[S.tactic][i]=[Math.round(clamp(_t,4,96)),Math.round(clamp(90-(_l-6)/1.03,4,96))];
-     save();sndClick();toast('💾 جایگیری بازیکن ذخیره شد');
-   }else{
-     const me=myTeam();const xi=bestXI(me,S.tactic);const p=xi[i];if(p)openPlayer(me.id,p.id);
+   if(!moved){
+     if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)<=6)return;
+     moved=true;ghost=el.cloneNode(true);ghost.classList.add('dragGhost');ghost.style.width=el.offsetWidth+'px';
+     document.body.appendChild(ghost);el.classList.add('dragSrc');
    }
+   ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
+   clearHot();const t=dropTargetAt(e.clientX,e.clientY,src);if(t)t.el.classList.add('dropHot');
+ };
+ const up=e=>{
+   window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);
+   if(ghost)ghost.remove();el.classList.remove('dragSrc');clearHot();
+   const me=myTeam();
+   if(!moved){
+     if(src.kind==='slot'){const p=bestXI(me,S.tactic)[src.idx];if(p)openPlayer(me.id,p.id)}
+     else openPlayer(me.id,src.id);
+     return;
+   }
+   const t=dropTargetAt(e.clientX,e.clientY,src);if(t)applySwap(src,t);
  };
  window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);
+}
+function dropTargetAt(x,y,src){
+ for(const e of document.elementsFromPoint(x,y)){
+   const tk=e.closest?e.closest('[data-drop]'):null;if(!tk)continue;
+   if(tk.dataset.drop==='slot'){if(src.kind==='slot'&&+tk.dataset.idx===src.idx)return null;return {kind:'slot',idx:+tk.dataset.idx,el:tk}}
+   if(tk.dataset.drop==='bench'){if(src.kind==='bench'&&+tk.dataset.id===src.id)return null;return {kind:'bench',id:+tk.dataset.id,el:tk}}
+ }
+ return null;
+}
+function applySwap(src,t){
+ const me=myTeam();
+ const newIds=bestXI(me,S.tactic).map(p=>p.id);
+ if(src.kind==='slot'&&t.kind==='slot'){[newIds[src.idx],newIds[t.idx]]=[newIds[t.idx],newIds[src.idx]]}
+ else{
+   const benchId=src.kind==='bench'?src.id:t.id;
+   const bp=me.players.find(p=>p.id===benchId);if(!bp)return;
+   if(bp.suspended){toast('🚫 این بازیکن محروم است و نمی‌تواند بازی کند');return}
+   if(src.kind==='slot')newIds[src.idx]=bp.id;else newIds[t.idx]=bp.id;
+ }
+ S.lineups=S.lineups||{};S.lineups[S.tactic]=newIds;save();
+ const gk=me.players.find(p=>p.id===newIds[0]);
+ if(gk&&gk.pos!=='GK')toast('⚠️ دروازه‌بان اصلی در دروازه نیست؛ مطمئن شو!');
+ else toast('🔁 بازیکن‌ها جابه‌جا شدند');
+ renderAll();
 }
 function setCaptain(v){
  S.captainId=v?+v:null;
@@ -1789,7 +1910,7 @@ function setCaptain(v){
 }
 function setPenTaker(v){S.penTakerId=v?+v:null;renderAll();toast('⚽ پنالتی‌زن ذخیره شد')}
 function setCornerTaker(v){S.cornerTakerId=v?+v:null;renderAll();toast('🚩 کرنرزن ذخیره شد')}
-function resetSpots(){if(S.customCoords)delete S.customCoords[S.tactic];renderAll();toast('↩️ چیدمان این سیستم بازنشانی شد')}
+function resetSpots(){if(S.lineups)delete S.lineups[S.tactic];renderAll();toast('↩️ ترکیب این سیستم به حالت خودکار برگشت')}
 
 function setTactic(f){S.tactic=f;addNews(`📋 سیستم تیم به ${fa(f)} تغییر کرد.`);renderAll();toast(`📋 سیستم ${fa(f)} انتخاب شد`)}
 
@@ -2539,21 +2660,31 @@ function paintStadium(ctx,visual){
  ctx.fillStyle='#061c2b';ctx.fillRect(VIEW.x,VIEW.y-15,1120,9);ctx.fillRect(VIEW.x,VIEW.y+665,1120,9);
  ctx.fillStyle='#59e8d7';for(let i=0;i<26;i++){ctx.fillRect(VIEW.x+8+i*43,VIEW.y-13,28,2);ctx.fillRect(VIEW.x+8+i*43,VIEW.y+668,28,2)}
 }
+function shirtPath(x,y,s){
+ const q=(a,b)=>[x+a*s,y+b*s];
+ g.beginPath();
+ g.moveTo(...q(-.42,-1.05));
+ g.quadraticCurveTo(...q(0,-.6),...q(.42,-1.05));
+ g.lineTo(...q(1.02,-.82));g.lineTo(...q(1.42,-.18));g.lineTo(...q(1.02,.12));
+ g.lineTo(...q(.82,0));g.lineTo(...q(.82,1.12));g.lineTo(...q(-.82,1.12));g.lineTo(...q(-.82,0));
+ g.lineTo(...q(-1.02,.12));g.lineTo(...q(-1.42,-.18));g.lineTo(...q(-1.02,-.82));
+ g.closePath();
+}
 function drawPlayer(p,scale){
  if(p.off)return;
  const r=1.85*scale;
  if(p.down>0){g.fillStyle=COL[p.t];g.beginPath();g.ellipse(p.x,p.y,r*1.4,r*.5,.5,0,7);g.fill();return}
- circ(g,p.x+.35,p.y+.55,r*1.12,'#00101b6b');
- if(p===B.owner){g.lineWidth=.15;circ(g,p.x,p.y,r+.55,'#ffffffaa',false)}
+ const s=r*.92,cx=p.x,cy=p.y-.12*r;
+ g.fillStyle='#00101b6b';g.beginPath();g.ellipse(p.x+.35,p.y+r*.95,s*1.0,s*.34,0,0,7);g.fill();
  const shirt=p.gk?(p.t?'#9b74e8':'#46dbdf'):COL[p.t];
- circ(g,p.x,p.y,r+.15,'#f4f8ffcf');circ(g,p.x,p.y,r,shirt);
- g.strokeStyle=p.t?'#af282d':'#b9921b';g.lineWidth=.18;g.beginPath();g.moveTo(p.x-r*.8,p.y-r*.65);g.lineTo(p.x+r*.8,p.y-r*.65);g.stroke();
- // Large, isolated shirt numbers use actual squad numbers, including substitutes.
+ shirtPath(cx,cy,s);g.lineWidth=.32;g.lineJoin='round';g.strokeStyle=p===B.owner?'#fff6a8':'#f4f8ffe6';g.stroke();
+ shirtPath(cx,cy,s);g.fillStyle=shirt;g.fill();
+ g.strokeStyle=p.t?'#af282d':'#b9921b';g.lineWidth=.3;g.beginPath();g.moveTo(cx-.42*s,cy-1.05*s);g.quadraticCurveTo(cx,cy-.55*s,cx+.42*s,cy-1.05*s);g.stroke();
  g.direction='ltr';g.textAlign='center';g.textBaseline='middle';
- g.font=`900 ${(p.n<10?2.45:2.1)*scale}px Tahoma`;
- g.lineWidth=.16;g.strokeStyle=p.t?'#492025':'#fff5bb';g.strokeText(fa(p.n),p.x,p.y+.13*scale);
- g.fillStyle=p.t?'#fff':'#17250e';g.fillText(fa(p.n),p.x,p.y+.13*scale);
- if(p.yc){g.fillStyle='#ffdf37';g.fillRect(p.x+r*.65,p.y-r*1.1,.65*scale,.92*scale)}
+ g.font=`900 ${(p.n<10?1.45:1.2)*s}px Tahoma`;
+ g.lineWidth=.16;g.strokeStyle=p.t?'#492025':'#fff5bb';g.strokeText(fa(p.n),cx,cy+.2*s);
+ g.fillStyle=p.t?'#fff':'#17250e';g.fillText(fa(p.n),cx,cy+.2*s);
+ if(p.yc){g.fillStyle='#ffdf37';g.fillRect(cx+.62*s,cy-.9*s,.65*scale,.92*scale)}
  if(p===B.owner||options.showNames?.()){
   const name=p.record.name;
   g.font=`bold ${1.12*scale}px Tahoma`;g.direction='rtl';
@@ -2596,7 +2727,7 @@ return {
 /* Adapter: the supplied simulation is the sole source of scores and match stats. */
 function engineFormation(t){
  const tactic=t?M.oppTactic:S.tactic;
- const coords=(!t&&S.customCoords&&S.customCoords[tactic])||COORDS[tactic]||COORDS['4-3-3'];
+ const coords=COORDS[tactic]||COORDS['4-3-3'];
  return coords.map((v,i)=>i===0?[4,34]:[clamp((90-v[1])*1.03,6,90),clamp(v[0]*.68,3,65)]);
 }
 function syncEngine(){
@@ -2632,8 +2763,8 @@ function openMatch(quick){
  $('liveStadiumName').textContent=stadiumNameOf(teamById(fx.home));
  $('engineMyTeamName').textContent=me.name;$('engineOppTeamName').textContent=opp.name;
  const h=teamById(fx.home),a=teamById(fx.away);
- $('sbHomeCrest').innerHTML=crestSVG(h,52);$('sbHomeName').textContent=h.name;
- $('sbAwayCrest').innerHTML=crestSVG(a,52);$('sbAwayName').textContent=a.name;
+ $('sbHomeCrest').innerHTML=crestSVG(h,112);$('sbHomeName').textContent=h.name;
+ $('sbAwayCrest').innerHTML=crestSVG(a,112);$('sbAwayName').textContent=a.name;
  $('sbStatus').textContent=fx.cup?CUP_STAGE_NAMES[fx.stage]:('لیگ برتر ایران ـ هفتهٔ '+fa(S.week));
  $('commentary').textContent='';$('fullTimeBox').classList.add('hidden');
  setMatchControlsLocked(false);$('skipBtn').classList.remove('hidden');$('skipBtn').disabled=false;
@@ -2859,7 +2990,11 @@ function showFullTimeStats(fx,gate,wages,myRes,fansBefore){
  const resTxt=myRes==='win'?'🏆 برد':myRes==='loss'?'😔 باخت':'🤝 مساوی';
  box.innerHTML=`
   <h3 style="margin-bottom:6px">📊 گزارش کامل مسابقه ـ ${resTxt}</h3>
-  <div class="fullTimeScore" aria-label="نتیجه نهایی میزبان و میهمان"><strong>${h.name}</strong><bdi>${fa(fx.hg)}</bdi><span>:</span><bdi>${fa(fx.ag)}</bdi><strong>${a.name}</strong></div>
+  <div class="ftHero" aria-label="نتیجه نهایی">
+    <div class="ftTm">${crestSVG(h,118)}<b>${h.name}</b><span class="muted">میزبان</span></div>
+    <div class="ftSc"><bdi>${fa(fx.hg)} : ${fa(fx.ag)}</bdi><small>FULL TIME</small></div>
+    <div class="ftTm">${crestSVG(a,118)}<b>${a.name}</b><span class="muted">میهمان</span></div>
+  </div>
   <p class="muted" style="font-size:12px;line-height:1.9;margin-bottom:14px">${motm?`⭐ بهترین بازیکن زمین: <b class="gold">${motm.p.name}</b> (${M.myXI.includes(motm.p)?myTeam().name:opp.name})`:''}</p>
   <div class="ftGrid">
     <div class="ftStat"><span class="muted" style="font-size:12px;display:block">🎛️ مالکیت توپ (تو ـ حریف)</span><span class="v">${fa(pm)}٪ ـ ${fa(100-pm)}٪</span></div>
