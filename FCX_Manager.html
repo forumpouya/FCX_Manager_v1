@@ -2228,7 +2228,6 @@ function renderStadiumPreview(){
  const t1=$('previewAdTop'),t2=$('previewAdBot');if(t1)t1.textContent='🪧 '+txt;if(t2)t2.textContent='🪧 '+txt;
  paintStadium(cv.getContext('2d'),sc);
 }
-stadiumArtwork.addEventListener('load',()=>renderStadiumPreview());
 function renderStadiumCard(){
  const inp=$('stadiumNameInput');if(!inp||!S)return;
  const me=myTeam();
@@ -2544,6 +2543,7 @@ function renderSubCards(){
 
 function updateSubUI(){const e=$('subCount');if(e&&M)e.textContent=`(${fa(3-(M.subsUsed||0))} تعویض باقی مونده)`}
 const stadiumArtwork=new Image();stadiumArtwork.src='assets/images/stadium-aerial.jpg';
+stadiumArtwork.addEventListener('load',()=>renderStadiumPreview());
 
 /* Canvas gameplay supplied in match-engine.html, scoped to one managed fixture.
    Physics, decisions, restarts and half-time run in this engine only. */
