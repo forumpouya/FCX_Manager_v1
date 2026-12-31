@@ -190,7 +190,7 @@ test('players with a real photo show no generated viewbox behind the picture',()
 test('the dashboard news shows the last four items and keeps at most twelve',()=>{
  assert.match(script,/const items=S\.news\.slice\(0,12\)/);
  const scroll=html.slice(html.lastIndexOf('#sec-dashboard .newsScroll{')).split('}')[0];
- assert.match(scroll,/max-height:1\d\dpx/,'the news window must stay small');
+ assert.match(scroll,/max-height:none!important/,'the news window matches the next-match card height');
  assert.match(scroll,/overflow-y:auto/,'the rest of the news is reachable by scrolling');
 });
 
@@ -335,7 +335,7 @@ test('the dashboard keeps the team status short and gives the club news the room
  const status=html.slice(html.lastIndexOf('#sec-dashboard .statusCard{')).split('}')[0];
  assert.match(status,/flex:0 0 auto/);
  const news=html.slice(html.lastIndexOf('#sec-dashboard .newsCard{')).split('}')[0];
- assert.match(news,/flex:0 1 auto/,'the news panel hugs its content and scrolls inside');
+ assert.match(news,/flex:1 1 0!important/,'the news panel stretches to the start card height and scrolls inside');
  assert.match(html,/class="newsScroll" id="newsList"/);
 });
 

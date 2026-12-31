@@ -1454,6 +1454,117 @@ input,button,select,textarea{font-family:inherit}
   .reportItem strong{grid-column:2;grid-row:2}
 }
 
+/* ================================================================
+   v16 — very dark start screen, full-height news, red/green/blue
+   line gradients everywhere, compact team power, equal-height
+   stadium settings and full-width stadium upgrades
+   ================================================================ */
+:root{
+  --line-fw:linear-gradient(90deg,#b91c1c,#ef4444,#ff8a8a);
+  --line-mf:linear-gradient(90deg,#15803d,#22c55e,#6ee7a0);
+  --line-df:linear-gradient(90deg,#1d4ed8,#3b82f6,#74c0fc);
+  --line-gk:linear-gradient(90deg,#1e293b,#475569,#94a3b8);
+}
+body{
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(46,229,122,.06),transparent 60%),
+    radial-gradient(800px 500px at 0% 110%,rgba(245,197,66,.05),transparent 55%),
+    linear-gradient(160deg,#020507,#050a0d 55%,#010305);
+}
+.bg-orbs i{opacity:.13}
+#startScreen{
+  background:linear-gradient(180deg,rgba(1,4,7,.96),rgba(2,6,9,.975) 55%,rgba(1,3,5,.99)),
+    url('assets/images/stadium-aerial.jpg') center/cover no-repeat fixed;
+  background-color:#020507;
+}
+.hero{border-color:rgba(255,255,255,.08);background:#03080c!important}
+.hero::before{background:linear-gradient(#02070bee,#030a0fe3),url('assets/images/stadium-aerial.jpg') center/cover;filter:brightness(.55)}
+.startBox{background:rgba(10,16,20,.72);border-color:rgba(255,255,255,.09)}
+#startScreen .card{background:rgba(10,17,22,.8)}
+
+/* News box grows to the exact height of the next-match (start) card. */
+#sec-dashboard .dashSide{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+#sec-dashboard .newsCard{flex:1 1 0!important;min-height:0;display:flex;flex-direction:column}
+#sec-dashboard .newsScroll{flex:1 1 auto!important;max-height:none!important;min-height:88px;overflow-y:auto;overflow-x:hidden}
+#sec-dashboard .newsScroll:has(>p){justify-content:center;text-align:center}
+
+/* Gradient bars for lines: attack = red, midfield = green, defense = blue. */
+.barFill.redFill{background:var(--line-fw)}
+.barFill.greenFill{background:var(--line-mf)}
+.barFill.blueFill{background:var(--line-df)}
+.posTag.pos-fw{--role-bg:var(--line-fw);--role-border:#ff6b6b;background:var(--line-fw)!important;border-color:#ff6b6b!important}
+.posTag.pos-mf{--role-bg:var(--line-mf);--role-border:#5ce88f;background:var(--line-mf)!important;border-color:#5ce88f!important}
+.posTag.pos-df{--role-bg:var(--line-df);--role-border:#78b9ff;background:var(--line-df)!important;border-color:#78b9ff!important}
+.posTag.pos-gk{--role-bg:var(--line-gk);--role-border:#94a3b8;background:var(--line-gk)!important;border-color:#94a3b8!important}
+.fwTxt{color:#ff8a8a}.mfTxt{color:#6ee7a0}.dfTxt{color:#8cc6ff}
+.strengthTiles .tile-fw{background:var(--line-fw);border-color:#ff6b6b66}
+.strengthTiles .tile-mf{background:var(--line-mf);border-color:#5ce88f66}
+.strengthTiles .tile-df{background:var(--line-df);border-color:#78b9ff66}
+.strengthTiles .tile-fw small,.strengthTiles .tile-mf small,.strengthTiles .tile-df small{color:#ffffffd9}
+.strengthTiles .tile-fw b,.strengthTiles .tile-mf b,.strengthTiles .tile-df b{color:#fff;text-shadow:0 2px 8px #0005}
+/* Formation pitch: three horizontal line-gradient bands + per-token energy & line stripe. */
+#pitchEl .lineBands{position:absolute;top:0;left:0;right:0;height:15px;display:flex;direction:ltr;z-index:2;pointer-events:none;border-radius:12px 12px 0 0;overflow:hidden}
+#pitchEl .lineBands span{flex:1;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000b;letter-spacing:.3px}
+#pitchEl .lineBands .lb-fw{background:var(--line-fw)}
+#pitchEl .lineBands .lb-mf{background:var(--line-mf)}
+#pitchEl .lineBands .lb-df{background:var(--line-df)}
+#pitchEl .token.line-fw::after,#pitchEl .token.line-mf::after,#pitchEl .token.line-df::after,#pitchEl .token.line-gk::after{content:'';display:block;height:3px;border-radius:99px;margin-top:2px;box-shadow:0 2px 5px #0006}
+#pitchEl .token.line-fw::after{background:var(--line-fw)}
+#pitchEl .token.line-mf::after{background:var(--line-mf)}
+#pitchEl .token.line-df::after{background:var(--line-df)}
+#pitchEl .token.line-gk::after{background:var(--line-gk)}
+#pitchEl .token .tFit{margin-top:2px;font-size:9px;font-weight:bold;color:#fff;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:1px 5px;direction:ltr}
+#pitchEl .token .tFit.low{color:#ff9a9a;border-color:#ff6b6b88}
+
+/* Compact "قدرت تیم در این سیستم" panel. */
+#sec-formation .formationInfoCard{padding:12px 13px}
+#sec-formation .formationInfoCard>h3{font-size:14px;margin:0 0 7px}
+#sec-formation .strengthHero{padding:7px 10px;border-radius:10px}
+#sec-formation .strengthHero b{font-size:27px;line-height:1}
+#sec-formation .strengthHero small{font-size:9px;margin-top:1px}
+#sec-formation .strengthTactic{padding:4px 8px;font-size:13px;border-radius:8px}
+#sec-formation .strengthTiles{gap:5px;margin:7px 0}
+#sec-formation .strengthTiles>span{padding:5px 4px;border-radius:8px}
+#sec-formation .strengthTiles small{font-size:9px;margin-bottom:1px}
+#sec-formation .strengthTiles b{font-size:16px}
+#sec-formation .strengthBars{gap:4px;margin-top:4px}
+#sec-formation .strengthBars .barRow .bHead{font-size:11.5px;margin-bottom:3px}
+#sec-formation .strengthBars .barTrack{height:8px}
+#sec-formation .strengthExplain{padding:5px 8px;margin:6px 0 0;font-size:9px;line-height:1.5}
+#sec-formation .formationInfoCard select{min-height:30px;padding:5px 8px;border-radius:8px;font-size:11px}
+#sec-formation .formationInfoCard .btn{min-height:30px;padding:6px 12px;font-size:11px;border-radius:8px}
+#sec-formation .formationInfoCard label{font-size:11px!important;margin-bottom:4px!important}
+#sec-formation .formationInfoCard .muted{font-size:11px!important}
+#sec-formation .formationInfoCard>p.muted{margin-top:4px!important;line-height:1.55!important}
+
+/* Stadium: settings card height === stadium showcase height;
+   every stadium upgrade lives in the full-width section below. */
+#sec-stadium .stadiumLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:16px;align-items:stretch;direction:ltr}
+#sec-stadium .stadiumSettings{position:relative;min-width:0;direction:rtl}
+#sec-stadium .stadiumSettingsCard{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;overflow:hidden}
+#sec-stadium .stadiumSettingsHead{flex:0 0 auto;display:block;margin-bottom:9px}
+#sec-stadium .stadiumSettings .stadiumCust{flex:1 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;padding-left:4px;align-content:start}
+#sec-stadium .stadiumSettings .custPanel{padding:8px 9px}
+#sec-stadium .stadiumSettings .custPanel h4{font-size:11px;margin:0 0 6px}
+#sec-stadium .stadiumSettings .tacticBtn,#sec-stadium .stadiumSettings .choiceBtn{min-height:28px;padding:5px 7px;font-size:10.5px}
+#sec-stadium .stadiumShowcase{min-width:0;direction:rtl;position:static!important;align-self:stretch}
+#sec-stadium .stadiumMainCard{margin-bottom:0}
+#sec-stadium .stadiumUpgradesCard{margin-top:16px;padding:16px}
+#sec-stadium .stadiumUpgradesCard>h3,#sec-stadium .stadiumUpgradesCard>h4{font-size:15px!important;color:#ffe08a!important;margin:0 0 12px!important}
+#sec-stadium .stadiumUpgradesCard .shopGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:0!important}
+#sec-stadium .stadiumUpgradesCard .shopCard{padding:12px;border-radius:12px;background:#091722}
+#sec-stadium .stadiumUpgradesCard .shopDesc{font-size:11px;line-height:1.6}
+@media(max-width:1100px){
+  #sec-stadium .stadiumLayout{grid-template-columns:1fr;direction:rtl}
+  #sec-stadium .stadiumSettings{position:static}
+  #sec-stadium .stadiumSettingsCard{position:static}
+  #sec-stadium .stadiumSettings .stadiumCust{overflow:visible;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  #sec-stadium .stadiumUpgradesCard .shopGrid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+}
+@media(max-width:700px){
+  #sec-stadium .stadiumUpgradesCard .shopGrid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -1614,6 +1725,7 @@ input,button,select,textarea{font-family:inherit}
         <div class="formationPitchColumn">
           <div class="pitch" id="pitchEl">
             <div class="goalL"></div><div class="boxL"></div><div class="boxL6"></div><div class="penSpot"></div><div class="halfLine"></div><div class="centerArc"></div>
+            <div class="lineBands" aria-hidden="true"><span class="lb-fw">خط حمله</span><span class="lb-mf">خط میانی</span><span class="lb-df">خط دفاع</span></div>
             <span class="pitchTag">HALF PITCH · نیمهٔ زمین</span>
           </div>
           <p class="formationHint">💡 جایگاه‌ها ثابته؛ برای تعویض، بازیکن رو <b>بکش</b> و روی هم‌تیمی روی زمین یا روی نیمکت رها کن.</p>
@@ -1757,10 +1869,6 @@ input,button,select,textarea{font-family:inherit}
           </div>
         </div>
           </div>
-          <div class="card stadiumUpgradesCard">
-        <h4 style="font-size:14px;color:var(--muted);margin:18px 0 10px">🛒 ارتقاهای استادیوم</h4>
-                <div class="shopGrid" id="stadiumShopGrid" style="margin-top:6px"></div>
-          </div>
         </div>
         <div class="stadiumShowcase">
           <div class="card stadiumMainCard">
@@ -1779,6 +1887,11 @@ input,button,select,textarea{font-family:inherit}
         </div>
           </div>
         </div>
+      </div>
+      <div class="card stadiumUpgradesCard">
+        <h3>🛒 ارتقاهای استادیوم</h3>
+        <p class="muted" style="font-size:12.5px;margin:-6px 0 12px">همهٔ آیتم‌های ارتقای ورزشگاه در یکجا — نورافکن، اسکوربرد، چمن هیبریدی، موزه، سقف و جایگاه ویژه.</p>
+        <div class="shopGrid" id="stadiumShopGrid"></div>
       </div>
     </section>
 
@@ -2170,7 +2283,7 @@ function playerCard(p,team){
    <div class="fcTier">${TIER_NAME[tc]}</div>
    <div class="fcDiv"></div>
    <div class="pcStats">${st.map(([l,v])=>`<span><b>${fa(v)}</b>${l}</span>`).join('')}</div>
-   <div class="pcMorale">❤️ ${fa(Math.round(p.morale))} | ⚽ ${fa(p.goals)}${p.suspended?' | 🚫':''}</div>
+   <div class="pcMorale">❤️ ${fa(Math.round(p.morale))} · 🔋 ${fa(Math.round(p.fitness))} | ⚽ ${fa(p.goals)}${p.suspended?' | 🚫':''}</div>
  </div>`;
 }
 
@@ -2521,8 +2634,9 @@ function renderDashboard(){
        <div>${crestSVG(isHome?opp:me,84)}<div class="tn">${isHome?opp.name:me.name}</div><div class="muted" style="font-size:12.5px">قدرت: ${fa(Math.round((isHome?opS:myS).ovr))}</div></div>
      </div>
      <div class="matchMeta">
-       <span class="pill">🎯 حملهٔ تو: <b>${fa(myS.att)}</b> ـ دفاع حریف: <b>${fa(opS.def)}</b></span>
-       <span class="pill">🛡️ دفاع تو: <b>${fa(myS.def)}</b> ـ حملهٔ حریف: <b>${fa(opS.att)}</b></span>
+       <span class="pill" style="border-color:#ef444466;background:linear-gradient(90deg,#b91c1c33,#ef444422)">🎯 <span class="fwTxt">حملهٔ تو: <b>${fa(myS.att)}</b></span> ـ دفاع حریف: <b class="dfTxt">${fa(opS.def)}</b></span>
+       <span class="pill" style="border-color:#3b82f666;background:linear-gradient(90deg,#1d4ed833,#3b82f622)">🛡️ <span class="dfTxt">دفاع تو: <b>${fa(myS.def)}</b></span> ـ حملهٔ حریف: <b class="fwTxt">${fa(opS.att)}</b></span>
+       <span class="pill" style="border-color:#22c55e66;background:linear-gradient(90deg,#15803d33,#22c55e22)">⚙️ <span class="mfTxt">خط میانی تو: <b>${fa(myS.mid)}</b></span></span>
      </div>
      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
        <button class="btn btnGreen" onclick="openMatch(false)" style="font-size:16px;padding:14px 34px">▶️ شروع بازی</button>
@@ -2544,8 +2658,8 @@ function renderDashboard(){
    </div>`;
  }
  const st=teamStrengths(me,S.tactic,true);
- const ringRow=[ringGauge('قدرت حمله',st.att,'#ff7a59'),ringGauge('خط میانی',st.mid,'#4da3ff'),ringGauge('قدرت دفاع',st.def,'#f5c542'),ringGauge('روحیه',st.morale,'#ff5fa2'),ringGauge('آمادگی',st.fitness,'#2ee57a')].join('');
- $('statusBars').innerHTML=`<div class="ringRow">${ringRow}</div><div class="statusFoot">قدرت کلی: <b>${fa(Math.round(st.ovr))}</b> · سیستم فعلی: <b>${fa(S.tactic)}</b> (${FORMATIONS[S.tactic].label})${S.streak>=2?` · 🔥 ${fa(S.streak)} برد پیاپی`:''}</div>`;
+ const ringRow=[ringGauge('قدرت حمله',st.att,'#ef4444'),ringGauge('خط میانی',st.mid,'#22c55e'),ringGauge('قدرت دفاع',st.def,'#3b82f6'),ringGauge('روحیه',st.morale,'#ff5fa2'),ringGauge('آمادگی',st.fitness,'#2ee57a')].join('');
+ $('statusBars').innerHTML=`<div class="ringRow">${ringRow}</div><div style="display:grid;gap:5px;margin-top:8px">${barRow('⚽ خط حمله',st.att,'redFill')}${barRow('⚙️ خط میانی',st.mid,'greenFill')}${barRow('🛡️ خط دفاع',st.def,'blueFill')}</div><div class="statusFoot">قدرت کلی: <b>${fa(Math.round(st.ovr))}</b> · سیستم فعلی: <b>${fa(S.tactic)}</b> (${FORMATIONS[S.tactic].label})${S.streak>=2?` · 🔥 ${fa(S.streak)} برد پیاپی`:''}</div>`;
  // mini table
  const tbl=sortedTable();
  $('miniTable').innerHTML=`<table><tr><th>#</th><th style="text-align:right">تیم</th><th>بازی</th><th>برد</th><th>امتیاز</th></tr>${
@@ -2558,13 +2672,13 @@ function renderDashboard(){
    <div class="scorerRow" style="cursor:pointer" onclick="openPlayer(${t.id},${p.id})">
      <b class="gold" style="width:26px;text-align:center">${fa(i+1)}</b>
      <div class="mFace" style="width:44px;height:44px">${faceHTML(p,t)}</div>
-     <div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:14px">${p.name} ${positionTag(p.pos)}</div><div class="muted" style="font-size:12px">${t.name}</div></div>
+     <div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:14px">${p.name} ${positionTag(p.pos)}</div><div class="muted" style="font-size:12px">${t.name} · 🔋 ${fa(Math.round(p.fitness||0))}</div></div>
      <b style="color:var(--green)">⚽ ${fa(p.goals)}</b>
    </div>`).join(''):'<p class="muted" style="font-size:14px;line-height:2">هنوز کسی گل نزده! اولین بازی لیگ رو انجام بده تا آقای گل‌ها مشخص بشن.</p>';
  const _al=allAssists().slice(0,8);
- const _ae=$('assistList');if(_ae)_ae.innerHTML=_al.length?_al.map(({p,t},i)=>`<div class="scorerRow" style="cursor:pointer" onclick="openPlayer(${t.id},${p.id})"><b class="gold" style="width:26px;text-align:center">${fa(i+1)}</b><div class="mFace" style="width:44px;height:44px">${faceHTML(p,t)}</div><div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:14px">${p.name}</div><div class="muted" style="font-size:12px">${t.name}</div></div><b style="color:var(--green)">🎯 ${fa(p.assists)}</b></div>`).join(''):'<p class="muted" style="font-size:14px;line-height:2">هنوز پاس گلی ثبت نشده!</p>';
+ const _ae=$('assistList');if(_ae)_ae.innerHTML=_al.length?_al.map(({p,t},i)=>`<div class="scorerRow" style="cursor:pointer" onclick="openPlayer(${t.id},${p.id})"><b class="gold" style="width:26px;text-align:center">${fa(i+1)}</b><div class="mFace" style="width:44px;height:44px">${faceHTML(p,t)}</div><div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:14px">${p.name}</div><div class="muted" style="font-size:12px">${t.name} · 🔋 ${fa(Math.round(p.fitness||0))}</div></div><b style="color:var(--green)">🎯 ${fa(p.assists)}</b></div>`).join(''):'<p class="muted" style="font-size:14px;line-height:2">هنوز پاس گلی ثبت نشده!</p>';
  const _cl=allKeepers().slice(0,8);
- const _ce=$('cleanList');if(_ce)_ce.innerHTML=_cl.length?_cl.map(({p,t},i)=>`<div class="scorerRow" style="cursor:pointer" onclick="openPlayer(${t.id},${p.id})"><b class="gold" style="width:26px;text-align:center">${fa(i+1)}</b><div class="mFace" style="width:44px;height:44px">${faceHTML(p,t)}</div><div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:14px">${p.name}</div><div class="muted" style="font-size:12px">${t.name}</div></div><b style="color:var(--green)">🧤 ${fa(p.clean||0)}</b></div>`).join(''):'<p class="muted" style="font-size:14px;line-height:2">هنوز هیچ دروازه‌بانی کلین‌شیت نکرده!</p>';
+ const _ce=$('cleanList');if(_ce)_ce.innerHTML=_cl.length?_cl.map(({p,t},i)=>`<div class="scorerRow" style="cursor:pointer" onclick="openPlayer(${t.id},${p.id})"><b class="gold" style="width:26px;text-align:center">${fa(i+1)}</b><div class="mFace" style="width:44px;height:44px">${faceHTML(p,t)}</div><div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:14px">${p.name}</div><div class="muted" style="font-size:12px">${t.name} · 🔋 ${fa(Math.round(p.fitness||0))}</div></div><b style="color:var(--green)">🧤 ${fa(p.clean||0)}</b></div>`).join(''):'<p class="muted" style="font-size:14px;line-height:2">هنوز هیچ دروازه‌بانی کلین‌شیت نکرده!</p>';
  // news
  {const items=S.news.slice(0,12);$('newsList').innerHTML=items.length?items.map(n=>`<div class="newsRow"><span class="nw">هفتهٔ ${fa(n.week||1)}</span><span class="nx">${n.txt}</span></div>`).join(''):'<p class="muted" style="font-size:12.5px;margin:0">هنوز خبری ثبت نشده است.</p>';}
  // pack + finance
@@ -2679,8 +2793,9 @@ function renderFormation(){
  xi.forEach((p,i)=>{
    const [ac,dp]=spots[i]||[50,50];
    const d=document.createElement('div');
-   d.className='token';d.style.left=clamp(6+(90-dp)*1.03,4,96)+'%';d.style.top=clamp(ac,5,95)+'%';d.dataset.idx=i;
-   d.innerHTML=`<div class="tRate">${fa(p.rating)}</div><div class="faceBox">${faceHTML(p,me)}</div><div class="tName"><span class="tNum">${fa(p.num)}</span>${p.name}</div>${positionTag(p.pos,'tokenRole')}${S.captainId===p.id?'<div class="capBadge">کاپیتان</div>':''}`;
+   d.className='token line-'+p.pos.toLowerCase();d.style.left=clamp(6+(90-dp)*1.03,4,96)+'%';d.style.top=clamp(ac,5,95)+'%';d.dataset.idx=i;
+   const fit=Math.round(p.fitness||0);
+   d.innerHTML=`<div class="tRate">${fa(p.rating)}</div><div class="faceBox">${faceHTML(p,me)}</div><div class="tName"><span class="tNum">${fa(p.num)}</span>${p.name}</div>${positionTag(p.pos,'tokenRole')}<div class="tFit ${fit<65?'low':''}">🔋 ${fa(fit)}</div>${S.captainId===p.id?'<div class="capBadge">کاپیتان</div>':''}`;
    d.dataset.drop='slot';d.onpointerdown=ev=>startSwapDrag(ev,d,{kind:'slot',idx:i});
    pitch.appendChild(d);
  });
@@ -2696,9 +2811,9 @@ function renderFormation(){
  if(penT&&!S.penTakerId)S.penTakerId=penT.id;
  $('formationInfo').innerHTML=
   `<div class="strengthHero"><div><span class="eyebrow">TEAM POWER</span><b>${fa(st.ovr)}</b><small>قدرت کلی ترکیب</small></div><span class="strengthTactic">${fa(S.tactic)}</span></div>
-   <div class="strengthTiles"><span><small>🎯 حمله</small><b>${fa(st.att)}</b></span><span><small>⚙️ خط میانی</small><b>${fa(st.mid)}</b></span><span><small>🛡️ دفاع</small><b>${fa(st.def)}</b></span></div>
-   <div class="strengthBars">${barRow('🤝 هماهنگی تیمی',chem100(),'blueFill')+barRow('❤️ روحیه',st.morale,'redFill')+barRow('🔋 آمادگی',st.fitness)}</div>
-   <p class="strengthExplain">❤️ روحیه یعنی انگیزه و اعتمادبه‌نفس؛ 🔋 آمادگی یعنی انرژی جسمانی. هر دو از ۰ تا ۱۰۰ هستند و در قدرت مؤثر تیم اثر دارند.</p>` +
+   <div class="strengthTiles"><span class="tile-fw"><small>🎯 حمله</small><b>${fa(st.att)}</b></span><span class="tile-mf"><small>⚙️ خط میانی</small><b>${fa(st.mid)}</b></span><span class="tile-df"><small>🛡️ دفاع</small><b>${fa(st.def)}</b></span></div>
+   <div class="strengthBars">${barRow('🎯 خط حمله',st.att,'redFill')+barRow('⚙️ خط میانی',st.mid,'greenFill')+barRow('🛡️ خط دفاع',st.def,'blueFill')}</div>
+   <p class="strengthExplain">🤝 هماهنگی ${fa(chem100())} · ❤️ روحیه ${fa(st.morale)} · 🔋 آمادگی ${fa(st.fitness)} (از ۱۰۰)</p>` +
   `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
      <div><label class="muted" style="font-size:12.5px;font-weight:bold;display:block;margin-bottom:6px">© کاپیتان تیم</label>
      <select class="inp" onchange="setCaptain(this.value)" style="padding:8px 10px;width:100%"><option value="">انتخاب کن...</option>${xi.map(p=>`<option value="${p.id}" ${p.id===S.captainId?'selected':''}>${p.name} (${POS_FA[p.pos]})</option>`).join('')}</select></div>
@@ -2896,7 +3011,7 @@ function renderMarket(){
     <div class="mFace" onclick="openPlayer(${t.id},${p.id})" style="cursor:pointer">${faceHTML(p,t)}</div>
     <div class="mInfo" onclick="openPlayer(${t.id},${p.id})" style="cursor:pointer">
       <span class="mn">${p.name}</span> ${positionTag(p.pos,'marketPos')}
-      <div class="mm">${t.name} ـ ${fa(p.age)} ساله ـ ${p.nat} ـ ⚽ ${fa(p.goals)} گل</div>
+      <div class="mm">${t.name} ـ ${fa(p.age)} ساله ـ ${p.nat} ـ 🔋 ${fa(Math.round(p.fitness||0))} انرژی ـ ⚽ ${fa(p.goals)} گل</div>
     </div>
     <div class="mRate">${fa(p.rating)}<small>امتیاز</small></div>
     <div class="mPrice"><div class="pv">${fa(p.value)} میلیارد</div>
@@ -3689,6 +3804,10 @@ function drawPlayer(p,scale){
   g.fillStyle='#04111be6';g.fillRect(p.x-width/2,p.y+r+.65,width,1.8*scale);
   g.fillStyle='#f3f9ff';g.fillText(name,p.x,p.y+r+.65+.9*scale,width-.5);
  }
+ const fitPct=cl(p.record.fitness??100,0,100);
+ g.fillStyle='#04111bd9';g.fillRect(p.x-1.5,p.y+r+.15,3,.4*scale);
+ g.fillStyle=fitPct>=70?'#2ee57a':fitPct>=45?'#f5c542':'#ff5a5a';
+ g.fillRect(p.x-1.5,p.y+r+.15,3*fitPct/100,.4*scale);
 }
 function draw(){
  const visual=options.visuals?.()||{},image=options.stadiumImage;
@@ -3977,7 +4096,7 @@ function showFullTimeStats(fx,gate,wages,myRes,fansBefore){
  const evList=M.events.length?M.events.map(ev=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.06)"><span>⚽ <b>${ev.scorer}</b> <span class="muted">(${ev.side==='me'?myTeam().name:opp.name})</span>${ev.assist?` ـ پاس گل: ${ev.assist}`:''}</span><span class="gold" dir="ltr">${fmtMin(ev.minute)}'</span></div>`).join(''):'<p class="muted" style="padding:8px 2px">در این بازی گلی رد و بدل نشد.</p>';
  const cardList=(M.cardEvents&&M.cardEvents.length)?M.cardEvents.map(c=>`<div style="padding:5px 2px;border-bottom:1px solid rgba(255,255,255,.06)">${c.color==='red'?'🟥':'🟨'} <b>${c.player}</b> <span class="muted">(${c.team})</span> ـ دقیقهٔ ${fmtMin(c.minute)}</div>`).join(''):'<p class="muted" style="padding:6px 2px">کارتی داده نشد.</p>';
  const subList=(M.subsLog&&M.subsLog.length)?M.subsLog.map(s=>`<div style="padding:5px 2px;border-bottom:1px solid rgba(255,255,255,.06)">🔄 دقیقهٔ ${fmtMin(s.minute)}: <b>${s.inn}</b> به جای ${s.out}</div>`).join(''):'<p class="muted" style="padding:6px 2px">تعویضی انجام نشد.</p>';
- const rateList=xi=>xi.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 2px"><span class="ftPlayer">${positionTag(p.pos)}<span class="ftPlayerName">${p.name}</span></span><b class="gold">${fa(Math.max(4,Math.min(10,Math.round((6.2+ratingOf(p))*2)/2)))}</b></div>`).join('');
+ const rateList=xi=>xi.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 2px"><span class="ftPlayer">${positionTag(p.pos)}<span class="ftPlayerName">${p.name}</span><small class="muted" style="font-size:10px">🔋 ${fa(Math.round(p.fitness||0))}</small></span><b class="gold">${fa(Math.max(4,Math.min(10,Math.round((6.2+ratingOf(p))*2)/2)))}</b></div>`).join('');
  const net=gate-wages;
  const fansDelta=Math.round((S.fans||55)-(fansBefore||55));
  const paMe=st.passesMe?Math.round(st.passesOkMe/st.passesMe*100):0,paOp=st.passesOpp?Math.round(st.passesOkOpp/st.passesOpp*100):0;
