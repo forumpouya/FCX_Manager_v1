@@ -85,8 +85,6 @@ main{flex:1;padding:20px 22px 50px;max-width:1240px;margin:0 auto;width:100%}
 .nextVs .tn{font-size:20px;font-weight:bold;margin-top:8px}
 .vsBadge{font-size:30px;font-weight:bold;color:var(--gold);background:rgba(0,0,0,.4);border:2px solid var(--gold);width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .matchMeta{color:var(--muted);font-size:13.5px;line-height:1.9}
-.barRow{margin-bottom:13px}
-.barRow .bHead{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}
 .barTrack{height:11px;background:rgba(0,0,0,.4);border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
 .barFill{height:100%;border-radius:99px;background:linear-gradient(90deg,#12b76a,#5cff9d);transition:width .8s ease}
 .barFill.goldFill{background:linear-gradient(90deg,#d99a16,#ffe08a)}
@@ -1040,7 +1038,6 @@ input,button,select,textarea{font-family:inherit}
 .benchItem .bMetaRole{display:flex;align-items:center;gap:4px;color:var(--muted)}
 .benchItem .bMetaRole .posTag{font-size:8px;padding:1px 4px;box-shadow:none}
 .benchItem .bMetaRole .posTag::before{width:3px;height:3px;flex-basis:3px}
-.benchItem .bRating{color:var(--gold2);font-size:9px}
 .marketRow .marketPos{font-size:9px;padding:2px 6px}
 .marketRow .mInfo .mm{margin-top:4px}
 .subCard .sm{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
@@ -1312,12 +1309,6 @@ input,button,select,textarea{font-family:inherit}
 .strengthHero b{font-size:43px;line-height:1.05;color:#ffe08a;text-shadow:0 4px 16px #0005}
 .strengthHero small{font-size:10px;color:#a7c4b5;margin-top:3px}
 .strengthTactic{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border:1px solid #f5c54255;border-radius:10px;background:#f5c54212;color:#ffe08a;font-size:15px;font-weight:900;direction:ltr}
-.strengthTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
-.strengthTiles>span{padding:9px 7px;border:1px solid #a8c7d41c;border-radius:10px;background:#091722;text-align:center}
-.strengthTiles small{display:block;font-size:10px;color:#91acbb;margin-bottom:3px}
-.strengthTiles b{font-size:22px;line-height:1.2;color:#f3faf6}
-.strengthBars{display:grid;gap:8px;margin-top:7px}
-.strengthBars .barRow{margin:0}
 .strengthExplain{padding:8px 10px;margin:10px 0 0;border:1px dashed #8fc7ae35;border-radius:9px;background:#2ee57a08;color:#9dc4b1;font-size:10px;line-height:1.8}
 #sec-formation .formationInfoCard select{min-height:38px;padding:8px 9px;border-radius:9px;font-size:12px}
 #sec-formation .formationInfoCard .btn{min-height:38px;font-size:12px}
@@ -1538,9 +1529,13 @@ input,button,select,textarea{font-family:inherit}
 #sec-dashboard .newsCard{flex:1 1 0}
 #sec-dashboard .newsScroll{min-height:0;max-height:none}
 /* Formation page "وضعیت تیم" reuses the exact dashboard ring-gauge design via
-   .statusPanel; only 3 rings here (attack / midfield / defence). */
-.formationInfoCard .statusPanel{margin-top:12px}
-.formationInfoCard .statusPanel .ringRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+   .statusPanel (4 rings: حمله / خط میانی / دفاع / آمادگی), kept compact. */
+.formationInfoCard .strengthHero{padding:9px 12px;border-radius:11px}
+.formationInfoCard .strengthHero b{font-size:30px}
+.formationInfoCard .strengthTactic{padding:5px 9px;font-size:13px;border-radius:9px}
+.formationInfoCard .statusPanel .ring{max-width:50px}
+.formationInfoCard .strengthExplain{margin:8px 0 0;padding:6px 9px;font-size:9.5px;line-height:1.6}
+.formationInfoCard .statusPanel{margin-top:8px}
 
 </style>
 </head>
@@ -2156,7 +2151,7 @@ function makePlayer(teamId,idx,pos,baseRating,age,R,forcedName){
    age, num:1+Math.floor(R()*99),
    nat: name && FOREIGN.some(f=>name.startsWith(f[0])) ? (FOREIGN.find(f=>name.startsWith(f[0]))[1]+' '+(FOREIGN.find(f=>name.startsWith(f[0]))[2])) : 'ایران 🇮🇷',
    st, value:playerValue(rating,age,pos),
-   fitness:Math.round(80+R()*20),
+   fitness:100,
    goals:0, assists:0, apps:0, minutes:0, yellows:0, reds:0,
    face:{skin:SKINS[Math.floor(R()*SKINS.length)],hair:HAIRS[Math.floor(R()*HAIRS.length)],style:Math.floor(R()*4),beard:R()<0.38}
  };
@@ -2186,7 +2181,7 @@ function buildSquad(teamIdx){
      country, height:height||null, foot:(foot&&foot!=='-')?foot:'—', posFa:posFa||POS_FA[pos],
      photo:photo||'',
      st:makeStats(pos,rating,R), value:playerValue(rating,ag,pos),
-          fitness:Math.round(84+R()*15),
+          fitness:100,
      goals:0, assists:0, apps:0, minutes:0, yellows:0, reds:0,
      refApps:apps, refMinutes:minutes, refGoals:goals, refAssists:assists, refYellow:yellow, refRed:red,
      face:{skin:SKINS[Math.floor(R()*SKINS.length)],hair:HAIRS[Math.floor(R()*HAIRS.length)],style:Math.floor(R()*4),beard:R()<0.38}
@@ -2197,7 +2192,7 @@ function makeYouthPlayer(teamId){
  const R=Math.random;const pos=pick(['GK','DF','DF','MF','MF','FW','FW']);
  const age=rnd(16,20);const rating=rnd(66,83);
  const p=makePlayer(teamId,900+rnd(0,9999),pos,rating,age,R,null);
- p.pot=clamp(rating+rnd(6,15),rating,97);p.value=playerValue(p.rating,age,pos);p.fitness=96;
+ p.pot=clamp(rating+rnd(6,15),rating,97);p.value=playerValue(p.rating,age,pos);p.fitness=100;
  return p;
 }
 
@@ -2331,20 +2326,17 @@ function autoXI(team,tactic){
 function avg(arr){return arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:50}
 function teamStrengths(team,tactic,isMine,xiOverride){
  const xi=xiOverride||bestXI(team,tactic||'4-3-3');
- const gk=xi.find(p=>p.pos==='GK');
- const attP=avg(xi.filter(p=>p.pos==='FW').map(p=>(p.st.sho+p.st.dri+p.st.pac)/3));
- const attM=avg(xi.filter(p=>p.pos==='FW'||p.pos==='MF').map(p=>(p.st.sho+p.st.dri)/2));
- const att=attP*0.7+attM*0.3;
- const mid=avg(xi.filter(p=>p.pos==='MF').map(p=>(p.st.pas+p.st.dri+p.st.def)/3));
- const defD=avg(xi.filter(p=>p.pos==='DF').map(p=>(p.st.def+p.st.phy)/2));
- const defG=gk?(gk.st.pac+gk.st.sho+gk.st.dri)/3:70;
- const def=defD*0.75+defG*0.25;
+ const xiR=xi.length?avg(xi.map(p=>p.rating)):60;
+ const avgPos=(list,fn)=>list.length?avg(list.map(fn)):xiR;
+ const att=avgPos(xi.filter(p=>p.pos==='FW'),p=>(p.st.sho+p.st.dri+p.st.pac)/3);
+ const mid=avgPos(xi.filter(p=>p.pos==='MF'),p=>(p.st.pas+p.st.dri+p.st.def)/3);
+ const def=avgPos(xi.filter(p=>p.pos==='DF'),p=>(p.st.def+p.st.phy)/2);
  const fitness=avg(xi.map(p=>p.fitness));
- const ovr=avg(xi.map(p=>p.rating));
  let a=att,m=mid,d=def;
  if(isMine){a+=S.buff.att;m+=S.buff.team;d+=S.buff.def}
  const factor=0.88+fitness/100*0.12;
- return {att:Math.round(a),mid:Math.round(m),def:Math.round(d),ovr:Math.round(ovr),fitness:Math.round(fitness),
+ const ovr=Math.round((a+m+d)/3);
+ return {att:Math.round(a),mid:Math.round(m),def:Math.round(d),ovr,fitness:Math.round(fitness),
    effAtt:a*factor,effMid:m*factor,effDef:d*factor,xi};
 }
 
@@ -2544,9 +2536,6 @@ function renderAll(){
  renderDashboard();renderSquad();renderFormation();renderMarket();renderLeague();renderFixtures();if($('shopGrid'))renderShop();renderStadiumCard();
  save();
 }
-function barRow(label,val,colorClass){
- return `<div class="barRow"><div class="bHead"><span>${label}</span><b>${fa(val)}</b></div><div class="barTrack"><div class="barFill ${colorClass||''}" style="width:${clamp(val,2,100)}%"></div></div></div>`;
-}
 function formDots(team){
  const res=S.fixtures.filter(f=>f.played&&(f.home===team.id||f.away===team.id)).sort((a,b)=>a.id-b.id).slice(-5);
  return res.map(f=>{
@@ -2594,7 +2583,7 @@ function ringGauge(label,val,color,grad){
  if(Array.isArray(grad)&&grad.length>1){++ringGradSeq;gid='rgG'+ringGradSeq}
  const defs=gid?`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${grad[0]}"/><stop offset="1" stop-color="${grad[1]}"/></linearGradient></defs>`:'';
  return `<div class="ringItem" aria-label="${label}: ${fa(v)}"><div class="ring" style="--rc:${color}"><svg viewBox="0 0 36 36" aria-hidden="true">${defs}<circle class="rBg" cx="18" cy="18" r="15.5"/><circle class="rFg" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="${v} 100"${gid?` style="stroke:url(#${gid})"`:''}/></svg><b>${fa(v)}</b></div><span>${label}</span></div>`}
-const RING_GRADS={att:['#ff8a8a','#e03131'],mid:['#5cff9d','#12b76a'],def:['#7cc0ff','#2d6cdf']};
+const RING_GRADS={att:['#ff8a8a','#e03131'],mid:['#ffe08a','#f5a623'],def:['#7cc0ff','#2d6cdf'],fit:['#5cff9d','#12b76a']};
 function renderDashboard(){
  const me=myTeam();
  const fx=currentFixture();
@@ -2638,7 +2627,7 @@ function renderDashboard(){
    </div>`;
  }
  const st=teamStrengths(me,S.tactic,true);
- const ringRow=[ringGauge('حمله',st.att,'#ff5a5a',RING_GRADS.att),ringGauge('خط میانی',st.mid,'#2ee57a',RING_GRADS.mid),ringGauge('خط دفاع',st.def,'#4da3ff',RING_GRADS.def),ringGauge('آمادگی',st.fitness,'#a78bfa')].join('');
+ const ringRow=[ringGauge('حمله',st.att,'#ff5a5a',RING_GRADS.att),ringGauge('خط میانی',st.mid,'#f5c542',RING_GRADS.mid),ringGauge('دفاع',st.def,'#4da3ff',RING_GRADS.def),ringGauge('آمادگی',st.fitness,'#2ee57a',RING_GRADS.fit)].join('');
  $('statusBars').innerHTML=`<div class="ringRow">${ringRow}</div><div class="statusFoot">قدرت کلی: <b>${fa(Math.round(st.ovr))}</b> · سیستم فعلی: <b>${fa(S.tactic)}</b> (${FORMATIONS[S.tactic].label})${S.streak>=2?` · 🔥 ${fa(S.streak)} برد پیاپی`:''}</div>`;
  // mini table
  const tbl=sortedTable();
@@ -2789,16 +2778,15 @@ function renderFormation(){
  if(penT&&!S.penTakerId)S.penTakerId=penT.id;
  $('formationInfo').innerHTML=
   `<div class="strengthHero"><div><span class="eyebrow">TEAM POWER</span><b>${fa(st.ovr)}</b><small>قدرت کلی ترکیب</small></div><span class="strengthTactic">${fa(S.tactic)}</span></div>
-   <div class="statusPanel"><div class="ringRow">${ringGauge('حمله',st.att,'#ff5a5a',RING_GRADS.att)+ringGauge('خط میانی',st.mid,'#2ee57a',RING_GRADS.mid)+ringGauge('خط دفاع',st.def,'#4da3ff',RING_GRADS.def)}</div></div>
-   <div class="strengthBars">${barRow('🔋 آمادگی',st.fitness)}</div>
+   <div class="statusPanel"><div class="ringRow">${ringGauge('حمله',st.att,'#ff5a5a',RING_GRADS.att)+ringGauge('خط میانی',st.mid,'#f5c542',RING_GRADS.mid)+ringGauge('دفاع',st.def,'#4da3ff',RING_GRADS.def)+ringGauge('آمادگی',st.fitness,'#2ee57a',RING_GRADS.fit)}</div></div>
    <p class="strengthExplain">🔋 آمادگی یعنی انرژی جسمانی بازیکنان؛ از ۰ تا ۱۰۰ است و در قدرت مؤثر تیم اثر دارد.</p>` +
-  `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+  `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
      <div><label class="muted" style="font-size:12.5px;font-weight:bold;display:block;margin-bottom:6px">© کاپیتان تیم</label>
      <select class="inp" onchange="setCaptain(this.value)" style="padding:8px 10px;width:100%"><option value="">انتخاب کن...</option>${xi.map(p=>`<option value="${p.id}" ${p.id===S.captainId?'selected':''}>${p.name} (${POS_FA[p.pos]})</option>`).join('')}</select></div>
      <div><label class="muted" style="font-size:12.5px;font-weight:bold;display:block;margin-bottom:6px">⚽ پنالتی‌زن</label>
      <select class="inp" onchange="setPenTaker(this.value)" style="padding:8px 10px;width:100%">${xi.map(p=>`<option value="${p.id}" ${p.id===S.penTakerId?'selected':''}>${p.name} ـ شوت ${fa(p.st.sho)}</option>`).join('')}</select></div>
    </div>
-   <div style="margin-top:10px"><label class="muted" style="font-size:12.5px;font-weight:bold;display:block;margin-bottom:6px">🚩 کرنرزن تیم</label>
+   <div style="margin-top:8px"><label class="muted" style="font-size:12.5px;font-weight:bold;display:block;margin-bottom:6px">🚩 کرنرزن تیم</label>
      <select class="inp" onchange="setCornerTaker(this.value)" style="padding:8px 10px;width:100%">${xi.map(p=>`<option value="${p.id}" ${p.id===S.cornerTakerId?'selected':''}>${p.name} ـ پاس ${fa(p.st.pas)}</option>`).join('')}</select>
      <p class="muted" style="font-size:12px;margin-top:5px">پیشنهاد خودکار: <b class="gold">${corT?corT.name:'—'}</b></p></div>
    <p class="muted" style="font-size:12.5px;line-height:1.9">💡 هر بازیکن رو <b>بکش</b> و روی هم‌تیمی یا روی نیمکت رها کن تا جابه‌جا بشن؛ جایگاه‌ها ثابته. بدون کشیدن، کلیک کن تا کارتش باز بشه.</p>
@@ -2806,7 +2794,7 @@ function renderFormation(){
    ${S.buff.att||S.buff.def||S.buff.team?`<p style="font-size:13px;color:var(--green);line-height:1.9">🏋️ اثر تمرین فعال: حمله +${fa(S.buff.att)} | دفاع +${fa(S.buff.def)} | تیم +${fa(S.buff.team)}</p>`:''}`;
  const xiIds=new Set(xi.map(p=>p.id));
  const bench=me.players.filter(p=>!xiIds.has(p.id)).sort((a,b)=>b.rating-a.rating);
- $('benchList').innerHTML=bench.length?`<div class="benchSliderWrap"><button class="sldBtn" onclick="slideBench(-1)" aria-label="قبلی">‹</button><div class="benchSlider" id="benchSlider">${bench.map(p=>`<div class="benchItem" data-drop="bench" data-id="${p.id}"><span class="bNum">${fa(p.num)}</span><div class="bFace">${faceHTML(p,me)}</div><b class="bName">${p.name}</b><span class="bMeta bMetaRole">${positionTag(p.pos)}<span class="bRating">⭐ ${fa(p.rating)}</span></span><span class="bMeta">🔋 ${fa(Math.round(p.fitness))} آمادگی</span></div>`).join('')}</div><button class="sldBtn" onclick="slideBench(1)" aria-label="بعدی">›</button></div>`:'<p class="muted" style="font-size:13.5px">نیمکت خالیه!</p>';
+ $('benchList').innerHTML=bench.length?`<div class="benchSliderWrap"><button class="sldBtn" onclick="slideBench(-1)" aria-label="قبلی">‹</button><div class="benchSlider" id="benchSlider">${bench.map(p=>`<div class="benchItem" data-drop="bench" data-id="${p.id}"><span class="bNum">${fa(p.rating)}</span><div class="bFace">${faceHTML(p,me)}</div><b class="bName">${p.name}</b><span class="bMeta bMetaRole">${positionTag(p.pos)}</span><span class="bMeta">🔋 ${fa(Math.round(p.fitness))} آمادگی</span></div>`).join('')}</div><button class="sldBtn" onclick="slideBench(1)" aria-label="بعدی">›</button></div>`:'<p class="muted" style="font-size:13.5px">نیمکت خالیه!</p>';
  $('benchList').querySelectorAll('.benchItem').forEach(el=>{el.onpointerdown=ev=>startSwapDrag(ev,el,{kind:'bench',id:+el.dataset.id})});
 }
 function slideBench(d){const el=$('benchSlider');if(el)el.scrollBy({left:d*240,behavior:'smooth'})}
@@ -4316,7 +4304,7 @@ function newSeason(){
      const gone=t.players.filter(p=>p.contract<=0);
      if(gone.length){t.players=t.players.filter(p=>p.contract>0);gone.forEach(()=>{const ny=makeYouthPlayer(t.id);ny.contract=3;ny.role=defaultRole(ny);t.players.push(ny)})}
    }
-   t.players.forEach(p=>{p.goals=0;p.assists=0;p.apps=0;p.minutes=0;p.yellows=0;p.reds=0;p.suspended=false;p.subbedOut=false;p.countedApp=false;p.subMinute=0;p.fitness=clamp(p.fitness+35,60,100);
+   t.players.forEach(p=>{p.goals=0;p.assists=0;p.apps=0;p.minutes=0;p.yellows=0;p.reds=0;p.suspended=false;p.subbedOut=false;p.countedApp=false;p.subMinute=0;p.fitness=100;
      if(p.age<25&&Math.random()<0.3){p.rating=clamp(p.rating+1,0,97);p.value=playerValue(p.rating,p.age,p.pos)}})});
  S.fixtures.forEach(f=>{f.played=false;f.applied=false;f.hg=null;f.ag=null;f.events=[]});
  addNews(`🆕 فصل ${fa(S.season)} لیگ برتر ایران آغاز شد!`);
