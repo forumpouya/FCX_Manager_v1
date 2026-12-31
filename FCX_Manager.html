@@ -1454,6 +1454,113 @@ input,button,select,textarea{font-family:inherit}
   .reportItem strong{grid-column:2;grid-row:2}
 }
 
+/* ================================================================
+   v16 — stadium backdrop: dashboard + next-match card (user image)
+   Image: assets/images/dashboard-bg.png (floodlit stadium, green pitch)
+   ================================================================ */
+
+/* ---------- 1) Dashboard section: full stadium backdrop ---------- */
+#sec-dashboard{
+  position:relative;
+  background:url('assets/images/dashboard-bg.png') center/cover no-repeat;
+  background-color:#071710;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:26px;
+  padding:18px 18px 22px;
+  overflow:hidden;
+  box-shadow:var(--shadow),inset 0 0 120px rgba(0,0,0,.35);
+}
+/* Ken-burns drift + floodlight glow layers beneath the content */
+#sec-dashboard::before{
+  content:'';position:absolute;inset:-6%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(900px 340px at 50% -12%,rgba(173,216,255,.20),transparent 62%),
+    radial-gradient(760px 420px at 50% 108%,rgba(46,229,122,.16),transparent 64%),
+    url('assets/images/dashboard-bg.png') center/cover no-repeat;
+  animation:dashDrift 46s ease-in-out infinite alternate;
+  will-change:transform;
+}
+/* Dark scrim so every widget stays readable over the photo */
+#sec-dashboard::after{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,13,9,.80) 0%,rgba(6,17,12,.72) 38%,rgba(4,11,8,.88) 100%);
+}
+#sec-dashboard>*{position:relative;z-index:1}
+
+@keyframes dashDrift{
+  from{transform:scale(1) translate(0,0)}
+  to{transform:scale(1.09) translate(1.6%,-1.2%)}
+}
+
+/* Dashboard cards: darker glass so text pops on the busy photo */
+#sec-dashboard .card{background:rgba(7,17,12,.80);backdrop-filter:blur(6px)}
+#sec-dashboard .pill{background:rgba(6,15,10,.62)}
+
+/* ---------- 2) Next-match card: same stadium, spotlight framing ---------- */
+.nextMatch{
+  background:#071710;
+  animation:nmGlow 4.5s ease-in-out infinite;
+}
+.nextMatch::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(560px 300px at 50% -30%,rgba(173,216,255,.28),transparent 62%),
+    url('assets/images/dashboard-bg.png') center/cover no-repeat;
+  animation:nmZoom 30s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.nextMatch::after{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(115deg,transparent 42%,rgba(255,255,255,.13) 50%,transparent 58%),
+    linear-gradient(180deg,rgba(3,10,7,.62) 0%,rgba(4,14,9,.55) 46%,rgba(3,9,6,.82) 100%),
+    radial-gradient(520px 260px at 50% 0%,rgba(46,229,122,.20),transparent 66%);
+  background-size:300% 100%,100% 100%,100% 100%;
+  background-repeat:no-repeat;
+  animation:nmSheen 8.5s ease-in-out infinite;
+}
+.nextMatch>*{position:relative;z-index:1}
+
+@keyframes nmZoom{
+  from{transform:scale(1) translate(0,0)}
+  to{transform:scale(1.14) translate(-1.8%,1.4%)}
+}
+@keyframes nmSheen{
+  0%{background-position:210% 0,0 0,0 0}
+  55%{background-position:-160% 0,0 0,0 0}
+  100%{background-position:-160% 0,0 0,0 0}
+}
+@keyframes nmGlow{
+  0%,100%{box-shadow:var(--shadow),0 0 0 1px rgba(46,229,122,.30),0 0 22px rgba(46,229,122,.14)}
+  50%{box-shadow:var(--shadow),0 0 0 1px rgba(46,229,122,.50),0 0 40px rgba(46,229,122,.30)}
+}
+.nextMatch .pill{background:rgba(4,12,8,.55);backdrop-filter:blur(4px)}
+
+/* VS badge: soft heartbeat glow */
+.nextMatch .vsBadge{animation:nmVs 2.8s ease-in-out infinite}
+@keyframes nmVs{
+  0%,100%{box-shadow:0 0 0 0 rgba(245,197,66,.38)}
+  55%{box-shadow:0 0 0 10px rgba(245,197,66,0)}
+}
+
+/* ---------- 3) Start-match button: breathing ring + hover surge ---------- */
+.nextMatch .btnGreen{animation:nmBtn 2.6s ease-in-out infinite}
+@keyframes nmBtn{
+  0%,100%{box-shadow:0 8px 22px rgba(18,183,106,.30),0 0 0 0 rgba(46,229,122,.50)}
+  55%{box-shadow:0 10px 26px rgba(18,183,106,.45),0 0 0 11px rgba(46,229,122,0)}
+}
+.nextMatch .btnGreen:hover{
+  transform:translateY(-2px) scale(1.045);
+  filter:brightness(1.09) saturate(1.1);
+  box-shadow:0 14px 32px rgba(18,183,106,.55),0 0 34px rgba(46,229,122,.45);
+}
+
+/* ---------- 4) Accessibility: calm mode ---------- */
+@media (prefers-reduced-motion:reduce){
+  #sec-dashboard::before,.nextMatch::before,.nextMatch::after,
+  .nextMatch,.nextMatch .vsBadge,.nextMatch .btnGreen{animation:none}
+}
+
 </style>
 </head>
 <body>
