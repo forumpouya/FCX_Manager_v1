@@ -228,7 +228,7 @@ test('every league club has a real home kit and away kit',()=>{
  }
 });
 
-test('suggested formations sit in one compact row',()=>{
+test('suggested formations sit below the pitch in a scrollable row',()=>{
  const row=html.slice(html.lastIndexOf('#tacticBtns{')).split('}')[0];
  assert.match(row,/flex-wrap:nowrap/,'the systems must stay on one row');
  assert.match(row,/overflow-x:auto/);
@@ -236,10 +236,12 @@ test('suggested formations sit in one compact row',()=>{
  const width=Number((card.match(/flex:0 0 (\d+)px/)||[])[1]);
  assert.ok(width>=70&&width<=100,`the system cards must stay small, found ${width}px`);
  assert.match(card,/width:\d+px/);
- // The row has to live above the pitch so it can use the full page width.
+ // The dock belongs below the pitch and inside its column, so a narrow
+ // pitch can scroll the systems instead of stretching the whole page.
  const section=html.slice(html.indexOf('id="sec-formation"')).split('<!-- CAREER -->')[0];
- assert.ok(section.indexOf('id="tacticBtns"')>0);
- assert.ok(section.indexOf('id="tacticBtns"')<section.indexOf('class="pitchWrap"'),'the row must sit above the pitch');
+ assert.ok(section.indexOf('id="pitchEl"')<section.indexOf('id="tacticBtns"'),'the systems must sit below the pitch');
+ assert.ok(section.indexOf('id="tacticBtns"')<section.indexOf('id="benchList"'),'the bench must remain below the systems');
+ assert.match(section,/formationPitchColumn[\s\S]*id="tacticBtns"/);
 });
 
 test('the live match has a right column: intelligence on top, dugout below',()=>{

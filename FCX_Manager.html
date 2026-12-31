@@ -1236,6 +1236,224 @@ input,button,select,textarea{font-family:inherit}
   #matchOverlay .sideColumn .matchStatsBar .msLbl{font-size:8px}
   #matchOverlay .sideColumn .matchStatsBar .msVal{font-size:11px}
 }
+
+/* ================================================================
+   Arena UI refresh — bottom substitutions, tactical lab, stadium,
+   fixtures and result-aware full-time presentation.
+   ================================================================ */
+
+/* The dugout now contains tactics only, so its controls can be larger. */
+#matchOverlay .sideColumn .managerConsole .consoleHeading h3{font-size:19px}
+#matchOverlay .sideColumn .managerConsole .dugBlock{margin:0 0 14px;padding:0 0 13px;border-bottom:1px solid #b7d2df16}
+#matchOverlay .sideColumn .managerConsole .dugBlock:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+#matchOverlay .sideColumn .managerConsole .dugLabel{font-size:12px;color:#a5bdcb;margin-bottom:8px}
+#matchOverlay .sideColumn .managerConsole #mentalRow{gap:7px}
+#matchOverlay .sideColumn .managerConsole .mentalBtn.mental5{min-height:62px;padding:9px 4px!important;gap:4px;border-radius:12px}
+#matchOverlay .sideColumn .managerConsole .mentalBtn>span{font-size:19px}
+#matchOverlay .sideColumn .managerConsole .mentalBtn>b{font-size:13px}
+#matchOverlay .sideColumn .managerConsole .mentalBtn>small{display:block;font-size:9px;line-height:1.35}
+#matchOverlay .sideColumn .managerConsole .tacControls{grid-template-columns:1fr;gap:8px;margin-top:10px}
+#matchOverlay .sideColumn .managerConsole .tacControls label{display:grid;grid-template-columns:1fr;gap:4px;font-size:11px;color:#a5bdcb}
+#matchOverlay .sideColumn .managerConsole .tacSel{width:100%;min-height:36px;padding:7px 9px;font-size:12px;border-radius:9px}
+#matchOverlay .sideColumn .managerConsole .tacticalFeedback{max-height:none;margin-top:9px;padding:8px 10px;font-size:11px;line-height:1.7}
+
+/* Substitutions live below the whole match stage, not in the side rail. */
+#matchOverlay .matchSubDock{width:100%;margin-top:16px;padding:18px;border:1px solid #9fc4d12b;border-radius:18px;background:linear-gradient(145deg,#122535,#0b1824 75%);box-shadow:0 14px 34px #0003;direction:rtl}
+.subDockHead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.subDockHead h3{font-size:22px;line-height:1.35;margin:3px 0 5px;color:#f1f8fb}
+.subDockHead p{font-size:11px;line-height:1.8;color:#91acbb;margin:0}
+.subCount{flex-shrink:0;padding:7px 11px;border:1px solid #62d9c13d;border-radius:999px;background:#31cf9810;color:#8eebca;font-size:11px;white-space:nowrap}
+.subDockSteps{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:10px;direction:ltr;margin-top:14px}
+.subDockStep{min-width:0;padding:12px;border:1px solid #a8c7d41c;border-radius:14px;background:#091521;direction:rtl}
+.subDockStepHead{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.subStepNum{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#f5c542,#d99a16);color:#241a02;font-size:14px;font-weight:900}
+.subDockStepHead b{display:block;font-size:14px;line-height:1.4;color:#edf6fa}
+.subDockStepHead small{display:block;font-size:10px;line-height:1.5;color:#7895a7;margin-top:2px}
+.subDockArrow{display:flex;align-items:center;justify-content:center;color:#f5c542;font-size:26px;direction:ltr;text-shadow:0 0 18px #f5c54255}
+.subDockList{display:flex!important;flex-direction:row!important;gap:8px;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;direction:ltr!important;padding:2px 2px 10px!important;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#355466 #091521}
+.subDockList::-webkit-scrollbar{height:6px}
+.subDockList::-webkit-scrollbar-thumb{background:#355466;border-radius:99px}
+.subDockList .subCard{position:relative;flex:0 0 190px;width:190px;min-height:82px;margin:0!important;padding:9px 10px 14px!important;border:1px solid #a8c7d426!important;border-radius:13px!important;background:linear-gradient(145deg,#122636,#0c1925)!important;color:#e8f2f7!important;text-align:right;direction:rtl;font-family:inherit;cursor:pointer;scroll-snap-align:start;transition:transform .16s,border-color .16s,box-shadow .16s}
+.subDockList .subCard:hover{transform:translateY(-2px);border-color:#f5c54288!important;box-shadow:0 7px 18px #0004}
+.subDockList .subCard.sel{border-color:#f5c542!important;background:linear-gradient(145deg,#3b3520,#182b29)!important;box-shadow:0 0 0 2px #f5c54224,0 8px 20px #0004}
+.subDockList .subCard .mFace{width:58px;height:58px;flex:0 0 58px}
+.subDockList .subCard .mFace .faceWrap,.subDockList .subCard .mFace svg,.subDockList .subCard .mFace img{width:58px;height:58px}
+.subCardInfo{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.subCardInfo .sn{display:block;font-size:14px;line-height:1.35;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subCardInfo .sm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10px;line-height:1.4}
+.subCardInfo .subMetric{font-size:9px;color:#8da8b8}
+.subCardMeta{display:block;font-size:10px;line-height:1.4;color:#91acbb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subSelectMark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 23px;width:23px;height:23px;border:1px solid #8da8b84d;border-radius:50%;color:#9db5c2;font-size:15px;font-weight:900}
+.subCard.sel .subSelectMark{border-color:#f5c542;background:#f5c542;color:#251b02}
+.subDockList .subCard .sFit{position:absolute;left:12px;right:12px;bottom:6px;width:auto;height:4px;margin:0;background:#050d14;border-radius:99px;overflow:hidden}
+.subDockList .subCard .sFit i{display:block;height:100%;background:linear-gradient(90deg,#e03131,#f5c542,#2ee57a)}
+.subDockFooter{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;direction:rtl}
+#subSelectionHint{font-size:12px;line-height:1.7;color:#a5bdcb}
+#matchOverlay .subDockFooter #applySubBtn{width:auto;min-width:260px;min-height:44px;margin:0;padding:10px 18px;border-radius:11px;font-size:13px}
+
+/* Formation lab: systems are a horizontal dock directly below the pitch. */
+#sec-formation .formationPitchColumn{display:flex;flex-direction:column;min-width:0}
+#sec-formation .formationSystemsDock{min-width:0;margin-top:12px;padding:12px;border:1px solid #9fc4d124;border-radius:14px;background:linear-gradient(145deg,#10251f,#0b1922);box-shadow:inset 0 1px 0 #ffffff08}
+#sec-formation .formationDockHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+#sec-formation .formationDockHead h3{font-size:15px;line-height:1.4;margin:2px 0 0;color:#eaf6ef}
+#sec-formation .formationDockHead>span{max-width:145px;font-size:10px;line-height:1.6;color:#86a99a;text-align:left}
+#sec-formation #tacticBtns{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:7px;width:100%;max-width:100%;margin:0;padding:2px 2px 9px;overflow-x:auto;overflow-y:hidden;direction:ltr;scrollbar-width:thin;scrollbar-color:#3c7255 #0b1922}
+#sec-formation #tacticBtns::-webkit-scrollbar{height:6px}
+#sec-formation #tacticBtns::-webkit-scrollbar-thumb{background:#3c7255;border-radius:99px}
+#sec-formation #tacticBtns .tacCard{flex:0 0 76px;width:76px;min-width:76px;direction:rtl;padding:5px 4px 6px;border-radius:10px;gap:3px}
+#sec-formation #tacticBtns .tacCard b{font-size:12px}
+#sec-formation #tacticBtns .tacCard small{font-size:8px}
+#sec-formation .formationSide{height:100%;display:flex;flex-direction:column;min-width:0}
+#sec-formation .formationInfoCard{height:100%;display:flex;flex-direction:column;padding:16px;border:1px solid #9fc4d124;border-radius:16px;background:linear-gradient(155deg,#122b2a,#0c1b25 75%);box-shadow:0 12px 28px #0002;overflow:hidden}
+#sec-formation .formationInfoCard>h3{font-size:16px;line-height:1.5;margin:0 0 12px;color:#eef8f2}
+#formationInfo{min-width:0}
+.strengthHero{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:1px solid #f5c54238;border-radius:13px;background:radial-gradient(circle at 15% 0%,#f5c54224,transparent 65%),linear-gradient(135deg,#1c352d,#10232a)}
+.strengthHero>div{display:flex;flex-direction:column;align-items:flex-start}
+.strengthHero b{font-size:43px;line-height:1.05;color:#ffe08a;text-shadow:0 4px 16px #0005}
+.strengthHero small{font-size:10px;color:#a7c4b5;margin-top:3px}
+.strengthTactic{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border:1px solid #f5c54255;border-radius:10px;background:#f5c54212;color:#ffe08a;font-size:15px;font-weight:900;direction:ltr}
+.strengthTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.strengthTiles>span{padding:9px 7px;border:1px solid #a8c7d41c;border-radius:10px;background:#091722;text-align:center}
+.strengthTiles small{display:block;font-size:10px;color:#91acbb;margin-bottom:3px}
+.strengthTiles b{font-size:22px;line-height:1.2;color:#f3faf6}
+.strengthBars{display:grid;gap:8px;margin-top:7px}
+.strengthBars .barRow{margin:0}
+.strengthExplain{padding:8px 10px;margin:10px 0 0;border:1px dashed #8fc7ae35;border-radius:9px;background:#2ee57a08;color:#9dc4b1;font-size:10px;line-height:1.8}
+#sec-formation .formationInfoCard select{min-height:38px;padding:8px 9px;border-radius:9px;font-size:12px}
+#sec-formation .formationInfoCard .btn{min-height:38px;font-size:12px}
+#sec-formation .benchCard{margin-top:16px!important;border:1px solid #9fc4d124;border-radius:16px;background:linear-gradient(145deg,#10251f,#0b1922);box-shadow:0 12px 28px #0002}
+#sec-formation .benchCard>h3{font-size:16px;line-height:1.6;margin-bottom:10px}
+#sec-formation .benchSlider{direction:ltr;scrollbar-width:thin}
+#sec-formation .benchItem{flex-basis:136px;background:linear-gradient(145deg,#122636,#0c1925);border-color:#a8c7d426}
+
+/* Stadium: preview is physically on the right; all settings share the
+   left column's width, spacing and alignment. */
+#sec-stadium .sectionVisual{min-height:150px;margin-bottom:16px}
+.stadiumLayout{display:grid;grid-template-columns:minmax(300px,.72fr) minmax(0,1.28fr);gap:16px;align-items:start;direction:ltr}
+.stadiumSettings{grid-column:1;grid-row:1;display:grid;gap:14px;min-width:0;direction:rtl}
+.stadiumShowcase{grid-column:2;grid-row:1;min-width:0;direction:rtl}
+.stadiumMainCard,.stadiumSettingsCard,.stadiumUpgradesCard{border:1px solid #9fc4d124;border-radius:17px;background:linear-gradient(155deg,#122535,#0b1824 75%);box-shadow:0 12px 30px #0002}
+.stadiumCardHead,.stadiumSettingsHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}
+.stadiumCardHead h3,.stadiumSettingsHead h3{font-size:19px;line-height:1.5;margin:3px 0 5px;color:#f0f8fb}
+.stadiumCardHead p,.stadiumSettingsHead p{font-size:11px;line-height:1.8;color:#91acbb;margin:0}
+.stadiumLiveBadge{flex-shrink:0;padding:6px 9px;border:1px solid #62d9c13d;border-radius:999px;color:#8eebca;background:#31cf9810;font:700 9px/1.2 Tahoma,Arial,sans-serif;direction:ltr}
+.stadiumPreviewWrap{width:100%;min-width:0;padding:8px;border:1px solid #a8c7d41c;border-radius:15px;background:#07131d}
+#stadiumPreview.stadiumFrame{width:100%!important;max-width:100%!important;margin:0!important;border-radius:11px}
+.stadiumMainCard .rowFlex{align-items:center;gap:8px;margin:13px 0 0!important}
+.stadiumMainCard .rowFlex .inp{min-height:40px}
+.stadiumMainCard .rowFlex .btn{min-height:40px;white-space:nowrap}
+#stadiumCurrentInfo{flex-basis:100%;font-size:11px!important;line-height:1.6}
+.stadiumSettingsHead{display:block}
+.stadiumSettings .stadiumCust{display:grid;grid-template-columns:1fr;gap:9px;margin:0}
+.stadiumSettings .custPanel{padding:11px 12px;border:1px solid #a8c7d41c;border-radius:12px;background:#091722}
+.stadiumSettings .custPanel h4{font-size:12px;color:#f5c542;margin:0 0 8px}
+.stadiumSettings .tacticBtns{gap:6px}
+.stadiumSettings .tacticBtn,.stadiumSettings .choiceBtn{min-height:32px;padding:6px 9px;font-size:11px;border-radius:8px}
+.stadiumSettings .rowFlex{flex-wrap:wrap}
+.stadiumSettings .rowFlex .inp{min-width:100%!important;min-height:36px}
+.stadiumUpgradesCard h4{font-size:13px!important;color:#f5c542!important;margin:0 0 10px!important}
+.stadiumUpgradesCard .shopGrid{grid-template-columns:1fr;gap:8px;margin-top:0!important}
+.stadiumUpgradesCard .shopCard{padding:10px;border-radius:11px;background:#091722}
+.stadiumUpgradesCard .shopDesc{font-size:10px;line-height:1.6}
+
+/* Fixtures: a calendar with clear result states instead of plain rows. */
+#sec-fixtures .sectionVisual{min-height:150px;margin-bottom:16px}
+.fixturesOverview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.fixturesOverview>div{padding:13px 14px;border:1px solid #9fc4d124;border-radius:13px;background:linear-gradient(145deg,#122535,#0b1824)}
+.fixturesOverview span{display:block;font-size:11px;color:#91acbb;margin-bottom:4px}
+.fixturesOverview b{display:block;font-size:25px;line-height:1.25;color:#f0f8fb}
+.fixturesOverview .nextOpp{font-size:16px;color:#ffe08a}
+.fixturesRounds .roundBox{padding:13px;border:1px solid #9fc4d124;border-radius:15px;background:linear-gradient(155deg,#101f2d,#0b1722);box-shadow:0 8px 20px #0002}
+.fixturesRounds .roundBox.current{border-color:#f5c54288;box-shadow:0 0 0 2px #f5c54216,0 10px 24px #0003}
+.roundBoxHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.roundBoxHead h4{font-size:14px;line-height:1.5;margin:0;color:#edf6fa}
+.roundState{padding:4px 7px;border-radius:999px;background:#ffffff09;color:#91acbb;font-size:9px;white-space:nowrap}
+.roundBox.current .roundState{background:#f5c54218;color:#ffe08a}
+.fixturesRounds .fixRow{grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr);gap:7px;margin:3px 0;padding:8px 6px;border:1px solid transparent;border-radius:10px;font-size:12px;transition:background .15s,border-color .15s}
+.fixturesRounds .fixRow:hover{background:#ffffff06}
+.fixturesRounds .fixRow.myFixture{background:#f5c5420b;border-color:#f5c54226}
+.fixturesRounds .fixScore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;color:#c4d5df}
+.fixturesRounds .fixScore bdi{font-size:15px;line-height:1.3;font-weight:900;white-space:nowrap}
+.fixturesRounds .fixScore small{font-size:9px;line-height:1.3;color:#8da8b8}
+.fixturesRounds .fixScore .fixDate{font-size:9px;line-height:1.5;text-align:center}
+.fixturesRounds .fixScore.result-win{color:#7dffb0}.fixturesRounds .fixScore.result-loss{color:#ff9a9a}.fixturesRounds .fixScore.result-draw{color:#ffe08a}
+.fixturesRounds .fixRow.result-win{border-color:#2ee57a2b}.fixturesRounds .fixRow.result-loss{border-color:#e060412b}
+.fixturesReports{margin-top:16px;border:1px solid #9fc4d124;border-radius:15px;background:linear-gradient(155deg,#101f2d,#0b1722)}
+.fixturesReportsHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.fixturesReportsHead h3{font-size:16px;margin:0}.fixturesReportsHead>span{font-size:10px;color:#91acbb}
+.reportList{display:grid;gap:7px}
+.reportItem{display:grid;grid-template-columns:66px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:9px 10px;border:1px solid #a8c7d41c;border-radius:10px;background:#091722}
+.reportWeek{font-size:10px;color:#91acbb}.reportItem>div{min-width:0}.reportItem b{display:block;font-size:12px}.reportItem small{display:block;font-size:9px;color:#8da8b8;margin-top:3px}.reportItem strong{font-size:13px;color:#f5c542;white-space:nowrap}.reportItem em{font-style:normal;font-size:10px;padding:4px 7px;border-radius:999px;background:#ffffff0b;color:#c4d5df}.reportItem.result-win em{color:#7dffb0;background:#2ee57a12}.reportItem.result-loss em{color:#ff9a9a;background:#e0604112}
+
+/* Full-time score direction and result themes. */
+#fullTimeModal .ftSc bdi{display:inline-flex;align-items:center;justify-content:center;gap:11px;direction:rtl;unicode-bidi:isolate}
+#fullTimeModal .ftSc bdi b{font:inherit;line-height:1}
+#fullTimeModal .ftScoreSep{font-size:.62em;font-weight:400;color:#8da8b8;transform:translateY(-2px)}
+#fullTimeModal .ftHomeScore{color:#fff}
+#fullTimeModal .ftAwayScore{color:#d5e5ed}
+#fullTimeModal.result-win{background:#0b2a22;border-color:#4bd69a66}
+#fullTimeModal.result-win .fullTimeHeader{background:radial-gradient(circle at 50% -30%,#2ee57a38,transparent 65%),linear-gradient(120deg,#143c30,#102b28)}
+#fullTimeModal.result-win .ftHero{background:radial-gradient(circle at 50% 0%,#2ee57a38,#0b2422 75%);border-color:#4bd69a55}
+#fullTimeModal.result-win .fullTimeBody{background:linear-gradient(180deg,#0b2a22,#0b2020)}
+#fullTimeModal.result-win .fullTimeFooter{background:#0d2b23}
+#fullTimeModal.result-win .fullTimeOutcome{color:#b0f0d5;border-color:#4bd69a55;background:#2ee57a12}
+#fullTimeModal.result-win::backdrop{background:#031b14e6}
+#fullTimeModal.result-loss{background:#2a1218;border-color:#e0604166}
+#fullTimeModal.result-loss .fullTimeHeader{background:radial-gradient(circle at 50% -30%,#e0604138,transparent 65%),linear-gradient(120deg,#3b1b25,#241722)}
+#fullTimeModal.result-loss .ftHero{background:radial-gradient(circle at 50% 0%,#e0604138,#251521 75%);border-color:#e0604155}
+#fullTimeModal.result-loss .fullTimeBody{background:linear-gradient(180deg,#2a1218,#201520)}
+#fullTimeModal.result-loss .fullTimeFooter{background:#291820}
+#fullTimeModal.result-loss .fullTimeOutcome{color:#ffd0c5;border-color:#e0604155;background:#e0604112}
+#fullTimeModal.result-loss::backdrop{background:#210b0be6}
+#fullTimeModal.result-draw{background:#101f2d;border-color:#f5c54255}
+#fullTimeModal.result-draw .fullTimeHeader{background:radial-gradient(circle at 50% -30%,#f5c54224,transparent 65%),linear-gradient(120deg,#172f35,#11202d)}
+#fullTimeModal.result-draw .ftHero{background:radial-gradient(circle at 50% 0%,#f5c54224,#0a1823 75%);border-color:#f5c54244}
+#fullTimeModal.result-draw::backdrop{background:#071019e6}
+
+@media(min-width:1101px){
+  .stadiumShowcase{position:sticky;top:20px;align-self:start}
+}
+@media(max-width:1100px){
+  .stadiumLayout{grid-template-columns:1fr;direction:rtl}
+  .stadiumShowcase{grid-column:1;grid-row:1}
+  .stadiumSettings{grid-column:1;grid-row:2}
+  .stadiumSettings .stadiumCust{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .stadiumUpgradesCard .shopGrid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+}
+@media(max-width:700px){
+  #matchOverlay .matchSubDock{padding:12px;border-radius:14px}
+  .subDockHead{flex-direction:column;gap:8px}
+  .subDockHead h3{font-size:19px}
+  .subDockSteps{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:5px}
+  .subDockStep{padding:8px}
+  .subDockStepHead{gap:6px;margin-bottom:7px}
+  .subStepNum{flex-basis:23px;width:23px;height:23px;font-size:12px}
+  .subDockStepHead b{font-size:12px}
+  .subDockStepHead small{display:none}
+  .subDockArrow{font-size:20px}
+  .subDockList .subCard{flex-basis:150px;width:150px;min-height:72px;gap:6px;padding:7px 7px 13px!important}
+  .subDockList .subCard .mFace{width:44px;height:44px;flex-basis:44px}
+  .subDockList .subCard .mFace .faceWrap,.subDockList .subCard .mFace svg,.subDockList .subCard .mFace img{width:44px;height:44px}
+  .subCardInfo .sn{font-size:12px}
+  .subCardInfo .sm{font-size:9px}
+  .subCardInfo .subMetric{font-size:8px}
+  .subCardMeta{font-size:9px}
+  .subSelectMark{flex-basis:19px;width:19px;height:19px;font-size:12px}
+  .subDockFooter{flex-direction:column;align-items:stretch}
+  #matchOverlay .subDockFooter #applySubBtn{width:100%;min-width:0}
+  #sec-formation .formationSystemsDock{padding:9px}
+  #sec-formation .formationDockHead>span{display:none}
+  #sec-formation .formationInfoCard{height:auto;overflow:visible}
+  #sec-formation .formationSide{height:auto}
+  .fixturesOverview{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fixturesOverview>div{padding:10px}
+  .fixturesOverview b{font-size:21px}
+  .fixturesRounds .fixRow{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);font-size:11px}
+  .reportItem{grid-template-columns:55px minmax(0,1fr) auto;gap:7px}
+  .reportItem em{grid-column:3;grid-row:1}
+  .reportItem strong{grid-column:2;grid-row:2}
+}
+
 </style>
 </head>
 <body>
@@ -1392,7 +1610,6 @@ input,button,select,textarea{font-family:inherit}
     <!-- FORMATION -->
     <section id="sec-formation" class="page">
       <div class="sectionVisual "><img src="assets/images/training-ground.jpg" alt="زمین تمرین فوتبال با بازیکنان و تجهیزات تمرینی" loading="lazy" width="1440" height="900"><div><span class="eyebrow">TACTICAL LAB</span><h3>نقشهٔ پیروزی را بچین</h3><p>جایگیری بازیکنان را تنظیم کن و ساختار تیم را برای بازی بعدی بساز.</p></div><span class="visualTag">FORMATION / TACTICS</span></div>
-      <div class="tacticBtns" id="tacticBtns"></div>
       <div class="pitchWrap">
         <div class="formationPitchColumn">
           <div class="pitch" id="pitchEl">
@@ -1400,6 +1617,10 @@ input,button,select,textarea{font-family:inherit}
             <span class="pitchTag">HALF PITCH · نیمهٔ زمین</span>
           </div>
           <p class="formationHint">💡 جایگاه‌ها ثابته؛ برای تعویض، بازیکن رو <b>بکش</b> و روی هم‌تیمی روی زمین یا روی نیمکت رها کن.</p>
+          <div class="formationSystemsDock">
+            <div class="formationDockHead"><div><span class="eyebrow">SYSTEMS / FORMATIONS</span><h3>سیستم‌های پیشنهادی</h3></div><span>برای دیدن همهٔ سیستم‌ها، ردیف را کنار بکش</span></div>
+            <div class="tacticBtns" id="tacticBtns" tabindex="0" aria-label="سیستم‌های پیشنهادی ترکیب"></div>
+          </div>
         </div>
         <div class="formationSide">
           <div class="card formationInfoCard"><h3>📊 قدرت تیم در این سیستم</h3><div id="formationInfo"></div></div>
@@ -1459,21 +1680,11 @@ input,button,select,textarea{font-family:inherit}
 
     <!-- STADIUM -->
     <section id="sec-stadium" class="page">
-      <div class="card">
-        <h3>🏟️ ورزشگاه من</h3>
-        <p class="muted" style="font-size:13.5px;line-height:1.9">ورزشگاهت رو اسم‌گذاری کن، تم و طرح زمینش رو عوض کن و با آیتم‌های استادیوم ظرفیت و درآمد بازی‌های خانگی رو ببر بالا. همهٔ این تنظیمات روی تصویر ورزشگاه در پخش زندهٔ بازی‌ها اثر می‌گذارن.</p>
-        <div class="stadiumPreviewWrap">
-          <div class="stadiumFrame" id="stadiumPreview">
-            <div class="stadiumViewport"><canvas id="previewCanvas" width="1600" height="1000" role="img" aria-label="پیش‌نمایش ورزشگاه، همان نمای پخش زنده"></canvas></div>
-            <div class="bigScreen" id="previewBigScreen" style="display:none"></div>
-            <div class="stadiumCaption"><span id="previewAdTop"></span><span id="previewAdBot">FCP LIVE</span></div>
-          </div>
-        </div>
-        <div class="rowFlex" style="margin:13px 0">
-          <input id="stadiumNameInput" class="inp" type="text" placeholder="اسم ورزشگاه تو... مثلاً: آرنا آزادی" maxlength="40" style="flex:1;min-width:200px">
-          <button class="btn btnGreen" onclick="saveStadiumName()">💾 ذخیره اسم ورزشگاه</button>
-          <span id="stadiumCurrentInfo" class="muted" style="font-size:13px"></span>
-        </div>
+      <div class="sectionVisual stadiumVisual"><img src="assets/images/stadium-aerial.jpg" alt="نمای هوایی ورزشگاه فوتبال" loading="lazy" width="1440" height="900"><div><span class="eyebrow">MY STADIUM / HOME GROUND</span><h3>خانهٔ تو، با جزئیات تو</h3><p>پیش‌نمایش ورزشگاه در سمت راست و تنظیمات در کنار آن؛ همهٔ تغییرها روی پخش زنده هم اثر می‌گذارند.</p></div><span class="visualTag">STADIUM / CUSTOMISATION</span></div>
+      <div class="stadiumLayout">
+        <div class="stadiumSettings">
+          <div class="card stadiumSettingsCard">
+            <div class="stadiumSettingsHead"><span class="eyebrow">MATCH DAY SETTINGS</span><h3>تنظیمات ورزشگاه</h3><p>تم، چمن، صندلی‌ها و نورپردازی را یکجا تنظیم کن.</p></div>
         <div class="stadiumCust">
           <div class="custPanel">
             <h4>🎨 تم ورزشگاه</h4>
@@ -1545,8 +1756,29 @@ input,button,select,textarea{font-family:inherit}
             </div>
           </div>
         </div>
+          </div>
+          <div class="card stadiumUpgradesCard">
         <h4 style="font-size:14px;color:var(--muted);margin:18px 0 10px">🛒 ارتقاهای استادیوم</h4>
                 <div class="shopGrid" id="stadiumShopGrid" style="margin-top:6px"></div>
+          </div>
+        </div>
+        <div class="stadiumShowcase">
+          <div class="card stadiumMainCard">
+            <div class="stadiumCardHead"><div><span class="eyebrow">HOME GROUND</span><h3>🏟️ ورزشگاه من</h3><p>ورزشگاهت را نام‌گذاری کن و ظاهرش را شخصی‌سازی کن.</p></div><span class="stadiumLiveBadge">● PREVIEW</span></div>
+        <div class="stadiumPreviewWrap">
+          <div class="stadiumFrame" id="stadiumPreview">
+            <div class="stadiumViewport"><canvas id="previewCanvas" width="1600" height="1000" role="img" aria-label="پیش‌نمایش ورزشگاه، همان نمای پخش زنده"></canvas></div>
+            <div class="bigScreen" id="previewBigScreen" style="display:none"></div>
+            <div class="stadiumCaption"><span id="previewAdTop"></span><span id="previewAdBot">FCP LIVE</span></div>
+          </div>
+        </div>
+        <div class="rowFlex" style="margin:13px 0">
+          <input id="stadiumNameInput" class="inp" type="text" placeholder="اسم ورزشگاه تو... مثلاً: آرنا آزادی" maxlength="40" style="flex:1;min-width:200px">
+          <button class="btn btnGreen" onclick="saveStadiumName()">💾 ذخیره اسم ورزشگاه</button>
+          <span id="stadiumCurrentInfo" class="muted" style="font-size:13px"></span>
+        </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1565,6 +1797,7 @@ input,button,select,textarea{font-family:inherit}
 
     <!-- FIXTURES -->
     <section id="sec-fixtures" class="page">
+      <div class="sectionVisual fixturesVisual"><img src="assets/images/stadium-aerial.jpg" alt="ورزشگاه و برنامهٔ مسابقات فوتبال" loading="lazy" width="1440" height="900"><div><span class="eyebrow">FIXTURES / MATCH CALENDAR</span><h3>هر هفته، یک فرصت تازه</h3><p>برنامهٔ کامل لیگ، نتیجهٔ بازی‌ها و گزارش‌های اخیر باشگاه در یک نگاه.</p></div><span class="visualTag">FIXTURES / RESULTS</span></div>
       <div id="fixturesWrap"></div>
     </section>
   </main>
@@ -1659,14 +1892,25 @@ input,button,select,textarea{font-family:inherit}
           </div>
           <div class="tacticalFeedback" id="tacticalFeedback" role="status">⚖ تیم با رویکرد متعادل وارد زمین می‌شود.</div>
         </div>
-        <div class="dugBlock">
-          <div class="dugLabel">تعویض هوشمند <span id="subCount"></span></div>
-          <div class="subCols"><div><h4>↗ خروج از زمین</h4><div id="subOutList" class="subList"></div></div><div><h4>↙ ورود به زمین</h4><div id="subInList" class="subList"></div></div></div>
-          <button class="btn btnGreen" id="applySubBtn" onclick="applySub()" disabled>بازیکن خروجی و ورودی را انتخاب کن</button>
-        </div>
       </aside>
     </div>
     </div>
+
+    <section class="matchSubDock" aria-label="تعویض بازیکنان">
+      <div class="subDockHead"><div><span class="eyebrow">DUGOUT / SUBSTITUTIONS</span><h3>تعویض بازیکنان</h3><p>یک بازیکن بزرگ را از زمین انتخاب کن، سپس جایگزینش را از نیمکت انتخاب کن.</p></div><span class="subCount" id="subCount">۳ تعویض باقی مانده</span></div>
+      <div class="subDockSteps" dir="ltr">
+        <div class="subDockStep" dir="rtl">
+          <div class="subDockStepHead"><span class="subStepNum">۱</span><div><b>بازیکن خروجی</b><small>از سمت چپ، بازیکن داخل زمین را انتخاب کن</small></div></div>
+          <div id="subOutList" class="subList subDockList"></div>
+        </div>
+        <div class="subDockArrow" aria-hidden="true">→</div>
+        <div class="subDockStep" dir="rtl">
+          <div class="subDockStepHead"><span class="subStepNum">۲</span><div><b>بازیکن ورودی</b><small>از سمت راست، بازیکن نیمکت را انتخاب کن</small></div></div>
+          <div id="subInList" class="subList subDockList"></div>
+        </div>
+      </div>
+      <div class="subDockFooter"><span id="subSelectionHint">ابتدا بازیکن خروجی را از سمت چپ انتخاب کن</span><button class="btn btnGreen" id="applySubBtn" onclick="applySub()" disabled>بازیکن خروجی و ورودی را انتخاب کن</button></div>
+    </section>
 
   </div>
 </div>
@@ -2450,7 +2694,11 @@ function renderFormation(){
  const penT=[...xi].sort((a,b)=>b.st.sho-a.st.sho)[0];
  const corT=[...xi].sort((a,b)=>b.st.pas-a.st.pas)[0];
  if(penT&&!S.penTakerId)S.penTakerId=penT.id;
- $('formationInfo').innerHTML=barRow('🤝 هماهنگی تیمی',chem100(),'blueFill')+barRow('🎯 حمله',st.att)+barRow('⚙️ خط میانی',st.mid,'blueFill')+barRow('🛡️ دفاع',st.def,'goldFill')+barRow('❤️ روحیه',st.morale,'redFill')+barRow('🔋 آمادگی',st.fitness)+
+ $('formationInfo').innerHTML=
+  `<div class="strengthHero"><div><span class="eyebrow">TEAM POWER</span><b>${fa(st.ovr)}</b><small>قدرت کلی ترکیب</small></div><span class="strengthTactic">${fa(S.tactic)}</span></div>
+   <div class="strengthTiles"><span><small>🎯 حمله</small><b>${fa(st.att)}</b></span><span><small>⚙️ خط میانی</small><b>${fa(st.mid)}</b></span><span><small>🛡️ دفاع</small><b>${fa(st.def)}</b></span></div>
+   <div class="strengthBars">${barRow('🤝 هماهنگی تیمی',chem100(),'blueFill')+barRow('❤️ روحیه',st.morale,'redFill')+barRow('🔋 آمادگی',st.fitness)}</div>
+   <p class="strengthExplain">❤️ روحیه یعنی انگیزه و اعتمادبه‌نفس؛ 🔋 آمادگی یعنی انرژی جسمانی. هر دو از ۰ تا ۱۰۰ هستند و در قدرت مؤثر تیم اثر دارند.</p>` +
   `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
      <div><label class="muted" style="font-size:12.5px;font-weight:bold;display:block;margin-bottom:6px">© کاپیتان تیم</label>
      <select class="inp" onchange="setCaptain(this.value)" style="padding:8px 10px;width:100%"><option value="">انتخاب کن...</option>${xi.map(p=>`<option value="${p.id}" ${p.id===S.captainId?'selected':''}>${p.name} (${POS_FA[p.pos]})</option>`).join('')}</select></div>
@@ -2676,26 +2924,36 @@ function renderLeague(){
 }
 function renderFixtures(){
  if(!S)return;
- let html='<div class="roundsGrid">';
+ const mine=S.fixtures.filter(f=>f.home===S.myTeamId||f.away===S.myTeamId).sort((a,b)=>a.round-b.round);
+ const played=mine.filter(f=>f.played);
+ const resultOf=f=>{if(!f.played)return '';const isHome=f.home===S.myTeamId;const gf=isHome?f.hg:f.ag,ga=isHome?f.ag:f.hg;return gf>ga?'win':gf<ga?'loss':'draw'};
+ const wins=played.filter(f=>resultOf(f)==='win').length;
+ const next=mine.find(f=>!f.played);
+ const nextOpp=next?teamById(next.home===S.myTeamId?next.away:next.home):null;
+ let html=`<div class="fixturesOverview"><div><span>هفتهٔ جاری</span><b>${fa(S.week)}</b></div><div><span>بازی‌های انجام‌شده</span><b>${fa(played.length)}</b></div><div><span>بردهای تیم تو</span><b class="gold">${fa(wins)}</b></div><div><span>بازی بعدی</span><b class="nextOpp">${nextOpp?nextOpp.name:'—'}</b></div></div>`;
+ html+='<div class="roundsGrid fixturesRounds">';
  const seq=[S.week,...Array.from({length:totalRounds()},(_,i)=>i+1).filter(r=>r!==S.week)];
  for(const r of seq){
    const list=S.fixtures.filter(f=>f.round===r);
    const isCur=r===S.week;
-   html+=`<div class="roundBox ${isCur?'current':''}"><h4>${isCur?'▶ ':''}هفتهٔ ${fa(r)} ${isCur?'<span class="gold" style="font-size:12.5px">ـ هفتهٔ جاری</span>':''}</h4>`;
+   html+=`<div class="roundBox ${isCur?'current':''}"><div class="roundBoxHead"><h4>${isCur?'▶ ':''}هفتهٔ ${fa(r)}</h4><span class="roundState">${isCur?'هفتهٔ جاری':`${fa(list.length)} مسابقه`}</span></div>`;
    list.forEach(f=>{
      const h=teamById(f.home),a=teamById(f.away);
-     const mine=f.home===S.myTeamId||f.away===S.myTeamId;
-     html+=`<div class="fixRow" style="${mine?'font-weight:bold':''}">
-       <span class="fh">${crestSVG(h,22)}<span>${h.name}</span></span>
-       <span class="fixScore ${mine?'mine':''}">${f.played?`${fa(f.hg)} - ${fa(f.ag)}`:jalaliRoundDate(r,true)}</span>
-       <span class="fa"><span>${a.name}</span>${crestSVG(a,22)}</span>
+     const isMine=f.home===S.myTeamId||f.away===S.myTeamId;
+     const res=isMine?resultOf(f):'';
+     const resultTxt=res==='win'?'برد':res==='loss'?'باخت':res==='draw'?'مساوی':'';
+     const score=f.played?`<bdi dir="ltr">${fa(f.hg)} : ${fa(f.ag)}</bdi><small>${resultTxt}</small>`:`<span class="fixDate">${jalaliRoundDate(r,true)}</span>`;
+     html+=`<div class="fixRow ${isMine?'myFixture':''} ${res?'result-'+res:''}">
+       <span class="fh">${crestSVG(h,26)}<span>${h.name}</span></span>
+       <span class="fixScore ${isMine?'mine':''} ${res?'result-'+res:''}">${score}</span>
+       <span class="fa"><span>${a.name}</span>${crestSVG(a,26)}</span>
      </div>`;
    });
    html+='</div>';
  }
  html+='</div>';
  if(S.reports&&S.reports.length){
-   html+=`<div class="card" style="margin-top:16px"><h3>🗂️ گزارش‌های اخیر مسابقات من</h3>${S.reports.slice(0,8).map(r=>`<div class="newsItem">📅 هفتهٔ ${fa(r.week)} ـ ${r.opp}: <b>${r.score}</b> (${r.res==='win'?'برد':r.res==='loss'?'باخت':'مساوی'}) ـ مالکیت ${fa(r.poss)}٪ ـ شوت ${r.shots} ـ امید گلزنی ${r.xg}</div>`).join('')}</div>`;
+   html+=`<div class="card fixturesReports"><div class="fixturesReportsHead"><h3>🗂️ گزارش‌های اخیر مسابقات من</h3><span>آخرین نتیجه‌ها</span></div><div class="reportList">${S.reports.slice(0,8).map(r=>`<div class="reportItem result-${r.res}"><span class="reportWeek">هفتهٔ ${fa(r.week)}</span><div><b>${r.opp}</b><small>مالکیت ${fa(r.poss)}٪ · شوت ${r.shots} · امید گلزنی ${r.xg}</small></div><strong>${r.score}</strong><em>${r.res==='win'?'برد':r.res==='loss'?'باخت':'مساوی'}</em></div>`).join('')}</div></div>`;
  }
  $('fixturesWrap').innerHTML=html;
 }
@@ -3077,13 +3335,14 @@ let subSel={out:null,in:null};
 function populateSubSelects(){renderSubCards()}
 function subCardHTML(p,side){
  const sel=subSel[side]===p.id;
- const metric=side==='out'?`🔋 ${fa(Math.round(p.fitness))}`:`⭐ ${fa(p.rating)}`;
+ const metric=side==='out'?`🔋 ${fa(Math.round(p.fitness))} آمادگی`:`⭐ ${fa(p.rating)} امتیاز`;
  const fitPct=clamp(Math.round(p.fitness),0,100);
- return `<div class="subCard ${sel?'sel':''}" onclick="selectSub('${side}',${p.id})">
-   <div class="mFace">${faceHTML(p,myTeam())}</div>
-   <div style="flex:1;min-width:0"><div class="sn"><span class="shirtBadge">${fa(p.num||0)}</span>${p.name}</div><div class="sm">${positionTag(p.pos)}<span class="subMetric"> ـ ${metric} ـ ⚽ ${fa(p.goals)} گل</span></div></div>
-   <div class="sFit"><i style="width:${fitPct}%"></i></div>
- </div>`;
+ return `<button type="button" class="subCard ${sel?'sel':''}" onclick="selectSub('${side}',${p.id})" aria-pressed="${sel}" aria-label="${side==='out'?'خروج':'ورود'} ${p.name}">
+   <span class="mFace">${faceHTML(p,myTeam())}</span>
+   <span class="subCardInfo"><span class="sn"><span class="shirtBadge">${fa(p.num||0)}</span>${p.name}</span><span class="sm">${positionTag(p.pos)}<span class="subMetric"> ـ ${metric} ـ ⚽ ${fa(p.goals)} گل</span></span><span class="subCardMeta">❤️ ${fa(Math.round(p.morale))} · 🔋 ${fa(Math.round(p.fitness))} · ⭐ ${fa(p.rating)}</span></span>
+   <span class="subSelectMark" aria-hidden="true">${sel?'✓':'+'}</span>
+   <span class="sFit"><i style="width:${fitPct}%"></i></span>
+ </button>`;
 }
 function selectSub(side,id){
  if(!M||M.finished||M.skipMode)return;
@@ -3101,6 +3360,12 @@ function renderSubCards(){
    btn.disabled=!ok||M.finished||M.skipMode||M.subsUsed>=3;
    if(ok){const o=M.myXI.find(p=>p.id===subSel.out);const i2=myTeam().players.find(p=>p.id===subSel.in);btn.textContent=`🔄 انجام تعویض: ${i2?i2.name:''} ← ${o?o.name:''}`}
    else btn.textContent='ابتدا خروجی و ورودی را از کارت‌ها انتخاب کن';
+ }
+ const hint=$('subSelectionHint');
+ if(hint){
+   if(subSel.out==null)hint.textContent='ابتدا بازیکن خروجی را از سمت چپ انتخاب کن';
+   else if(subSel.in==null)hint.textContent='حالا بازیکن ورودی را از سمت راست انتخاب کن';
+   else{const o=M.myXI.find(p=>p.id===subSel.out),i2=myTeam().players.find(p=>p.id===subSel.in);hint.textContent=`✅ ${i2?i2.name:''} جایگزین ${o?o.name:''} می‌شود`}
  }
  updateSubUI();
 }
@@ -3694,6 +3959,8 @@ function openFullTimeReport(result){
  const dialog=$('fullTimeModal'),outcome=$('fullTimeOutcome');
  outcome.textContent=result==='win'?'🏆 پیروزی':result==='loss'?'پایان بازی · شکست':'🤝 مساوی';
  outcome.dataset.result=result;
+ if(dialog.dataset)dialog.dataset.result=result;
+ if(dialog.classList){dialog.classList.remove('result-win','result-loss','result-draw');dialog.classList.add('result-'+result)}
  if(!dialog.open)dialog.showModal();
  $('fullTimeBody').scrollTop=0;
  $('fullTimeTitle').focus({preventScroll:true});
@@ -3715,10 +3982,11 @@ function showFullTimeStats(fx,gate,wages,myRes,fansBefore){
  const fansDelta=Math.round((S.fans||55)-(fansBefore||55));
  const paMe=st.passesMe?Math.round(st.passesOkMe/st.passesMe*100):0,paOp=st.passesOpp?Math.round(st.passesOkOpp/st.passesOpp*100):0;
  const resTxt=myRes==='win'?'🏆 برد':myRes==='loss'?'😔 باخت':'🤝 مساوی';
+ const scoreLabel=`${h.name} ${fa(fx.hg)}، ${a.name} ${fa(fx.ag)}`;
  $('fullTimeHero').innerHTML=`
-    <div class="ftTm">${crestSVG(h,74)}<b>${h.name}</b><span class="muted">میزبان</span></div>
-    <div class="ftSc"><bdi>${fa(fx.hg)} : ${fa(fx.ag)}</bdi><small>FULL TIME</small></div>
-    <div class="ftTm">${crestSVG(a,74)}<b>${a.name}</b><span class="muted">میهمان</span></div>`;
+    <div class="ftTm ftHomeTeam">${crestSVG(h,74)}<b>${h.name}</b><span class="muted">میزبان</span></div>
+    <div class="ftSc" aria-label="${scoreLabel}"><bdi dir="rtl"><b class="ftHomeScore">${fa(fx.hg)}</b><span class="ftScoreSep">:</span><b class="ftAwayScore">${fa(fx.ag)}</b></bdi><small>FULL TIME</small></div>
+    <div class="ftTm ftAwayTeam">${crestSVG(a,74)}<b>${a.name}</b><span class="muted">میهمان</span></div>`;
  box.innerHTML=`
   <div class="reportSummary"><span>📊 خلاصهٔ مسابقه</span><b>${resTxt}</b></div>
   <p class="muted" style="font-size:12px;line-height:1.9;margin-bottom:14px">${motm?`⭐ بهترین بازیکن زمین: <b class="gold">${motm.p.name}</b> (${M.myXI.includes(motm.p)?myTeam().name:opp.name})`:''}</p>
