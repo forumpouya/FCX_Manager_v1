@@ -764,7 +764,7 @@ input,button,select,textarea{font-family:inherit}
 
 /* ===== v13 ===== */
 .trainRow{grid-template-columns:minmax(0,1fr)}
-.ringRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:2px 0 4px}
+.ringRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:2px 0 4px}
 .ringItem{text-align:center;font-size:10.5px;color:var(--muted);line-height:1.25;min-width:0}
 .ring{position:relative;width:100%;max-width:58px;aspect-ratio:1/1;margin:0 auto 4px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
@@ -820,7 +820,7 @@ input,button,select,textarea{font-family:inherit}
 #sec-dashboard .tItem{padding:0 16px;font-size:12.5px;white-space:nowrap}
 
 /* Fixed five-ring row for team status, with readable labels at every width. */
-.statusPanel .ringRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;margin:2px 0 0}
+.statusPanel .ringRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;margin:2px 0 0}
 .statusPanel .ringItem{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center;font-size:11px;line-height:1.3;color:var(--muted)}
 .statusPanel .ringItem span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
 .statusPanel .ring{position:relative;width:100%;max-width:58px;aspect-ratio:1/1;margin:0}
@@ -1664,7 +1664,7 @@ input,button,select,textarea{font-family:inherit}
           <div class="trainGrid">
             <button class="trainBtn" onclick="train('att')">🎯 تمرین حمله<small>هزینه ۲ میلیارد ـ شوت مهاجم‌ها بهتر می‌شه</small></button>
             <button class="trainBtn" onclick="train('def')">🛡️ تمرین دفاع<small>هزینه ۲ میلیارد ـ دفاع قوی‌تر</small></button>
-            <button class="trainBtn" onclick="train('team')">🤝 تمرین تیمی<small>هزینه ۱ میلیارد ـ روحیه بالا</small></button>
+            <button class="trainBtn" onclick="train('team')">🤝 تمرین تیمی<small>هزینه ۱ میلیارد ـ اثر تیمی برای بازی بعد</small></button>
             <button class="trainBtn" onclick="train('rest')">😴 استراحت و ریکاوری<small>هزینه ۱ میلیارد ـ ریکاوری کامل</small></button>
           </div>
           <div id="trainInfo" class="muted" style="font-size:13px;line-height:1.9;margin-top:10px"></div>
@@ -2156,7 +2156,7 @@ function makePlayer(teamId,idx,pos,baseRating,age,R,forcedName){
    age, num:1+Math.floor(R()*99),
    nat: name && FOREIGN.some(f=>name.startsWith(f[0])) ? (FOREIGN.find(f=>name.startsWith(f[0]))[1]+' '+(FOREIGN.find(f=>name.startsWith(f[0]))[2])) : 'ایران 🇮🇷',
    st, value:playerValue(rating,age,pos),
-   morale:Math.round(62+R()*32), fitness:Math.round(80+R()*20),
+   fitness:Math.round(80+R()*20),
    goals:0, assists:0, apps:0, minutes:0, yellows:0, reds:0,
    face:{skin:SKINS[Math.floor(R()*SKINS.length)],hair:HAIRS[Math.floor(R()*HAIRS.length)],style:Math.floor(R()*4),beard:R()<0.38}
  };
@@ -2186,8 +2186,7 @@ function buildSquad(teamIdx){
      country, height:height||null, foot:(foot&&foot!=='-')?foot:'—', posFa:posFa||POS_FA[pos],
      photo:photo||'',
      st:makeStats(pos,rating,R), value:playerValue(rating,ag,pos),
-     morale:Math.round(clamp(66+R()*24,50,98)),
-     fitness:Math.round(84+R()*15),
+          fitness:Math.round(84+R()*15),
      goals:0, assists:0, apps:0, minutes:0, yellows:0, reds:0,
      refApps:apps, refMinutes:minutes, refGoals:goals, refAssists:assists, refYellow:yellow, refRed:red,
      face:{skin:SKINS[Math.floor(R()*SKINS.length)],hair:HAIRS[Math.floor(R()*HAIRS.length)],style:Math.floor(R()*4),beard:R()<0.38}
@@ -2198,7 +2197,7 @@ function makeYouthPlayer(teamId){
  const R=Math.random;const pos=pick(['GK','DF','DF','MF','MF','FW','FW']);
  const age=rnd(16,20);const rating=rnd(66,83);
  const p=makePlayer(teamId,900+rnd(0,9999),pos,rating,age,R,null);
- p.pot=clamp(rating+rnd(6,15),rating,97);p.value=playerValue(p.rating,age,pos);p.morale=85;p.fitness=96;
+ p.pot=clamp(rating+rnd(6,15),rating,97);p.value=playerValue(p.rating,age,pos);p.fitness=96;
  return p;
 }
 
@@ -2258,7 +2257,7 @@ function playerCard(p,team){
    <div class="fcTier">${TIER_NAME[tc]}</div>
    <div class="fcDiv"></div>
    <div class="pcStats">${st.map(([l,v])=>`<span><b>${fa(v)}</b>${l}</span>`).join('')}</div>
-   <div class="pcMorale">❤️ ${fa(Math.round(p.morale))} | ⚽ ${fa(p.goals)}${p.suspended?' | 🚫':''}</div>
+   <div class="pcMorale">🔋 ${fa(Math.round(p.fitness))} | ⚽ ${fa(p.goals)}${p.suspended?' | 🚫':''}</div>
  </div>`;
 }
 
@@ -2340,12 +2339,12 @@ function teamStrengths(team,tactic,isMine,xiOverride){
  const defD=avg(xi.filter(p=>p.pos==='DF').map(p=>(p.st.def+p.st.phy)/2));
  const defG=gk?(gk.st.pac+gk.st.sho+gk.st.dri)/3:70;
  const def=defD*0.75+defG*0.25;
- const morale=avg(xi.map(p=>p.morale)), fitness=avg(xi.map(p=>p.fitness));
+ const fitness=avg(xi.map(p=>p.fitness));
  const ovr=avg(xi.map(p=>p.rating));
  let a=att,m=mid,d=def;
  if(isMine){a+=S.buff.att;m+=S.buff.team;d+=S.buff.def}
- const factor=(0.88+fitness/100*0.12)*(0.92+morale/100*0.08);
- return {att:Math.round(a),mid:Math.round(m),def:Math.round(d),ovr:Math.round(ovr),morale:Math.round(morale),fitness:Math.round(fitness),
+ const factor=0.88+fitness/100*0.12;
+ return {att:Math.round(a),mid:Math.round(m),def:Math.round(d),ovr:Math.round(ovr),fitness:Math.round(fitness),
    effAtt:a*factor,effMid:m*factor,effDef:d*factor,xi};
 }
 
@@ -2639,7 +2638,7 @@ function renderDashboard(){
    </div>`;
  }
  const st=teamStrengths(me,S.tactic,true);
- const ringRow=[ringGauge('حمله',st.att,'#ff5a5a',RING_GRADS.att),ringGauge('خط میانی',st.mid,'#2ee57a',RING_GRADS.mid),ringGauge('خط دفاع',st.def,'#4da3ff',RING_GRADS.def),ringGauge('روحیه',st.morale,'#ff5fa2'),ringGauge('آمادگی',st.fitness,'#2ee57a')].join('');
+ const ringRow=[ringGauge('حمله',st.att,'#ff5a5a',RING_GRADS.att),ringGauge('خط میانی',st.mid,'#2ee57a',RING_GRADS.mid),ringGauge('خط دفاع',st.def,'#4da3ff',RING_GRADS.def),ringGauge('آمادگی',st.fitness,'#a78bfa')].join('');
  $('statusBars').innerHTML=`<div class="ringRow">${ringRow}</div><div class="statusFoot">قدرت کلی: <b>${fa(Math.round(st.ovr))}</b> · سیستم فعلی: <b>${fa(S.tactic)}</b> (${FORMATIONS[S.tactic].label})${S.streak>=2?` · 🔥 ${fa(S.streak)} برد پیاپی`:''}</div>`;
  // mini table
  const tbl=sortedTable();
@@ -2694,7 +2693,6 @@ function train(type){
  const nP=Math.min(6,2+L);
  if(type==='rest'){
    me.players.forEach(p=>p.fitness=clamp(p.fitness+20+(((S.staff||{}).fit||0)*4),0,100));
-   me.players.forEach(p=>p.morale=clamp(p.morale+2,0,100));
    addNews('😴 بازیکنان استراحت و ریکاوری کردن و آمادگی جسمی برگشت.');
    toast('😴 تیم ریکاوری کرد — آمادگی جسمی بالا رفت');
  }else{
@@ -2702,27 +2700,27 @@ function train(type){
    if(type==='att'){
      const fw=me.players.filter(p=>p.pos==='FW'||p.pos==='MF');
      for(let i=0;i<nP;i++){const p=pick(fw);if(p.st.sho<97){p.st.sho++;if(Math.random()<0.35)p.rating=Math.min(97,p.rating+1);p.value=playerValue(p.rating,p.age,p.pos)}}
-     xi.forEach(p=>{p.fitness=clamp(p.fitness-6,0,100);p.morale=clamp(p.morale+3,0,100)});
+     xi.forEach(p=>{p.fitness=clamp(p.fitness-6,0,100)});
      S.buff.att=clamp(S.buff.att+gain,0,9);
      addNews(`🎯 تمرین حمله برگزار شد (اثر +${fa(gain)} برای بازی بعدی).`);
      toast('🎯 تمرین حمله انجام شد!');
    }else if(type==='def'){
      const df=me.players.filter(p=>p.pos==='DF'||p.pos==='GK');
      for(let i=0;i<nP;i++){const p=pick(df);if(p.st.def<97){p.st.def++;if(Math.random()<0.35)p.rating=Math.min(97,p.rating+1);p.value=playerValue(p.rating,p.age,p.pos)}}
-     xi.forEach(p=>{p.fitness=clamp(p.fitness-5,0,100);p.morale=clamp(p.morale+2,0,100)});
+     xi.forEach(p=>{p.fitness=clamp(p.fitness-5,0,100)});
      S.buff.def=clamp(S.buff.def+gain,0,9);
      addNews(`🛡️ تمرین دفاع برگزار شد (اثر +${fa(gain)} برای بازی بعدی).`);
      toast('🛡️ تمرین دفاع انجام شد!');
    }else{
-     xi.forEach(p=>{p.morale=clamp(p.morale+6,0,100);p.fitness=clamp(p.fitness-3,0,100)});
+     xi.forEach(p=>{p.fitness=clamp(p.fitness-3,0,100)});
      S.buff.team=clamp(S.buff.team+gain,0,9);
-     addNews(`🤝 تمرین تیمی برگزار شد (اثر هماهنگی +${fa(gain)}).`);
-     toast('🤝 روحیه و هماهنگی تیم بالا رفت!');
+     addNews(`🤝 تمرین تیمی برگزار شد (اثر تیمی +${fa(gain)} برای بازی بعدی).`);
+     toast('🤝 اثر تیمی برای بازی بعدی فعال شد!');
    }
    const med=(S.facilities&&S.facilities.medical)||1;
    const ic=Math.max(0.03,0.09-med*0.012);
    if(Math.random()<ic){
-     const p=pick(xi);p.fitness=clamp(p.fitness-32,5,100);p.morale=clamp(p.morale-8,0,100);
+     const p=pick(xi);p.fitness=clamp(p.fitness-32,5,100);
      addNews(`🚑 ${p.name} در تمرین مصدوم شد و مدتی از ترکیب دور می‌مونه!`);
      toast(`🚑 ${p.name} در تمرین مصدوم شد!`);
    }
@@ -2792,8 +2790,8 @@ function renderFormation(){
  $('formationInfo').innerHTML=
   `<div class="strengthHero"><div><span class="eyebrow">TEAM POWER</span><b>${fa(st.ovr)}</b><small>قدرت کلی ترکیب</small></div><span class="strengthTactic">${fa(S.tactic)}</span></div>
    <div class="statusPanel"><div class="ringRow">${ringGauge('حمله',st.att,'#ff5a5a',RING_GRADS.att)+ringGauge('خط میانی',st.mid,'#2ee57a',RING_GRADS.mid)+ringGauge('خط دفاع',st.def,'#4da3ff',RING_GRADS.def)}</div></div>
-   <div class="strengthBars">${barRow('🤝 هماهنگی تیمی',chem100(),'blueFill')+barRow('❤️ روحیه',st.morale,'redFill')+barRow('🔋 آمادگی',st.fitness)}</div>
-   <p class="strengthExplain">❤️ روحیه یعنی انگیزه و اعتمادبه‌نفس؛ 🔋 آمادگی یعنی انرژی جسمانی. هر دو از ۰ تا ۱۰۰ هستند و در قدرت مؤثر تیم اثر دارند.</p>` +
+   <div class="strengthBars">${barRow('🔋 آمادگی',st.fitness)}</div>
+   <p class="strengthExplain">🔋 آمادگی یعنی انرژی جسمانی بازیکنان؛ از ۰ تا ۱۰۰ است و در قدرت مؤثر تیم اثر دارد.</p>` +
   `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
      <div><label class="muted" style="font-size:12.5px;font-weight:bold;display:block;margin-bottom:6px">© کاپیتان تیم</label>
      <select class="inp" onchange="setCaptain(this.value)" style="padding:8px 10px;width:100%"><option value="">انتخاب کن...</option>${xi.map(p=>`<option value="${p.id}" ${p.id===S.captainId?'selected':''}>${p.name} (${POS_FA[p.pos]})</option>`).join('')}</select></div>
@@ -2808,7 +2806,7 @@ function renderFormation(){
    ${S.buff.att||S.buff.def||S.buff.team?`<p style="font-size:13px;color:var(--green);line-height:1.9">🏋️ اثر تمرین فعال: حمله +${fa(S.buff.att)} | دفاع +${fa(S.buff.def)} | تیم +${fa(S.buff.team)}</p>`:''}`;
  const xiIds=new Set(xi.map(p=>p.id));
  const bench=me.players.filter(p=>!xiIds.has(p.id)).sort((a,b)=>b.rating-a.rating);
- $('benchList').innerHTML=bench.length?`<div class="benchSliderWrap"><button class="sldBtn" onclick="slideBench(-1)" aria-label="قبلی">‹</button><div class="benchSlider" id="benchSlider">${bench.map(p=>`<div class="benchItem" data-drop="bench" data-id="${p.id}"><span class="bNum">${fa(p.num)}</span><div class="bFace">${faceHTML(p,me)}</div><b class="bName">${p.name}</b><span class="bMeta bMetaRole">${positionTag(p.pos)}<span class="bRating">⭐ ${fa(p.rating)}</span></span><span class="bMeta">❤️ ${fa(Math.round(p.morale))} 🔋 ${fa(Math.round(p.fitness))}</span></div>`).join('')}</div><button class="sldBtn" onclick="slideBench(1)" aria-label="بعدی">›</button></div>`:'<p class="muted" style="font-size:13.5px">نیمکت خالیه!</p>';
+ $('benchList').innerHTML=bench.length?`<div class="benchSliderWrap"><button class="sldBtn" onclick="slideBench(-1)" aria-label="قبلی">‹</button><div class="benchSlider" id="benchSlider">${bench.map(p=>`<div class="benchItem" data-drop="bench" data-id="${p.id}"><span class="bNum">${fa(p.num)}</span><div class="bFace">${faceHTML(p,me)}</div><b class="bName">${p.name}</b><span class="bMeta bMetaRole">${positionTag(p.pos)}<span class="bRating">⭐ ${fa(p.rating)}</span></span><span class="bMeta">🔋 ${fa(Math.round(p.fitness))} آمادگی</span></div>`).join('')}</div><button class="sldBtn" onclick="slideBench(1)" aria-label="بعدی">›</button></div>`:'<p class="muted" style="font-size:13.5px">نیمکت خالیه!</p>';
  $('benchList').querySelectorAll('.benchItem').forEach(el=>{el.onpointerdown=ev=>startSwapDrag(ev,el,{kind:'bench',id:+el.dataset.id})});
 }
 function slideBench(d){const el=$('benchSlider');if(el)el.scrollBy({left:d*240,behavior:'smooth'})}
@@ -2907,7 +2905,6 @@ function openPlayer(teamId,playerId,isPack){
   <div class="pdInfo">
     ${infoItem('🎂 سن',fa(p.age)+' سال')}
     ${infoItem('📈 پتانسیل',fa(p.pot))}
-    ${infoItem('❤️ روحیه',fa(Math.round(p.morale)))}
     ${infoItem('🔋 آمادگی',fa(Math.round(p.fitness)))}
     ${infoItem('⚽ گل / 🎯 پاس گل',fa(p.goals)+' / '+fa(p.assists))}
     ${infoItem('👕 بازی‌ها',fa(p.apps))}
@@ -2942,7 +2939,7 @@ function closePlayer(){$('playerModal').classList.add('hidden');modalPlayer=null
 function trainPlayer(pid){
  if(S.budget<1){toast('💰 بودجه کافی نیست!');return}
  const me=myTeam();const p=me.players.find(x=>x.id===pid);if(!p)return;
- S.budget-=1;p.morale=clamp(p.morale+5,0,100);p.fitness=clamp(p.fitness-3,0,100);
+ S.budget-=1;p.fitness=clamp(p.fitness-3,0,100);
  const keys=['pac','sho','pas','dri','def','phy'];
  const best=keys.sort((a,b)=>p.st[b]-p.st[a]).slice(0,3);const k=pick(best);
  if(p.st[k]<97)p.st[k]++;
@@ -3089,8 +3086,7 @@ function sndClick(){beep(900,0.06,'sine',0.05,0)}
 /* ---------------- SHOP & FACILITIES ---------------- */
 const SHOP_ITEMS=[
  {id:'energy',icon:'⚡',name:'نوشیدنی انرژی‌زا',desc:'آمادگی جسمی همه بازیکنان +۲۵',price:3},
- {id:'morale',icon:'❤️',name:'کارت روحیه تیم',desc:'روحیه تیم +۱۵ و محبوبیت هواداران +۵',price:4},
- {id:'training',icon:'🏋️',name:'کارت تمرین ویژه مربی',desc:'حمله، دفاع و هماهنگی تیمی برای بازی بعدی هرکدام +۳',price:6},
+ {id:'training',icon:'🏋️',name:'کارت تمرین ویژه مربی',desc:'حمله، دفاع و اثر تیمی برای بازی بعدی هرکدام +۳',price:6},
  {id:'medical',icon:'🚑',name:'کارت پزشکی پیشرفته',desc:'همه بازیکنان خسته (زیر ۶۵ آمادگی) تا ۹۰ ترمیم می‌شن',price:5},
  {id:'boots',icon:'👟',name:'کفش طلایی مهاجم',desc:'شوت ۳ مهاجم برتر تیم +۲ (دائمی)',price:12},
  {id:'gloves',icon:'🧤',name:'دستکش طلایی دروازه‌بان',desc:'واکنش و شیرجه ۲ دروازه‌بان برتر +۳ (دائمی)',price:10},
@@ -3111,7 +3107,7 @@ const STADIUM_ITEMS=[
  {id:'led',icon:'💡',name:'نورافکن مدرن',desc:'نورپردازی حرفه‌ای چهارگوشه ورزشگاه در پخش زنده',price:18,cap:2000},
  {id:'screen',icon:'📺',name:'اسکوربرد بزرگ',desc:'نمایش زندهٔ نتیجه و دقیقه روی اسکوربرد بالای زمین',price:12,cap:0},
  {id:'hybrid',icon:'🌱',name:'چمن هیبریدی',desc:'زمین سریع‌تر و پاس بهتر: شانس حملهٔ تیم تو +۳٪',price:25,cap:0},
- {id:'museum',icon:'🏆',name:'موزه افتخارات',desc:'هواداران +۵ محبوبیت دائمی و روحیهٔ تیم +۳',price:15,cap:0},
+ {id:'museum',icon:'🏆',name:'موزه افتخارات',desc:'هواداران +۵ محبوبیت دائمی',price:15,cap:0},
  {id:'roof',icon:'🏟️',name:'سقف ورزشگاه',desc:'ظرفیت +۱۰٬۰۰۰ نفر و درآمد بلیط بیشتر',price:35,cap:10000},
  {id:'vip',icon:'👑',name:'جایگاه ویژهٔ مهمانان',desc:'ظرفیت +۸٬۰۰۰ نفر و درآمد هر بازی +۳ میلیارد تومان',price:40,cap:8000}
 ];
@@ -3170,7 +3166,7 @@ function buyStadiumItem(id){
  if(S.stadiumCustom.upgrades[id])return;
  if(S.budget<it.price){toast('💰 بودجه کافی نیست!');return}
  S.budget-=it.price;S.stadiumCustom.upgrades[id]=true;
- if(id==='museum'){S.fans=clamp((S.fans||55)+5,0,100);myTeam().players.forEach(p=>p.morale=clamp(p.morale+3,0,100))}
+ if(id==='museum'){S.fans=clamp((S.fans||55)+5,0,100)}
  addNews(`🏟️ ${it.name} به ورزشگاه اضافه شد!`);
  renderAll();toast(`${it.icon} ${it.name} نصب شد!`);sndCoin();confettiBurst(60);
 }
@@ -3251,15 +3247,15 @@ function renewContract(pid){
  const p=myTeam().players.find(x=>x.id===pid);if(!p)return;
  const cost=Math.max(1,Math.round(p.value*0.15));
  if(S.budget<cost){toast('💰 بودجه کافی نیست!');return}
- S.budget-=cost;p.contract=Math.max(p.contract||0,3);p.morale=clamp(p.morale+3,0,100);
+ S.budget-=cost;p.contract=Math.max(p.contract||0,3);
  addNews(`📄 قرارداد ${p.name} برای ${fa(p.contract)} فصل تمدید شد.`);
  renderAll();openPlayer(S.myTeamId,pid);toast('📄 قرارداد تمدید شد!');sndCoin();
 }
 function raiseWage(pid){
  const p=myTeam().players.find(x=>x.id===pid);if(!p)return;
  if(S.budget<2){toast('💰 بودجه کافی نیست!');return}
- S.budget-=2;p.wageMul=(p.wageMul||1)+0.2;p.morale=clamp(p.morale+5,0,100);
- addNews(`💰 دستمزد ${p.name} افزایش یافت؛ روحیه‌اش بالا رفت.`);
+ S.budget-=2;p.wageMul=(p.wageMul||1)+0.2;
+ addNews(`💰 دستمزد ${p.name} افزایش یافت.`);
  renderAll();openPlayer(S.myTeamId,pid);toast('💰 دستمزد بازیکن زیاد شد!');sndCoin();
 }
 function setRole(pid,r){
@@ -3367,7 +3363,6 @@ function addPackPlayer(minR,maxR){
 function useItem(id){
  const me=myTeam();let msg='';
  if(id==='energy'){me.players.forEach(p=>p.fitness=clamp((p.fitness||0)+25,0,100));msg='⚡ آمادگی جسمی همه بازیکنان بالا رفت!'}
- else if(id==='morale'){me.players.forEach(p=>p.morale=clamp(p.morale+15,0,100));S.fans=clamp((S.fans||55)+5,0,100);msg='❤️ روحیه تیم و هواداران بالا رفت!'}
  else if(id==='training'){S.buff.att=clamp(S.buff.att+3,0,9);S.buff.def=clamp(S.buff.def+3,0,9);S.buff.team=clamp(S.buff.team+3,0,9);msg='🏋️ اثر تمرین ویژه برای بازی بعدی فعال شد!'}
  else if(id==='medical'){me.players.forEach(p=>{if(p.fitness<65)p.fitness=90});msg='🚑 بازیکنان خسته درمان شدن!'}
  else if(id==='boots'){const fw=[...me.players].filter(p=>p.pos==='FW').sort((a,b)=>b.st.sho-a.st.sho).slice(0,3);fw.forEach(p=>{p.st.sho=clamp(p.st.sho+2,0,99)});msg='👟 شوت مهاجم‌های برتر +۲ شد!'}
@@ -3386,12 +3381,6 @@ function useItem(id){
 
 /* ---------------- MATCH SIMULATION ---------------- */
 let M=null;
-function chemVal(){
- if(!S||!M||!S.lastXI||!S.lastXI.length)return .75;
- const ids=new Set(S.lastXI),overlap=M.myXI.filter(p=>ids.has(p.id)).length;
- return clamp(.35+(overlap/11)*.5+(avg(M.myXI.map(p=>p.morale||70))/100)*.15,.3,1);
-}
-function chem100(){return Math.round(chemVal()*100)}
 function weightedPick(xi,fn){
  let sum=0;const ws=xi.map(p=>{const w=Math.max(1,fn(p));sum+=w;return w});
  let r=Math.random()*sum;
@@ -3434,7 +3423,7 @@ function subCardHTML(p,side){
  const fitPct=clamp(Math.round(p.fitness),0,100);
  return `<button type="button" class="subCard ${sel?'sel':''}" onclick="selectSub('${side}',${p.id})" aria-pressed="${sel}" aria-label="${side==='out'?'خروج':'ورود'} ${p.name}">
    <span class="mFace">${faceHTML(p,myTeam())}</span>
-   <span class="subCardInfo"><span class="sn"><span class="shirtBadge">${fa(p.num||0)}</span>${p.name}</span><span class="sm">${positionTag(p.pos)}<span class="subMetric"> ـ ${metric} ـ ⚽ ${fa(p.goals)} گل</span></span><span class="subCardMeta">❤️ ${fa(Math.round(p.morale))} · 🔋 ${fa(Math.round(p.fitness))} · ⭐ ${fa(p.rating)}</span></span>
+   <span class="subCardInfo"><span class="sn"><span class="shirtBadge">${fa(p.num||0)}</span>${p.name}</span><span class="sm">${positionTag(p.pos)}<span class="subMetric"> ـ ${metric} ـ ⚽ ${fa(p.goals)} گل</span></span><span class="subCardMeta">🔋 ${fa(Math.round(p.fitness))} · ⭐ ${fa(p.rating)}</span></span>
    <span class="subSelectMark" aria-hidden="true">${sel?'✓':'+'}</span>
    <span class="sFit"><i style="width:${fitPct}%"></i></span>
  </button>`;
@@ -4158,7 +4147,6 @@ function finishMatch(){
      myResC=Math.random()<pWin?'win':'loss';
      pensTxt=myResC==='win'?' ـ برد در ضربات پنالتی':' ـ باخت در ضربات پنالتی';
    }
-   myTeam().players.forEach(p=>{if(M.myXI.includes(p))p.morale=clamp(p.morale+(myResC==='win'?5:myResC==='loss'?-4:1),0,100)});
    const oppNameC=teamById(fx.home===S.myTeamId?fx.away:fx.home).name;
    (S.cupHistory=S.cupHistory||[]).push({season:S.season,stage:CUP_STAGE_NAMES[fx.stage],opp:oppNameC,res:myResC==='win'?'برد':myResC==='loss'?'باخت':'مساوی',score:`${fa(fx.hg)} - ${fa(fx.ag)}`});
    const fansBeforeC=S.fans||55;
@@ -4184,13 +4172,12 @@ function finishMatch(){
    save();
    return;
  }
- // stamina & morale
+ // stamina & fitness
  M.myXI.forEach(p=>{if(!p.countedApp)p.apps++;p.countedApp=false;p.minutes=(p.minutes||0)+(p.subMinute?Math.max(5,90-p.subMinute):90);p.subMinute=0;p.fitness=clamp(p.fitness-rnd(8,15),5,100)});
  M.opXI.forEach(p=>{p.apps++;p.minutes=(p.minutes||0)+90;p.fitness=clamp(p.fitness-rnd(8,15),5,100)});
  const suspSet=new Set([...(M.suspMe||[]),...(M.suspOpp||[])]);
  S.teams.forEach(t=>t.players.forEach(p=>{if(suspSet.has(p.id))p.suspended=false}));
  const myRes=M.myGoals>M.opGoals?'win':M.myGoals<M.opGoals?'loss':'draw';
- myTeam().players.forEach(p=>{if(M.myXI.includes(p)){p.morale=clamp(p.morale+(myRes==='win'?5:myRes==='loss'?-4:1),0,100)}});
  if(myRes==='win')S.streak=(S.streak||0)+1;else S.streak=0;S.bestStreak=Math.max(S.bestStreak||0,S.streak);
  const fansBefore=S.fans||55;
  S.fans=clamp((S.fans==null?55:S.fans)+(myRes==='win'?3:myRes==='loss'?-2:0)+(M.myGoals>=3?1:0),0,100);
@@ -4232,7 +4219,6 @@ function applyResult(fx){
  if(fx.hg>fx.ag){h.won++;a.lost++;h.pts+=3}
  else if(fx.hg<fx.ag){a.won++;h.lost++;a.pts+=3}
  else{h.drawn++;a.drawn++;h.pts++;a.pts++}
- [h,a].forEach((tm,idx)=>{if(tm.id===S.myTeamId)return;const xi=bestXI(tm,'4-3-3');const gf=idx===0?fx.hg:fx.ag,ga=idx===0?fx.ag:fx.hg;xi.forEach(p=>p.morale=clamp(p.morale+(gf>ga?4:gf<ga?-3:1),0,100))});
 }
 function simulateAIGoals(team,count,goalsArr){
  const xi=bestXI(team,'4-3-3');
@@ -4330,7 +4316,7 @@ function newSeason(){
      const gone=t.players.filter(p=>p.contract<=0);
      if(gone.length){t.players=t.players.filter(p=>p.contract>0);gone.forEach(()=>{const ny=makeYouthPlayer(t.id);ny.contract=3;ny.role=defaultRole(ny);t.players.push(ny)})}
    }
-   t.players.forEach(p=>{p.goals=0;p.assists=0;p.apps=0;p.minutes=0;p.yellows=0;p.reds=0;p.suspended=false;p.subbedOut=false;p.countedApp=false;p.subMinute=0;p.fitness=clamp(p.fitness+35,60,100);p.morale=clamp(p.morale+8,40,100);
+   t.players.forEach(p=>{p.goals=0;p.assists=0;p.apps=0;p.minutes=0;p.yellows=0;p.reds=0;p.suspended=false;p.subbedOut=false;p.countedApp=false;p.subMinute=0;p.fitness=clamp(p.fitness+35,60,100);
      if(p.age<25&&Math.random()<0.3){p.rating=clamp(p.rating+1,0,97);p.value=playerValue(p.rating,p.age,p.pos)}})});
  S.fixtures.forEach(f=>{f.played=false;f.applied=false;f.hg=null;f.ag=null;f.events=[]});
  addNews(`🆕 فصل ${fa(S.season)} لیگ برتر ایران آغاز شد!`);
