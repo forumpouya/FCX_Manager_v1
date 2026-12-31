@@ -136,7 +136,7 @@ test('home and away scores bind to separate RTL team-aligned elements',()=>{
  }
 });
 test('photo headers only use local artwork and the squad header stays photo free',()=>{
- for(const id of ['formation','career','shop']){
+ for(const id of ['formation','career']){
   const section=html.slice(html.indexOf(`id="sec-${id}"`)).split('</section>')[0];
   const image=section.match(/class="sectionVisual[^]*?<img src="([^"]+)"/);
   assert.ok(image,`${id} needs its own photographic header`);

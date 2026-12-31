@@ -830,7 +830,7 @@ input,button,select,textarea{font-family:inherit}
 .statusPanel .statusFoot b{color:var(--gold2)}
 
 /* Balanced dashboard widgets and compact training/finance grids. */
-#sec-dashboard .dashStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px;align-items:start}
+#sec-dashboard .dashStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px;align-items:stretch}
 #sec-dashboard .trainingVisual{display:block;width:100%;height:150px;object-fit:cover;border-radius:14px;margin-bottom:16px}
 #sec-dashboard .trainGrid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 #sec-dashboard .infoGrid{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}
@@ -1528,6 +1528,22 @@ input,button,select,textarea{font-family:inherit}
    from the column layout, never from its (possibly empty) content. */
 #sec-dashboard .newsCard{flex:1 1 0}
 #sec-dashboard .newsScroll{min-height:0;max-height:none}
+/* ================================================================
+   v18 — coach chip, tickets pill, league stats tabs, my-team highlight
+   ================================================================ */
+.coachChip{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid rgba(245,197,66,.45);border-radius:99px;padding:4px 14px 4px 5px;cursor:pointer;transition:.2s;color:var(--text);font-family:inherit}
+.coachChip:hover{background:rgba(245,197,66,.15);border-color:var(--gold);transform:translateY(-1px)}
+.coachAvatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#231a02;background:radial-gradient(circle at 30% 25%,#ffe08a,#f5c542 55%,#d99a16);box-shadow:0 3px 10px rgba(245,197,66,.35);flex-shrink:0}
+.coachInfo{display:flex;flex-direction:column;align-items:flex-start;line-height:1.3}
+.coachInfo b{font-size:13px;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.coachInfo small{font-size:10px;color:var(--gold2);white-space:nowrap}
+.statTabs{display:flex;gap:8px;flex-wrap:wrap}
+.statTab{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#cfe0d4;border-radius:99px;padding:9px 22px;font-size:14px;font-weight:bold;transition:.2s;font-family:inherit}
+.statTab:hover{background:rgba(255,255,255,.12)}
+.statTab.on{background:linear-gradient(135deg,#ffe08a,#f5c542 55%,#d99a16);color:#231a02;border-color:transparent}
+.scorerRow.myStatRow{background:rgba(245,197,66,.10);border-right:3px solid rgba(245,197,66,.8);border-radius:10px;padding-right:8px}
+.statTabsCard{margin-bottom:14px;padding:12px 16px}
+
 /* Formation page "وضعیت تیم" reuses the exact dashboard ring-gauge design via
    .statusPanel (4 rings: حمله / خط میانی / دفاع / آمادگی), kept compact. */
 .formationInfoCard .strengthHero{padding:9px 12px;border-radius:11px}
@@ -1606,14 +1622,12 @@ input,button,select,textarea{font-family:inherit}
       </div>
     </div>
     <button class="navBtn active" data-sec="dashboard" onclick="showSection('dashboard',this)">🏠 داشبورد</button>
-    <button class="navBtn" data-sec="squad" onclick="showSection('squad',this)">🃏 تیم و بازیکنان</button>
+    <button class="navBtn" data-sec="squad" onclick="showSection('squad',this)">🃏 بازیکنان تیم</button>
     <button class="navBtn" data-sec="formation" onclick="showSection('formation',this)">📋 ترکیب و تاکتیک</button>
     <button class="navBtn" data-sec="transfers" onclick="showSection('transfers',this)">🔄 بازار نقل‌وانتقالات</button>
-    <button class="navBtn" data-sec="shop" onclick="showSection('shop',this)">🛒 فروشگاه و امکانات <span class="navBadge" id="shopBadge"></span></button>
     <button class="navBtn" data-sec="stadium" onclick="showSection('stadium',this)">🏟️ ورزشگاه من</button>
-    <button class="navBtn" data-sec="league" onclick="showSection('league',this)">🏆 جدول لیگ</button>
+    <button class="navBtn" data-sec="league" onclick="showSection('league',this)">📊 آمار جدول و لیگ</button>
     <button class="navBtn" data-sec="fixtures" onclick="showSection('fixtures',this)">📅 برنامهٔ مسابقات</button>
-    <button class="navBtn" data-sec="career" onclick="showSection('career',this)">👑 کارنامهٔ مربی</button>
     <div class="sideBudget">
       <div class="lbl">💰 بودجهٔ باشگاه</div>
       <div class="val" id="sideBudgetVal">—</div>
@@ -1625,10 +1639,14 @@ input,button,select,textarea{font-family:inherit}
     <div class="topbar">
       <h2 id="pageTitle">🏠 داشبورد باشگاه</h2>
       <div class="pills">
+        <button class="coachChip" id="coachChip" onclick="showSection('career')" title="کارنامهٔ مربی">
+          <span class="coachAvatar" id="coachAvatar">م</span>
+          <span class="coachInfo"><b id="coachName">مدیر باشگاه</b><small>👑 کارنامهٔ مربی</small></span>
+        </button>
         <span class="pill">📅 هفتهٔ <b id="topWeek">۱</b> از <span id="topTotal">۳۴</span></span>
         <span class="pill">🎯 رتبهٔ لیگ: <b id="topPos">—</b></span>
         <span class="pill">📋 سیستم: <b id="topTactic" dir="ltr" style="unicode-bidi:isolate">4-3-3</b></span>
-        <span class="pill">💾 ذخیره خودکار</span>
+        <span class="pill" title="هر بازی یک تیکت مصرف می‌کند؛ هر ۱ دقیقه یک تیکت شارژ می‌شود">🎟️ تیکت: <b id="topTickets">۱۰</b></span>
       </div>
     </div>
 
@@ -1745,22 +1763,6 @@ input,button,select,textarea{font-family:inherit}
     </section>
 
 
-    <!-- SHOP -->
-    <section id="sec-shop" class="page">
-      <div class="sectionVisual trophyVisual"><img src="assets/images/club-trophy.jpg" alt="جام قهرمانی و تجهیزات باشگاه در دفتر مدیریت" loading="lazy" width="1440" height="900"><div><span class="eyebrow">BEYOND THE PITCH</span><h3>باشگاهی در کلاس قهرمانی</h3><p>از زمین تمرین و آکادمی تا نور ورزشگاه؛ روی آینده سرمایه‌گذاری کن.</p></div><span class="visualTag">FACILITIES / CLUB STORE</span></div>
-      <div class="card" style="margin-bottom:16px">
-        <h3>🛒 فروشگاه باشگاه و امکانات</h3>
-        <p class="muted" style="font-size:13.5px;line-height:1.9">آیتم بخر، کارت‌های خفن بگیر و امکانات باشگاه رو ارتقا بده تا توی بازی اثرشو ببینی! بودجهٔ فعلی: <b class="gold" id="shopBudget">—</b></p>
-      </div>
-      <div class="shopGrid" id="shopGrid"></div>
-      <div class="grid2" style="margin-top:16px">
-        <div class="card"><h3>🎒 کوله و آیتم‌های من</h3><div id="inventoryList"></div></div>
-        <div class="card"><h3>🏗️ امکانات باشگاه</h3><div id="facilityList"></div></div>
-        <div class="card" style="margin-top:16px"><h3>🧑‍🏫 کادر فنی باشگاه</h3><p class="muted" style="font-size:13px;line-height:1.9;margin-bottom:10px">هر عضو کادر فنی حقوق هفتگی می‌گیرد ولی اثر واقعی دارد: مربی تمرین، تمرین‌ها را قوی‌تر می‌کند؛ بدنساز، ریکاوری را بهتر می‌کند؛ مربی دروازه‌بان‌ها، واکنش گلرها را بالا می‌برد؛ آنالیزور، دفاع تیم را مقابل حریف تقویت می‌کند.</p><div id="staffList"></div></div>
-        <div class="card" style="margin-top:16px"><h3>🎓 آکادمی جوانان</h3><div id="youthArea"></div></div>
-      </div>
-    </section>
-
     <!-- STADIUM -->
     <section id="sec-stadium" class="page">
       <div class="sectionVisual stadiumVisual"><img src="assets/images/stadium-aerial.jpg" alt="نمای هوایی ورزشگاه فوتبال" loading="lazy" width="1440" height="900"><div><span class="eyebrow">MY STADIUM / HOME GROUND</span><h3>خانهٔ تو، با جزئیات تو</h3><p>پیش‌نمایش ورزشگاه در سمت راست و تنظیمات در کنار آن؛ همهٔ تغییرها روی پخش زنده هم اثر می‌گذارند.</p></div><span class="visualTag">STADIUM / CUSTOMISATION</span></div>
@@ -1865,9 +1867,15 @@ input,button,select,textarea{font-family:inherit}
       </div>
     </section>
 
-    <!-- LEAGUE -->
+    <!-- LEAGUE: table + player-stats tabs -->
     <section id="sec-league" class="page">
-      <div class="card">
+      <div class="card statTabsCard">
+        <div class="statTabs">
+          <button class="statTab on" id="leagueTabTable" onclick="showLeagueTab('table')">🏆 جدول لیگ</button>
+          <button class="statTab" id="leagueTabStats" onclick="showLeagueTab('stats')">📊 آمار بازیکن‌ها</button>
+        </div>
+      </div>
+      <div id="leagueTableCard" class="card">
         <h3>🏆 جدول لیگ برتر ایران ـ فصل ۲۰۲۶/۲۷</h3>
         <div style="overflow-x:auto"><div id="leagueTableWrap"></div></div>
         <div class="legend">
@@ -1875,6 +1883,11 @@ input,button,select,textarea{font-family:inherit}
           <span><i style="background:#e03131"></i>منطقهٔ سقوط</span>
           <span><i style="background:#f5c542"></i>تیم شما</span>
         </div>
+      </div>
+      <div id="leagueStatsCards" class="grid2 hidden" style="margin-top:14px">
+        <div class="card"><h3>⚽ آقای گل‌های لیگ</h3><div id="lgScorers"></div></div>
+        <div class="card"><h3>🎯 آقای پاس گل‌های لیگ</h3><div id="lgAssists"></div></div>
+        <div class="card" style="grid-column:1/-1"><h3>🧤 بهترین دروازه‌بان‌ها (کلین‌شیت)</h3><div id="lgCleans"></div></div>
       </div>
     </section>
 
@@ -2295,7 +2308,7 @@ function newGameState(teamIdx,manager){
  const teams=TEAMS_DATA.map((t,i)=>({...t,id:i,players:buildSquad(i),played:0,won:0,drawn:0,lost:0,gf:0,ga:0,pts:0}));
  const budget=Math.round(150-TEAMS_DATA[teamIdx].rating*0.85);
  return {
-   myTeamId:teamIdx, manager:manager||'مدیر باشگاه', budget, week:1,
+   myTeamId:teamIdx, manager:manager||'مدیر باشگاه', budget, week:1, tickets:10,
    tactic:'4-3-3', teams, fixtures:generateFixtures(),
    news:[{txt:`🔥 دوران مربیگری در ${TEAMS_DATA[teamIdx].name} شروع شد! هواداران منتظر قهرمانی‌اند.`,week:1},{txt:'📊 عکس، سن، قد و مشخصات واقعی بازیکنان از فوتبال ۱۱ به‌روز شده؛ اما آمار گل، بازی و آقای گل داخل این بازی فقط از مسابقه‌هایی حساب می‌شه که خودت اینجا بازی می‌کنی!',week:1}],
    buff:{att:0,def:0,team:0}, packWeek:0, streak:0, trophies:0, season:1,
@@ -2398,7 +2411,7 @@ function resetGame(btn){
 }
 
 /* ---------------- NAVIGATION ---------------- */
-const PAGE_TITLES={dashboard:'🏠 داشبورد باشگاه',squad:'🃏 تیم و بازیکنان',formation:'📋 ترکیب و تاکتیک',transfers:'🔄 بازار نقل‌وانتقالات',shop:'🛒 فروشگاه و امکانات',stadium:'🏟️ ورزشگاه من',league:'🏆 جدول لیگ برتر',fixtures:'📅 برنامهٔ مسابقات',career:'👑 کارنامهٔ مربی'};
+const PAGE_TITLES={dashboard:'🏠 داشبورد باشگاه',squad:'🃏 بازیکنان تیم',formation:'📋 ترکیب و تاکتیک',transfers:'🔄 بازار نقل‌وانتقالات',stadium:'🏟️ ورزشگاه من',league:'📊 آمار جدول و لیگ',fixtures:'📅 برنامهٔ مسابقات',career:'👑 کارنامهٔ مربی'};
 function showSection(sec,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $('sec-'+sec).classList.add('active');
@@ -2407,7 +2420,6 @@ function showSection(sec,btn){
  if(sec==='squad')renderSquad();
  if(sec==='formation')renderFormation();
  if(sec==='transfers')renderMarket();
- if(sec==='shop')renderShop();
  if(sec==='stadium')renderStadiumCard();
  if(sec==='league')renderLeague();
  if(sec==='fixtures')renderFixtures();
@@ -2481,6 +2493,7 @@ function doPromotionSwap(){
 function ensureDefaults(){
  if(!S)return;
  if(S.fans==null)S.fans=55;
+ if(S.tickets==null)S.tickets=10;
  S.inventory=S.inventory||{};
  S.facilities=Object.assign({training:1,stadium:1,medical:1,academy:1},S.facilities||{});
  if(S.trainingsThisWeek==null)S.trainingsThisWeek=0;
@@ -2522,6 +2535,11 @@ function setDuty(pid,d){
  const lbl=d==='att'?'تهاجمی':d==='def'?'دفاعی':'متعادل';
  toast(`🎯 وظیفهٔ ${p.name} شد: ${lbl}`);openPlayer(S.myTeamId,pid);
 }
+function updateTopbarExtras(){
+ const cn=$('coachName');if(cn)cn.textContent=S.manager||'مدیر باشگاه';
+ const ca=$('coachAvatar');if(ca)ca.textContent=(S.manager||'مدیر باشگاه').trim().charAt(0)||'م';
+ const tk=$('topTickets');if(tk)tk.textContent=fa(S.tickets==null?10:S.tickets);
+}
 function renderAll(){
  if(!S)return;
  ensureDefaults();
@@ -2533,7 +2551,7 @@ function renderAll(){
  $('topWeek').textContent=fa(Math.min(S.week,totalRounds()));$('topTotal').textContent=fa(totalRounds());
  $('topPos').textContent=S.week>1?fa(myPosition()):'—';
  $('topTactic').textContent=fa(S.tactic);
- renderDashboard();renderSquad();renderFormation();renderMarket();renderLeague();renderFixtures();if($('shopGrid'))renderShop();renderStadiumCard();
+ renderDashboard();renderSquad();renderFormation();renderMarket();renderLeague();renderFixtures();renderStadiumCard();updateTopbarExtras();
  save();
 }
 function formDots(team){
@@ -2549,6 +2567,16 @@ function allScorers(){
  const list=[];
  S.teams.forEach(t=>t.players.forEach(p=>{if(p.goals>0)list.push({p,t})}));
  return list.sort((a,b)=>(b.p.goals-a.p.goals)||(b.p.rating-a.p.rating));
+}
+/* Shared top-list for scorers/assists/clean-sheets; my-team players get a gold highlight. */
+function statListHTML(rows,icon,limit,emptyTxt){
+ const items=(rows||[]).slice(0,limit||8);
+ return items.length?items.map(({p,t},i)=>`<div class="scorerRow${t.id===S.myTeamId?' myStatRow':''}" style="cursor:pointer" onclick="openPlayer(${t.id},${p.id})">
+     <b class="gold" style="width:26px;text-align:center">${fa(i+1)}</b>
+     <div class="mFace" style="width:44px;height:44px">${faceHTML(p,t)}</div>
+     <div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:14px">${p.name} ${positionTag(p.pos)}</div><div class="muted" style="font-size:12px">${t.name}</div></div>
+     <b style="color:var(--green)">${icon} ${fa(icon==='⚽'?p.goals:icon==='🎯'?p.assists:(p.clean||0))}</b>
+   </div>`).join(''):`<p class="muted" style="font-size:13px;line-height:2">${emptyTxt||'هنوز آماری ثبت نشده!'}</p>`;
 }
 
 /* ---------------- RENDER: DASHBOARD ---------------- */
@@ -2632,27 +2660,18 @@ function renderDashboard(){
  // mini table
  const tbl=sortedTable();
  $('miniTable').innerHTML=`<table><tr><th>#</th><th style="text-align:right">تیم</th><th>بازی</th><th>برد</th><th>امتیاز</th></tr>${
-   tbl.slice(0,8).map((t,i)=>`<tr class="${t.id===S.myTeamId?'meRow':''}"><td>${fa(i+1)}</td><td class="r">${crestSVG(t,22)} <span style="vertical-align:middle">${t.name}</span></td><td>${fa(t.played)}</td><td>${fa(t.won)}</td><td><b>${fa(t.pts)}</b></td></tr>`).join('')
- }${myPosition()>8?`<tr class="meRow"><td>${fa(myPosition())}</td><td class="r">${crestSVG(me,22)} ${me.name}</td><td>${fa(me.played)}</td><td>${fa(me.won)}</td><td><b>${fa(me.pts)}</b></td></tr>`:''}</table>
+   tbl.slice(0,5).map((t,i)=>`<tr class="${t.id===S.myTeamId?'meRow':''}"><td>${fa(i+1)}</td><td class="r">${crestSVG(t,22)} <span style="vertical-align:middle">${t.name}</span></td><td>${fa(t.played)}</td><td>${fa(t.won)}</td><td><b>${fa(t.pts)}</b></td></tr>`).join('')
+ }${myPosition()>5?`<tr class="meRow"><td>${fa(myPosition())}</td><td class="r">${crestSVG(me,22)} ${me.name}</td><td>${fa(me.played)}</td><td>${fa(me.won)}</td><td><b>${fa(me.pts)}</b></td></tr>`:''}</table>
  <button class="btnGhost btn" style="margin-top:12px;width:100%" onclick="showSection('league')">مشاهدهٔ جدول کامل 🏆</button>`;
- // scorers
- const sc=allScorers().slice(0,8);
- $('scorerList').innerHTML=sc.length?sc.map(({p,t},i)=>`
-   <div class="scorerRow" style="cursor:pointer" onclick="openPlayer(${t.id},${p.id})">
-     <b class="gold" style="width:26px;text-align:center">${fa(i+1)}</b>
-     <div class="mFace" style="width:44px;height:44px">${faceHTML(p,t)}</div>
-     <div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:14px">${p.name} ${positionTag(p.pos)}</div><div class="muted" style="font-size:12px">${t.name}</div></div>
-     <b style="color:var(--green)">⚽ ${fa(p.goals)}</b>
-   </div>`).join(''):'<p class="muted" style="font-size:14px;line-height:2">هنوز کسی گل نزده! اولین بازی لیگ رو انجام بده تا آقای گل‌ها مشخص بشن.</p>';
- const _al=allAssists().slice(0,8);
- const _ae=$('assistList');if(_ae)_ae.innerHTML=_al.length?_al.map(({p,t},i)=>`<div class="scorerRow" style="cursor:pointer" onclick="openPlayer(${t.id},${p.id})"><b class="gold" style="width:26px;text-align:center">${fa(i+1)}</b><div class="mFace" style="width:44px;height:44px">${faceHTML(p,t)}</div><div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:14px">${p.name}</div><div class="muted" style="font-size:12px">${t.name}</div></div><b style="color:var(--green)">🎯 ${fa(p.assists)}</b></div>`).join(''):'<p class="muted" style="font-size:14px;line-height:2">هنوز پاس گلی ثبت نشده!</p>';
- const _cl=allKeepers().slice(0,8);
- const _ce=$('cleanList');if(_ce)_ce.innerHTML=_cl.length?_cl.map(({p,t},i)=>`<div class="scorerRow" style="cursor:pointer" onclick="openPlayer(${t.id},${p.id})"><b class="gold" style="width:26px;text-align:center">${fa(i+1)}</b><div class="mFace" style="width:44px;height:44px">${faceHTML(p,t)}</div><div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:14px">${p.name}</div><div class="muted" style="font-size:12px">${t.name}</div></div><b style="color:var(--green)">🧤 ${fa(p.clean||0)}</b></div>`).join(''):'<p class="muted" style="font-size:14px;line-height:2">هنوز هیچ دروازه‌بانی کلین‌شیت نکرده!</p>';
+ // scorers (top 5 — same height as the mini league table) + assists / clean sheets
+ $('scorerList').innerHTML=statListHTML(allScorers(),'⚽',5,'هنوز کسی گل نزده! اولین بازی لیگ رو انجام بده تا آقای گل‌ها مشخص بشن.');
+ const _ae=$('assistList');if(_ae)_ae.innerHTML=statListHTML(allAssists(),'🎯',8,'هنوز پاس گلی ثبت نشده!');
+ const _ce=$('cleanList');if(_ce)_ce.innerHTML=statListHTML(allKeepers(),'🧤',8,'هنوز هیچ دروازه‌بانی کلین‌شیت نکرده!');
  // news
  {const items=S.news.slice(0,12);$('newsList').innerHTML=items.length?items.map(n=>`<div class="newsRow"><span class="nw">هفتهٔ ${fa(n.week||1)}</span><span class="nx">${n.txt}</span></div>`).join(''):'<p class="muted" style="font-size:12.5px;margin:0">هنوز خبری ثبت نشده است.</p>';}
  // pack + finance
  const packUsed=S.packWeek===S.week;
- const trEl=$('trainInfo');if(trEl)trEl.innerHTML=`🏋️ سهمیه تمرین این هفته: <b class="gold">${fa(2-(S.trainingsThisWeek||0))} جلسه</b> باقی مونده | سطح کمپ تمرینی: <b>${fa((S.facilities&&S.facilities.training)||1)}</b> | 🚫 بازیکن محروم: <b>${fa(me.players.filter(p=>p.suspended).length)}</b>`;
+ const trEl=$('trainInfo');if(trEl)trEl.innerHTML=`🏋️ سهمیه تمرین این هفته: <b class="gold">${fa(2-(S.trainingsThisWeek||0))} جلسه</b> باقی مونده | 🚫 بازیکن محروم: <b>${fa(me.players.filter(p=>p.suspended).length)}</b>`;
  $('packArea').innerHTML=`<button class="btn" style="width:100%" ${packUsed?'disabled':''} onclick="openPack()">${packUsed?'🎁 بستهٔ کارت این هفته رو گرفتی':'🃏 بسته کارت رایگان هفتگی رو باز کن!'}</button>`;
  const squadValue=Math.round(me.players.reduce((a,p)=>a+p.value,0));
  const avgAge=(me.players.reduce((a,p)=>a+p.age,0)/me.players.length).toFixed(1);
@@ -2666,16 +2685,14 @@ function renderDashboard(){
    <div><span>👤 سرمربی</span><b>${me.coach||'—'}</b></div>
    <div><span>🏟️ ورزشگاه من</span><b>${stadiumNameOf(me)||'—'} (${fa(stadiumCapacityOf(me))} نفر)</b></div>
    <div><span>📣 محبوبیت هواداران</span><b>${fa(Math.round(S.fans||55))} از ۱۰۰</b></div>
-   <div><span>🏟️ سطح ورزشگاه / تمرین</span><b>سطح ${fa((S.facilities&&S.facilities.stadium)||1)} / ${fa((S.facilities&&S.facilities.training)||1)}</b></div>
    <div><span>💸 مجموع حقوق پرداختی</span><b>${fa(S.totalWages||0)} میلیارد</b></div>
-   <div><span>🎒 آیتم‌های کوله</span><b>${fa(Object.values(S.inventory||{}).reduce((a,b)=>a+b,0))} عدد</b></div>
  </div>`;
 }
 function train(type){
  const me=myTeam();const xi=bestXI(me,S.tactic);
  const costs={att:2,def:2,team:1,rest:1};const cost=costs[type]||1;
  if(type!=='rest'&&(S.trainingsThisWeek||0)>=2){toast('⚠️ سهمیه تمرین این هفته پر شده (۲ جلسه)! بعد از بازی بعدی دوباره تمرین کن.');return}
- if(S.budget<cost){toast('💰 بودجه کافی نیست! امروز خرج نکن، از فروشگاه هم نمی‌تونی بخری.');return}
+ if(S.budget<cost){toast('💰 بودجه کافی نیست! امروز خرج نکن.');return}
  S.budget-=cost;
  const L=(S.facilities&&S.facilities.training)||1;
  const gain=2+(L>=3?1:0)+(L>=5?1:0)+(((S.staff||{}).train||0)>=3?1:0)+(((S.staff||{}).train||0)>=5?1:0);
@@ -3001,6 +3018,16 @@ function renderLeague(){
       <td><b class="gold">${fa(t.pts)}</b></td><td>${formDots(t)||'<span class="muted">—</span>'}</td></tr>`;
   }).join('')}
  </table>`;
+ const _s=$('lgScorers');if(_s)_s.innerHTML=statListHTML(allScorers(),'⚽',15,'هنوز کسی گل نزده!');
+ const _a=$('lgAssists');if(_a)_a.innerHTML=statListHTML(allAssists(),'🎯',15,'هنوز پاس گلی ثبت نشده!');
+ const _c=$('lgCleans');if(_c)_c.innerHTML=statListHTML(allKeepers(),'🧤',15,'هنوز هیچ دروازه‌بانی کلین‌شیت نکرده!');
+}
+function showLeagueTab(t){
+ const bt=$('leagueTabTable'),bs=$('leagueTabStats');
+ if(!bt||!bs)return;
+ bt.classList.toggle('on',t==='table');bs.classList.toggle('on',t==='stats');
+ const ct=$('leagueTableCard');if(ct)ct.classList.toggle('hidden',t!=='table');
+ const cs=$('leagueStatsCards');if(cs)cs.classList.toggle('hidden',t!=='stats');
 }
 function renderFixtures(){
  if(!S)return;
@@ -3070,26 +3097,6 @@ function sndGoalSnd(){crowdNoise(1.9,0.22);[523,659,784,1046].forEach((f,i)=>bee
 function sndBad(){crowdNoise(0.9,0.10);[392,330,262].forEach((f,i)=>beep(f,0.35,'triangle',0.10,i*0.14))}
 function sndCoin(){beep(1180,0.09,'square',0.07,0);beep(1560,0.16,'square',0.07,0.09)}
 function sndClick(){beep(900,0.06,'sine',0.05,0)}
-
-/* ---------------- SHOP & FACILITIES ---------------- */
-const SHOP_ITEMS=[
- {id:'energy',icon:'⚡',name:'نوشیدنی انرژی‌زا',desc:'آمادگی جسمی همه بازیکنان +۲۵',price:3},
- {id:'training',icon:'🏋️',name:'کارت تمرین ویژه مربی',desc:'حمله، دفاع و اثر تیمی برای بازی بعدی هرکدام +۳',price:6},
- {id:'medical',icon:'🚑',name:'کارت پزشکی پیشرفته',desc:'همه بازیکنان خسته (زیر ۶۵ آمادگی) تا ۹۰ ترمیم می‌شن',price:5},
- {id:'boots',icon:'👟',name:'کفش طلایی مهاجم',desc:'شوت ۳ مهاجم برتر تیم +۲ (دائمی)',price:12},
- {id:'gloves',icon:'🧤',name:'دستکش طلایی دروازه‌بان',desc:'واکنش و شیرجه ۲ دروازه‌بان برتر +۳ (دائمی)',price:10},
- {id:'fans',icon:'📣',name:'کمپین هواداری',desc:'محبوبیت هواداران +۱۵ و جذب اسپانسر +۸ میلیارد تومان',price:7},
- {id:'packSilver',icon:'🃏',name:'بسته کارت نقره‌ای',desc:'یک بازیکن جوان تصادفی با امتیاز ۷۴ تا ۸۳ به تیم اضافه می‌شه',price:8},
- {id:'packGold',icon:'🌟',name:'بسته کارت طلایی',desc:'یک ستاره آماده با امتیاز ۸۱ تا ۸۸ به تیم اضافه می‌شه',price:22},
- {id:'packLegend',icon:'👑',name:'بسته کارت افسانه‌ای',desc:'یک سوپراستار با امتیاز ۸۶ تا ۹۱! شانس کم، قدرت زیاد',price:55}
-];
-const FACILITY_DEFS=[
- {id:'training',icon:'🏋️',name:'کمپ تمرینی',desc:'هر سطح: تمرین‌ها قوی‌تر، بازیکنان بیشتری در هر جلسه پیشرفت می‌کنن'},
- {id:'stadium',icon:'🏟️',name:'ورزشگاه',desc:'هر سطح: درآمد هر بازی خانگی +۲ میلیارد تومان'},
- {id:'medical',icon:'🏥',name:'مرکز پزشکی',desc:'هر سطح: ریکاوری هفتگی بهتر و ریسک مصدومیت در تمرین کمتر'},
- {id:'academy',icon:'🎓',name:'آکادمی جوانان',desc:'هر سطح: بازیکن‌های بسته‌ها جوان‌تر و قوی‌تر می‌شن'}
-];
-function invCount(){return Object.values(S.inventory||{}).reduce((a,b)=>a+b,0)}
 
 const STADIUM_ITEMS=[
  {id:'led',icon:'💡',name:'نورافکن مدرن',desc:'نورپردازی حرفه‌ای چهارگوشه ورزشگاه در پخش زنده',price:18,cap:2000},
@@ -3184,52 +3191,7 @@ function saveBoardText(){
 }
 
 /* ---------------- STAFF / YOUTH / CONTRACTS / CAREER ---------------- */
-const STAFF_DEFS=[
- {id:'train',icon:'🏋️',name:'مربی تمرینات',desc:'از سطح ۳: اثر تمرین‌ها قوی‌تر می‌شود'},
- {id:'fit',icon:'🏃',name:'بدنساز و ریکاوری',desc:'هر سطح: ریکاوری بعد از بازی و تمرین +۴ آمادگی'},
- {id:'gk',icon:'🧤',name:'مربی دروازه‌بان‌ها',desc:'هر سطح: واکنش و شیرجهٔ گلرهای تیم +۱ (دائمی)'},
- {id:'analyst',icon:'📊',name:'آنالیزور حریف',desc:'هر سطح: تیم مقابل حریف کمی قوی‌تر بازی می‌کند'}
-];
 function staffSalary(){return Object.values(S.staff||{}).reduce((s,l)=>s+(+(l||0)),0)}
-function renderStaff(){
- const el=$('staffList');if(!el||!S)return;
- el.innerHTML=STAFF_DEFS.map(d=>{
-   const lv=(S.staff&&S.staff[d.id])||0;const maxed=lv>=5;const cost=(lv+1)*6;const cant=S.budget<cost;
-   return `<div class="facRow"><span style="font-size:28px">${d.icon}</span><div style="flex:1;min-width:0"><b>${d.name}</b> <span class="gold">سطح ${fa(lv)}</span><div class="muted" style="font-size:12.5px">${d.desc}</div><div class="facPips">${'●'.repeat(lv)}<span style="opacity:.3">${'●'.repeat(5-lv)}</span></div></div>${maxed?'<span class="gold" style="font-weight:bold">MAX ✓</span>':`<button class="btn ${cant?'btnGhost':''}" ${cant?'disabled':''} onclick="hireStaff('${d.id}')" style="padding:9px 15px;flex-shrink:0">جذب/ارتقا ـ ${fmtB(cost)}</button>`}</div>`;
- }).join('')+`<p class="muted" style="font-size:12.5px;margin-top:8px">💰 حقوق هفتگی کل کادر فنی: <b class="gold">${fmtB(staffSalary())}</b></p>`;
-}
-function hireStaff(id){
- const d=STAFF_DEFS.find(x=>x.id===id);if(!d)return;
- const lv=(S.staff&&S.staff[id])||0;if(lv>=5)return;
- const cost=(lv+1)*6;
- if(S.budget<cost){toast('💰 بودجه کافی نیست!');return}
- S.budget-=cost;S.staff[id]=lv+1;
- if(id==='gk')myTeam().players.filter(p=>p.pos==='GK').forEach(p=>{p.st.pac=clamp(p.st.pac+1,0,97);p.st.sho=clamp(p.st.sho+1,0,97)});
- addNews(`🧑‍🏫 ${d.name} به سطح ${fa(lv+1)} رسید.`);
- renderAll();toast(`${d.icon} ${d.name} سطح ${fa(lv+1)} شد!`);sndCoin();
-}
-function renderYouthArea(){
- const el=$('youthArea');if(!el||!S)return;
- const lv=(S.facilities&&S.facilities.academy)||1;
- const cost=4+lv*2;const used=S.youthWeek===S.week;const cant=S.budget<cost;
- el.innerHTML=`<p class="muted" style="font-size:13px;line-height:1.9">سطح آکادمی: <b class="gold">${fa(lv)}</b> ـ هر هفته می‌توانی یک جوان مستعد (۱۶ تا ۲۰ سال) با پتانسیل بالا جذب کنی. هرچه سطح آکادمی بالاتر، بازیکن بهتر.</p>
- <button class="btn btnGreen" ${used||cant?'disabled':''} onclick="signYouth()" style="width:100%;margin-top:10px">${used?'🎓 سهمیهٔ این هفته استفاده شده است':'🎓 جذب جوان مستعد ـ '+fmtB(cost)}</button>`;
-}
-function signYouth(){
- if(S.youthWeek===S.week){toast('🎓 این هفته قبلاً جوان جذب کردی!');return}
- const lv=(S.facilities&&S.facilities.academy)||1;const cost=4+lv*2;
- if(S.budget<cost){toast('💰 بودجه کافی نیست!');return}
- if(myTeam().players.length>=40){toast('⚠️ تیم پر است!');return}
- S.budget-=cost;S.youthWeek=S.week;
- const p=makeYouthPlayer(S.myTeamId);
- p.rating=clamp(p.rating+lv-1,62,88);
- p.pot=clamp(p.pot+lv,0,97);
- p.value=playerValue(p.rating,p.age,p.pos);
- p.contract=4;p.role=defaultRole(p);
- myTeam().players.push(p);
- addNews(`🎓 جوان مستعد ${p.name} (${fa(p.age)} ساله، ${POS_FA[p.pos]}) از آکادمی به تیم اضافه شد!`);
- renderAll();openPlayer(S.myTeamId,p.id,true);confettiBurst(50);
-}
 function playerWage(p){return Math.max(0.05,Math.round((p.rating||70)*0.045*(p.wageMul||1)*100)/100)}
 function renewContract(pid){
  const p=myTeam().players.find(x=>x.id===pid);if(!p)return;
@@ -3302,69 +3264,6 @@ function renderCareer(){
  (S.titleSeasons||[]).forEach(s=>hist.push(`🏆 قهرمانی لیگ برتر در فصل ${fa(s)}`));
  (S.cupHistory||[]).slice().reverse().forEach(c=>hist.push(`🏆 جام حذفی ـ فصل ${fa(c.season)} ـ ${c.stage}: برابر ${c.opp} ـ ${c.score} (${c.res})`));
  $('careerHistory').innerHTML=hist.length?'<div class="histList">'+hist.map(h=>`<div class="newsItem">${h}</div>`).join('')+'</div>':'<p class="muted">هنوز افتخاری ثبت نشده؛ اولین جام را ببر!</p>';
-}
-
-function renderShop(){
- if(!S||!$('shopGrid'))return;
- const badge=$('shopBadge');if(badge){const c=invCount();badge.textContent=c?fa(c):'';badge.style.display=c?'inline-block':'none'}
- if($('shopBudget'))$('shopBudget').textContent=fmtB(S.budget);
- $('shopGrid').innerHTML=SHOP_ITEMS.map(it=>{
-   const cant=S.budget<it.price;
-   return `<div class="shopCard"><div class="shopIcon">${it.icon}</div><div class="shopName">${it.name}</div><div class="shopDesc">${it.desc}</div><div class="shopPrice">💰 ${fmtB(it.price)}</div><button class="btn ${cant?'btnGhost':''}" ${cant?'disabled':''} onclick="buyItem('${it.id}')" style="width:100%;margin-top:10px">خرید و افزودن به کوله</button></div>`;
- }).join('');
- const rows=SHOP_ITEMS.filter(it=>(S.inventory[it.id]||0)>0);
- $('inventoryList').innerHTML=rows.length?rows.map(it=>`<div class="invRow"><span style="font-size:26px">${it.icon}</span><div style="flex:1;min-width:0"><b>${it.name}</b> <span class="gold">× ${fa(S.inventory[it.id])}</span><div class="muted" style="font-size:12.5px">${it.desc}</div></div><button class="btn btnGreen" style="padding:9px 18px;flex-shrink:0" onclick="useItem('${it.id}')">استفاده کن</button></div>`).join(''):'<p class="muted" style="line-height:2">کوله‌ات خالیه! از فروشگاه آیتم بخر تا اینجا نمایش داده بشه و هر وقت خواستی استفاده کنی.</p>';
- $('facilityList').innerHTML=FACILITY_DEFS.map(f=>{
-   const lv=(S.facilities&&S.facilities[f.id])||1;const maxed=lv>=5;const cost=lv*15;const cant=S.budget<cost;
-   return `<div class="facRow"><span style="font-size:28px">${f.icon}</span><div style="flex:1;min-width:0"><b>${f.name}</b> <span class="gold">سطح ${fa(lv)}</span><div class="muted" style="font-size:12.5px">${f.desc}</div><div class="facPips">${'●'.repeat(lv)}<span style="opacity:.3">${'●'.repeat(5-lv)}</span></div></div>${maxed?'<span class="gold" style="font-weight:bold">MAX ✓</span>':`<button class="btn ${cant?'btnGhost':''}" ${cant?'disabled':''} onclick="upgradeFacility('${f.id}')" style="padding:9px 15px;flex-shrink:0">ارتقا ـ ${fmtB(cost)}</button>`}</div>`;
- }).join('');
- renderStaff();renderYouthArea();
-}
-function buyItem(id){
- const it=SHOP_ITEMS.find(x=>x.id===id);if(!it)return;
- if(S.budget<it.price){toast('💰 بودجه کافی نیست!');return}
- S.budget-=it.price;S.inventory[id]=(S.inventory[id]||0)+1;
- addNews(`🛒 ${it.name} خریداری شد و به کوله اضافه شد.`);
- renderAll();toast(`${it.icon} ${it.name} به کوله اضافه شد!`);sndCoin();
-}
-function upgradeFacility(id){
- const f=FACILITY_DEFS.find(x=>x.id===id);if(!f)return;
- const lv=(S.facilities&&S.facilities[id])||1;if(lv>=5)return;
- const cost=lv*15;
- if(S.budget<cost){toast('💰 بودجه کافی نیست!');return}
- S.budget-=cost;S.facilities[id]=lv+1;
- addNews(`${f.icon} ${f.name} به سطح ${fa(lv+1)} ارتقا پیدا کرد!`);
- renderAll();toast(`⬆️ ${f.name} سطح ${fa(lv+1)} شد!`);confettiBurst(50);sndCoin();
-}
-function addPackPlayer(minR,maxR){
- const me=myTeam();if(me.players.length>=40)return null;
- const p=makeYouthPlayer(S.myTeamId);
- const acad=(S.facilities&&S.facilities.academy)||1;
- p.rating=clamp(rnd(minR,maxR)+(acad>=3?1:0)+(acad>=5?1:0),60,94);
- p.st=makeStats(p.pos,p.rating,Math.random);
- p.value=playerValue(p.rating,p.age,p.pos);
- p.pot=clamp(p.rating+rnd(4,12),p.rating,97);
- p.photo='';p.height=rnd(172,194);p.foot=pick(['راست','راست','چپ']);p.posFa=POS_FA[p.pos];
- while(me.players.some(x=>x.id===p.id))p.id++;
- me.players.push(p);return p;
-}
-function useItem(id){
- const me=myTeam();let msg='';
- if(id==='energy'){me.players.forEach(p=>p.fitness=clamp((p.fitness||0)+25,0,100));msg='⚡ آمادگی جسمی همه بازیکنان بالا رفت!'}
- else if(id==='training'){S.buff.att=clamp(S.buff.att+3,0,9);S.buff.def=clamp(S.buff.def+3,0,9);S.buff.team=clamp(S.buff.team+3,0,9);msg='🏋️ اثر تمرین ویژه برای بازی بعدی فعال شد!'}
- else if(id==='medical'){me.players.forEach(p=>{if(p.fitness<65)p.fitness=90});msg='🚑 بازیکنان خسته درمان شدن!'}
- else if(id==='boots'){const fw=[...me.players].filter(p=>p.pos==='FW').sort((a,b)=>b.st.sho-a.st.sho).slice(0,3);fw.forEach(p=>{p.st.sho=clamp(p.st.sho+2,0,99)});msg='👟 شوت مهاجم‌های برتر +۲ شد!'}
- else if(id==='gloves'){const gks=[...me.players].filter(p=>p.pos==='GK').sort((a,b)=>b.rating-a.rating).slice(0,2);gks.forEach(p=>{p.st.pac=clamp(p.st.pac+3,0,99);p.st.sho=clamp(p.st.sho+3,0,99)});msg='🧤 واکنش دروازه‌بان‌ها بهتر شد!'}
- else if(id==='fans'){S.fans=clamp((S.fans||55)+15,0,100);S.budget+=8;msg='📣 کمپین هواداری موفق بود! +۸ میلیارد اسپانسر گرفتی.'}
- else if(id==='packSilver'||id==='packGold'||id==='packLegend'){
-   const ranges={packSilver:[74,83],packGold:[81,88],packLegend:[86,91]};const rg=ranges[id];
-   const p=addPackPlayer(rg[0],rg[1]);
-   if(p){msg=`🃏 ${p.name} (${POS_FA[p.pos]}، امتیاز ${fa(p.rating)}) به تیم پیوست!`;S.inventory[id]--;addNews(msg);renderAll();openPlayer(S.myTeamId,p.id,true);confettiBurst(90);return}
-   else{S.budget+=10;msg='🎁 تیم پر بود! ۱۰ میلیارد تومان جایزه گرفتی.'}
- }
- if(!msg)return;
- S.inventory[id]=(S.inventory[id]||1)-1;
- addNews(msg);renderAll();sndClick();toast(msg);
 }
 
 /* ---------------- MATCH SIMULATION ---------------- */
@@ -3817,6 +3716,9 @@ function openMatch(quick){
  if(M)return;
  const fx=cupFxOverride||currentFixture();cupFxOverride=null;
  if(!fx||fx.played){toast('⚠️ مسابقه‌ای برای این هفته نیست');return}
+ if((S.tickets||0)<=0){toast('🎟️ تیکتی برای شروع بازی نمونده! هر ۱ دقیقه یک تیکت شارژ می‌شه.');return}
+ S.tickets=Math.max(0,(S.tickets||0)-1);const _tk=$('topTickets');if(_tk)_tk.textContent=fa(S.tickets);
+ toast(`🎟️ یک تیکت مصرف شد ـ باقی‌مانده: ${fa(S.tickets)}`);
  const me=myTeam(),opp=teamById(fx.home===S.myTeamId?fx.away:fx.home);
  const oppTactic=pick(Object.keys(FORMATIONS));
  const myStr=teamStrengths(me,S.tactic,true),opStr=teamStrengths(opp,oppTactic,false);
@@ -4342,6 +4244,8 @@ renderTeamPicker();
 $('fullTimeModal').addEventListener('cancel',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fullTimeModal').open)closePlayer()});
 $('managerName').addEventListener('keydown',e=>{if(e.key==='Enter'&&selectedTeamIdx!==null)startNewGame()});
+/* Tickets: +1 charge per minute up to 10 */
+setInterval(()=>{if(!S||S.tickets==null)return;if(S.tickets<10){S.tickets++;const el=$('topTickets');if(el)el.textContent=fa(S.tickets);save();}},60000);
 </script>
 </body>
 </html>
