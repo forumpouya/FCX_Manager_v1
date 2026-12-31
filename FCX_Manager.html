@@ -1463,27 +1463,32 @@ input,button,select,textarea{font-family:inherit}
    ================================================================ */
 
 /* ---------- Next-match card: same stadium, spotlight framing ---------- */
+/* NOTE: ::before carries image + scrims and animates ONLY transform (GPU-composited);
+   ::after is a dedicated sheen strip animated via transform/opacity too. Never animate
+   background-position or box-shadow on the card over this zooming layer — main-thread
+   repaints composited above the zoom caused visible flicker on one side. */
 .nextMatch{
   background:#071710;
-  animation:nmGlow 4.5s ease-in-out infinite;
+  box-shadow:var(--shadow),0 0 0 1px rgba(46,229,122,.32),0 0 26px rgba(46,229,122,.16);
 }
 .nextMatch::before{
   content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
+    linear-gradient(180deg,rgba(3,10,7,.60) 0%,rgba(4,14,9,.50) 46%,rgba(3,9,6,.78) 100%),
     radial-gradient(560px 300px at 50% -30%,rgba(173,216,255,.28),transparent 62%),
+    radial-gradient(520px 260px at 50% 0%,rgba(46,229,122,.20),transparent 66%),
     url('assets/images/dashboard-bg.png') center/cover no-repeat;
   animation:nmZoom 30s ease-in-out infinite alternate;
   will-change:transform;
+  backface-visibility:hidden;
 }
+/* Sheen = narrow diagonal light strip that physically travels across via transform */
 .nextMatch::after{
-  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:
-    linear-gradient(115deg,transparent 42%,rgba(255,255,255,.13) 50%,transparent 58%),
-    linear-gradient(180deg,rgba(3,10,7,.62) 0%,rgba(4,14,9,.55) 46%,rgba(3,9,6,.82) 100%),
-    radial-gradient(520px 260px at 50% 0%,rgba(46,229,122,.20),transparent 66%);
-  background-size:300% 100%,100% 100%,100% 100%;
-  background-repeat:no-repeat;
-  animation:nmSheen 8.5s ease-in-out infinite;
+  content:'';position:absolute;top:-15%;bottom:-15%;left:-70%;width:55%;z-index:0;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.05) 36%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.05) 64%,rgba(255,255,255,0) 100%);
+  animation:nmSheen 7.5s ease-in-out infinite;
+  will-change:transform,opacity;
+  backface-visibility:hidden;
 }
 .nextMatch>*{position:relative;z-index:1}
 
@@ -1492,15 +1497,12 @@ input,button,select,textarea{font-family:inherit}
   to{transform:scale(1.14) translate(-1.8%,1.4%)}
 }
 @keyframes nmSheen{
-  0%{background-position:210% 0,0 0,0 0}
-  55%{background-position:-160% 0,0 0,0 0}
-  100%{background-position:-160% 0,0 0,0 0}
+  0%,42%{transform:translateX(-22%);opacity:0}
+  48%{opacity:1}
+  70%{transform:translateX(330%);opacity:1}
+  76%,100%{transform:translateX(330%);opacity:0}
 }
-@keyframes nmGlow{
-  0%,100%{box-shadow:var(--shadow),0 0 0 1px rgba(46,229,122,.30),0 0 22px rgba(46,229,122,.14)}
-  50%{box-shadow:var(--shadow),0 0 0 1px rgba(46,229,122,.50),0 0 40px rgba(46,229,122,.30)}
-}
-.nextMatch .pill{background:rgba(4,12,8,.55);backdrop-filter:blur(4px)}
+.nextMatch .pill{background:rgba(4,12,8,.55)}
 
 /* VS badge: soft heartbeat glow */
 .nextMatch .vsBadge{animation:nmVs 2.8s ease-in-out infinite}
@@ -1524,7 +1526,7 @@ input,button,select,textarea{font-family:inherit}
 /* ---------- 4) Accessibility: calm mode ---------- */
 @media (prefers-reduced-motion:reduce){
   .nextMatch::before,.nextMatch::after,
-  .nextMatch,.nextMatch .vsBadge,.nextMatch .btnGreen{animation:none}
+  .nextMatch .vsBadge,.nextMatch .btnGreen{animation:none}
 }
 
 </style>
