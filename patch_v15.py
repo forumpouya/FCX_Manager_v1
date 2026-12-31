@@ -68,9 +68,9 @@ V15_CSS = u"""
 #sec-dashboard .ringItem{font-size:10px;gap:2px;line-height:1.25}
 #sec-dashboard .ring b{font-size:11.5px}
 #sec-dashboard .statusFoot{margin-top:8px;padding-top:7px;font-size:11px;line-height:1.6}
-#sec-dashboard .newsCard{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;padding:11px 16px}
+#sec-dashboard .newsCard{flex:0 1 auto;display:flex;flex-direction:column;min-height:0;padding:11px 16px}
 #sec-dashboard .newsCard h3{margin-bottom:7px;font-size:14px}
-#sec-dashboard .newsScroll{flex:1 1 auto;min-height:88px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:6px;padding-left:4px}
+#sec-dashboard .newsScroll{flex:1 1 auto;min-height:88px;max-height:158px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:6px;padding-left:4px}
 #sec-dashboard .newsScroll::-webkit-scrollbar{width:6px;height:6px}
 #sec-dashboard .newsScroll::-webkit-scrollbar-thumb{background:#2c4a37;border-radius:99px}
 #sec-dashboard .newsRow{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:#dbe9e0;background:rgba(0,0,0,.24);border-right:3px solid var(--gold);border-radius:9px;padding:6px 10px}
@@ -91,12 +91,21 @@ V15_CSS = u"""
   background-color:#0a1c27}
 #sec-transfers.marketPage .card{background:rgba(6,16,24,.88)}
 
-/* ---------- 3) Player cards: 90+ = purple, readable text everywhere ---------- */
+/* ---------- 3) Player cards: 98+ = legendary red, 90+ = purple, readable text everywhere ---------- */
 .plainFace{background:transparent!important;box-shadow:none!important}
 .plainFace>svg{background:transparent}
+/* A player with a real photo shows only the photo – no generated viewbox behind it. */
+.photoFace{background:transparent!important}
+.photoFace .fallbackFace{display:none;width:100%;height:100%}
+.photoFace .fallbackFace>svg{height:100%;width:auto;display:block}
+.photoFace.noPhoto .fallbackFace{display:block}
 .pcard .fcName{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
 .pcard .fcTier{color:rgba(255,255,255,.82)}
 .pcard .pcStats{color:rgba(255,255,255,.94)}
+.pcard.tierLegend{background:linear-gradient(160deg,#ffe9e9 0%,#ffb0b0 14%,#f43f5e 42%,#b91c1c 72%,#4a0409 100%);color:#fff}
+.pcard.tierLegend .fcRating{color:#3d0207}
+.pcard.tierLegend .fcPos{background:rgba(61,2,7,.84);color:#ffe4e6}
+.pcard.tierLegend .fcCrest{filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
 .pcard.tierIcon{background:linear-gradient(160deg,#f3eaff 0%,#cbaaff 16%,#8b5cf6 44%,#5b21b6 76%,#2b0f52 100%);color:#fff}
 .pcard.tierIcon .fcRating{color:#2b0f52}
 .pcard.tierIcon .fcPos{background:rgba(43,15,82,.86);color:#f3eaff}
@@ -112,16 +121,16 @@ V15_CSS = u"""
 .pcard.tierBronze .fcRating{color:#3d1c05}
 .pcard.tierBronze .fcPos{background:rgba(61,28,5,.8);color:#ffd9b0}
 
-/* ---------- 4) Formation: every suggested system in one roomy row ---------- */
-#tacticBtns{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px 10px;margin-bottom:16px}
-#tacticBtns::-webkit-scrollbar{height:7px}
+/* ---------- 4) Formation: every suggested system in one compact row ---------- */
+#tacticBtns{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;scrollbar-width:thin;padding:3px 2px 8px;margin-bottom:12px}
+#tacticBtns::-webkit-scrollbar{height:6px}
 #tacticBtns::-webkit-scrollbar-thumb{background:#2c4a37;border-radius:99px}
-#tacticBtns .tacCard{flex:1 1 0;min-width:118px;width:auto;padding:9px 8px 10px;border-radius:15px;gap:6px}
-#tacticBtns .tacCard b{font-size:16.5px;letter-spacing:.4px}
-#tacticBtns .tacCard small{font-size:11px;line-height:1.35}
-#tacticBtns .miniPitch{aspect-ratio:4/3;border-radius:8px}
-#tacticBtns .miniPitch::before{inset:5px}
-#tacticBtns .miniPitch i{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;box-shadow:0 0 0 1px #0007}
+#tacticBtns .tacCard{flex:0 0 92px;width:92px;padding:5px 4px 6px;border-radius:11px;gap:3px}
+#tacticBtns .tacCard b{font-size:13px;letter-spacing:.2px}
+#tacticBtns .tacCard small{font-size:9px;line-height:1.2}
+#tacticBtns .miniPitch{aspect-ratio:5/4;border-radius:6px}
+#tacticBtns .miniPitch::before{inset:3px}
+#tacticBtns .miniPitch i{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;box-shadow:0 0 0 1px #0007}
 
 /* ---------- 5) Stadium page: smaller preview, tidy panels, no dropdowns ---------- */
 #stadiumPreview.stadiumFrame{width:100%!important;max-width:680px;padding:0!important;margin-inline:auto;border-radius:14px}
@@ -213,7 +222,7 @@ sub(u'<div class="tickerWrap"><div id="newsList" class="tickerTrack"></div></div
     'dashboard news markup')
 
 sub(u"""{const items=S.news.slice(0,10).map(n=>`<span class="tItem">${n.txt}</span>`).join('');$('newsList').innerHTML=items?`<span class="tGroup">${items}</span><span class="tGroup" aria-hidden="true">${items}</span>`:'<span class="muted">خبری نیست.</span>';}""",
-    u"""{const items=S.news.slice(0,16);$('newsList').innerHTML=items.length?items.map(n=>`<div class="newsRow"><span class="nw">هفتهٔ ${fa(n.week||1)}</span><span class="nx">${n.txt}</span></div>`).join(''):'<p class="muted" style="font-size:12.5px;margin:0">هنوز خبری ثبت نشده است.</p>';}""",
+    u"""{const items=S.news.slice(0,12);$('newsList').innerHTML=items.length?items.map(n=>`<div class="newsRow"><span class="nw">هفتهٔ ${fa(n.week||1)}</span><span class="nx">${n.txt}</span></div>`).join(''):'<p class="muted" style="font-size:12.5px;margin:0">هنوز خبری ثبت نشده است.</p>';}""",
     'dashboard news render')
 
 # ------------------------------------------------------------------
@@ -229,6 +238,20 @@ sub(u'<div class="sectionVisual "><img src="assets/images/training-ground.jpg" a
 sub(u""" if(!p.photo) return `<span class="faceWrap mysteryFace"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#1d2a37"/><circle cx="50" cy="38" r="17" fill="#2e4054"/><path d="M16 100 C18 70 33 60 50 60 C67 60 82 70 84 100 Z" fill="#2e4054"/><text x="50" y="66" text-anchor="middle" font-size="54" font-weight="900" font-family="Tahoma,Arial,sans-serif" fill="rgba(255,255,255,.9)">?</text></svg></span>`;""",
     u""" if(!p.photo) return `<span class="faceWrap plainFace">${faceSVG(p,team)}</span>`;""",
     'transparent player avatar')
+
+# A player with a real photo shows only the photo: no generated viewbox behind it.
+sub(u""" return `<span class="faceWrap">${faceSVG(p,team)}<img class="realPhoto" src="${p.photo}" alt="${p.name}" loading="lazy" onerror="this.remove()"></span>`;""",
+    u""" return `<span class="faceWrap photoFace"><span class="fallbackFace">${faceSVG(p,team)}</span><img class="realPhoto" src="${p.photo}" alt="${p.name}" loading="lazy" onerror="this.remove();this.parentNode.classList.add('noPhoto')"></span>`;""",
+    'photo players drop the generated viewbox')
+
+# 98 and above becomes the legendary red tier.
+sub(u"function tierClass(r){return r>=90?'tierIcon':r>=85?'tierElite':r>=80?'tierGold':r>=72?'tierSilver':'tierBronze'}",
+    u"function tierClass(r){return r>=98?'tierLegend':r>=90?'tierIcon':r>=85?'tierElite':r>=80?'tierGold':r>=72?'tierSilver':'tierBronze'}",
+    'legendary tier for 98+')
+
+sub(u"const TIER_NAME={tierIcon:'ICON',tierElite:'ELITE',tierGold:'GOLD',tierSilver:'SILVER',tierBronze:'BRONZE'};",
+    u"const TIER_NAME={tierLegend:'LEGENDARY',tierIcon:'ICON',tierElite:'ELITE',tierGold:'GOLD',tierSilver:'SILVER',tierBronze:'BRONZE'};",
+    'legendary tier label')
 
 # ------------------------------------------------------------------
 # 5) Stadium page: tidy customisation panels, no dropdowns

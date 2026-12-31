@@ -156,10 +156,42 @@ test('transfers market background uses the new high quality artwork',()=>{
  assert.ok(fs.existsSync(require('node:path').join(__dirname,'../assets/images/transfer-market-bg-v2.jpg')),'the new market artwork must exist');
 });
 
-test('cards of 90+ players render on a purple background',()=>{
- assert.match(script,/function tierClass\(r\)\{return r>=90\?'tierIcon'/);
- const rule=html.slice(html.lastIndexOf('.pcard.tierIcon{')).split('}')[0];
- assert.ok(/8b5cf6|7c3aed|6d28d9|5b21b6|9333ea|a78bfa/i.test(rule),'tierIcon must be a purple gradient');
+test('cards of 90+ players render on a purple background and 98+ are legendary red',()=>{
+ assert.match(script,/function tierClass\(r\)\{return r>=98\?'tierLegend':r>=90\?'tierIcon'/);
+ const iconRule=html.slice(html.lastIndexOf('.pcard.tierIcon{')).split('}')[0];
+ assert.ok(/8b5cf6|7c3aed|6d28d9|5b21b6|9333ea|a78bfa/i.test(iconRule),'tierIcon must be a purple gradient');
+ const legendRule=html.slice(html.lastIndexOf('.pcard.tierLegend{')).split('}')[0];
+ assert.ok(/f43f5e|b91c1c|e11d48|dc2626|ef4444/i.test(legendRule),'tierLegend must be a red gradient');
+ assert.match(script,/TIER_NAME=\{tierLegend:'LEGENDARY'/);
+ // 98 and above is legendary, 90-97 stays on the purple icon tier.
+ const tier=script.slice(script.indexOf('function tierClass('),script.indexOf('const TIER_NAME='));
+ const context=vm.createContext({});
+ vm.runInContext(tier,context);
+ const tierOf=r=>vm.runInContext(`tierClass(${r})`,context);
+ assert.equal(tierOf(98),'tierLegend');
+ assert.equal(tierOf(99),'tierLegend');
+ assert.equal(tierOf(97),'tierIcon');
+ assert.equal(tierOf(90),'tierIcon');
+ assert.equal(tierOf(85),'tierElite');
+});
+
+test('players with a real photo show no generated viewbox behind the picture',()=>{
+ const fn=script.slice(script.indexOf('function faceHTML('),script.indexOf('function tierClass('));
+ assert.match(fn,/class="faceWrap photoFace"/);
+ assert.match(fn,/class="fallbackFace"/);
+ assert.match(fn,/onerror="this\.remove\(\);this\.parentNode\.classList\.add\('noPhoto'\)"/);
+ // The generated avatar is only used as a fallback when the photo fails to load.
+ const css=html.slice(html.lastIndexOf('.photoFace{')).split('}')[0];
+ assert.match(css,/background:transparent/);
+ assert.match(html,/\.photoFace \.fallbackFace\{display:none/);
+ assert.match(html,/\.photoFace\.noPhoto \.fallbackFace\{display:block\}/);
+});
+
+test('the dashboard news shows the last four items and keeps at most twelve',()=>{
+ assert.match(script,/const items=S\.news\.slice\(0,12\)/);
+ const scroll=html.slice(html.lastIndexOf('#sec-dashboard .newsScroll{')).split('}')[0];
+ assert.match(scroll,/max-height:1\d\dpx/,'the news window must stay small');
+ assert.match(scroll,/overflow-y:auto/,'the rest of the news is reachable by scrolling');
 });
 
 test('the player placeholder is a transparent avatar instead of a question mark box',()=>{
@@ -196,13 +228,14 @@ test('every league club has a real home kit and away kit',()=>{
  }
 });
 
-test('suggested formations sit in one row and are not shrunk',()=>{
+test('suggested formations sit in one compact row',()=>{
  const row=html.slice(html.lastIndexOf('#tacticBtns{')).split('}')[0];
  assert.match(row,/flex-wrap:nowrap/,'the systems must stay on one row');
  assert.match(row,/overflow-x:auto/);
  const card=html.slice(html.lastIndexOf('#tacticBtns .tacCard{')).split('}')[0];
- assert.match(card,/min-width:1\d\dpx/,'cards must not become smaller than the old 136px layout');
- assert.match(card,/flex:1 1 0/);
+ const width=Number((card.match(/flex:0 0 (\d+)px/)||[])[1]);
+ assert.ok(width>=70&&width<=100,`the system cards must stay small, found ${width}px`);
+ assert.match(card,/width:\d+px/);
  // The row has to live above the pitch so it can use the full page width.
  const section=html.slice(html.indexOf('id="sec-formation"')).split('<!-- CAREER -->')[0];
  assert.ok(section.indexOf('id="tacticBtns"')>0);
@@ -228,7 +261,7 @@ test('the dashboard keeps the team status short and gives the club news the room
  const status=html.slice(html.lastIndexOf('#sec-dashboard .statusCard{')).split('}')[0];
  assert.match(status,/flex:0 0 auto/);
  const news=html.slice(html.lastIndexOf('#sec-dashboard .newsCard{')).split('}')[0];
- assert.match(news,/flex:1 1 auto/);
+ assert.match(news,/flex:0 1 auto/,'the news panel hugs its content and scrolls inside');
  assert.match(html,/class="newsScroll" id="newsList"/);
 });
 
