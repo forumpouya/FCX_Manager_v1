@@ -1454,6 +1454,135 @@ input,button,select,textarea{font-family:inherit}
   .reportItem strong{grid-column:2;grid-row:2}
 }
 
+/* ================================================================
+   v16 — night-stadium dashboard, polished news, position gradient
+   bars, energy everywhere, compact formation card, equal-height
+   stadium columns, upgrades in the lower stadium section.
+   ================================================================ */
+
+/* ---------- 1) Start-match card: very dark night-stadium backdrop ---------- */
+#sec-dashboard .nextMatch{
+  background:
+    radial-gradient(120% 78% at 50% -22%, rgba(150,190,255,.18), transparent 56%),
+    radial-gradient(58% 46% at 14% 112%, rgba(46,229,122,.10), transparent 60%),
+    radial-gradient(50% 40% at 86% 112%, rgba(46,229,122,.07), transparent 60%),
+    linear-gradient(165deg,#050a10 0%,#08121a 46%,#04080c 100%);
+  border-color:rgba(120,180,255,.24);
+  color:#eaf2f8;
+  box-shadow:0 14px 34px #0007,inset 0 1px 0 #ffffff10;
+}
+#sec-dashboard .nextMatch::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(46,229,122,.05) 58px 60px);
+  -webkit-mask:linear-gradient(180deg,transparent 26%,#000 72%);
+  mask:linear-gradient(180deg,transparent 26%,#000 72%);
+}
+#sec-dashboard .nextMatch>*{position:relative;z-index:1}
+#sec-dashboard .nextMatch .tn,#sec-dashboard .nextMatch .muted{text-shadow:0 1px 4px #000a}
+#sec-dashboard .nextMatch .vsBadge{filter:drop-shadow(0 0 10px rgba(245,197,66,.55))}
+
+/* ---------- 2) Polished news card; empty state stretches to the start card ---------- */
+#sec-dashboard .newsCard{
+  flex:0 1 auto;
+  border:1px solid #9fc4d124;
+  background:linear-gradient(155deg,#10251f,#0b1822 75%);
+  box-shadow:0 10px 24px #0002,inset 0 1px 0 #ffffff08;
+}
+#sec-dashboard .newsCard h3{
+  display:flex;align-items:center;gap:7px;
+  padding-bottom:8px;margin-bottom:9px;
+  border-bottom:1px solid #f5c54226;color:#ffe08a;
+}
+#sec-dashboard .newsCard h3::before{content:'📰';filter:drop-shadow(0 0 6px #f5c54255)}
+#sec-dashboard .newsCard.empty{flex:1 1 auto}
+#sec-dashboard .newsCard.empty .newsScroll{flex:1 1 auto;min-height:0;max-height:none}
+#sec-dashboard .newsCard.empty .newsScroll p{
+  display:flex;align-items:center;justify-content:center;height:100%;
+  font-size:13px;color:#9dc4b1;
+}
+#sec-dashboard .newsRow{
+  border-right:3px solid var(--gold);
+  background:linear-gradient(90deg,rgba(245,197,66,.07),rgba(0,0,0,.24));
+  transition:background .15s,transform .15s;
+}
+#sec-dashboard .newsRow:hover{background:linear-gradient(90deg,rgba(245,197,66,.14),rgba(0,0,0,.28));transform:translateX(-2px)}
+
+/* ---------- 3) Position gradient bars (game-wide role color coding) ---------- */
+.posBar{
+  display:block;width:100%;height:5px;border-radius:99px;margin-top:5px;
+  background:linear-gradient(90deg,#334155,#0f172a);
+  box-shadow:0 0 8px #0004,inset 0 1px 0 #ffffff1a;
+}
+.posBar.pos-fw{background:linear-gradient(90deg,#7f1d1d,#dc2626);box-shadow:0 0 8px #dc262640,inset 0 1px 0 #ffffff22}
+.posBar.pos-mf{background:linear-gradient(90deg,#14532d,#16a34a);box-shadow:0 0 8px #16a34a40,inset 0 1px 0 #ffffff22}
+.posBar.pos-df{background:linear-gradient(90deg,#172554,#2563eb);box-shadow:0 0 8px #2563eb40,inset 0 1px 0 #ffffff22}
+.posBar.pos-gk{background:linear-gradient(90deg,#27272a,#000);box-shadow:0 0 8px #00000040,inset 0 1px 0 #ffffff1a}
+.pcard .posBar{margin:5px 2px 0}
+.token .posBar{width:70%;margin:3px auto 0}
+.benchItem .posBar{width:80%;margin:3px auto 0}
+.subCard .posBar{width:90%;margin:4px auto 0}
+.marketRow .posBar{width:120px;margin-top:5px}
+.ftPlayer .posBar{width:70px;margin-left:6px}
+
+/* ---------- 4) Energy / stamina surfaces ---------- */
+.pcard .pcEnergy{
+  display:flex;align-items:center;gap:6px;margin:5px 2px 0;
+  font-size:9.5px;font-weight:800;color:#cfe9d8;direction:rtl;
+}
+.pcard .pcEnergy .eBar{flex:1;height:6px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden;box-shadow:inset 0 1px 2px #0008}
+.pcard .pcEnergy .eBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e03131,#f5c542 55%,#2ee57a)}
+.token .tEnergy{
+  display:flex;align-items:center;gap:4px;justify-content:center;
+  margin-top:3px;font-size:8.5px;font-weight:800;color:#fff;
+  background:rgba(0,0,0,.55);border-radius:99px;padding:2px 6px;border:1px solid rgba(255,255,255,.18);
+}
+.token .tEnergy .eBar{width:46px;height:5px;border-radius:99px;background:rgba(0,0,0,.5);overflow:hidden}
+.token .tEnergy .eBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e03131,#f5c542 55%,#2ee57a)}
+.benchItem .bEnergy{display:flex;align-items:center;gap:4px;font-size:9.5px;color:#cfe9d8;font-weight:800;width:100%;justify-content:center}
+.benchItem .bEnergy .eBar{flex:1;height:5px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}
+.benchItem .bEnergy .eBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e03131,#f5c542 55%,#2ee57a)}
+.marketRow .mEnergy{display:flex;align-items:center;gap:5px;font-size:10px;color:#cfe9d8;font-weight:800}
+.marketRow .mEnergy .eBar{width:70px;height:5px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}
+.marketRow .mEnergy .eBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e03131,#f5c542 55%,#2ee57a)}
+.ftPlayer .ftEnergy{font-size:9px;color:#cfe9d8;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+.ftPlayer .ftEnergy .eBar{width:42px;height:5px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}
+.ftPlayer .ftEnergy .eBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e03131,#f5c542 55%,#2ee57a)}
+
+/* ---------- 5) Compact formation power card ---------- */
+#sec-formation .formationInfoCard{padding:12px;gap:0}
+.strengthHero{padding:9px 11px;border-radius:11px;gap:8px}
+.strengthHero b{font-size:30px;line-height:1.05;text-shadow:0 3px 12px #0005}
+.strengthHero small{font-size:9px}
+.strengthTactic{padding:6px 9px;font-size:13px}
+.strengthTiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.strengthTiles>span{padding:7px 6px;border-radius:9px}
+.strengthTiles small{font-size:9px;margin-bottom:2px}
+.strengthTiles b{font-size:18px;line-height:1.2}
+.strengthBars{gap:6px;margin-top:5px}
+.strengthExplain{padding:6px 9px;margin:8px 0 0;font-size:9px;line-height:1.6}
+#sec-formation .formationInfoCard select{min-height:34px;padding:7px 8px;font-size:11.5px}
+#sec-formation .formationInfoCard .btn{min-height:34px;font-size:11.5px}
+
+/* ---------- 6) Stadium settings height equals the stadium preview ---------- */
+.stadiumLayout{align-items:stretch}
+.stadiumSettings,.stadiumShowcase{height:100%}
+@media(min-width:1101px){
+  .stadiumShowcase{position:sticky;top:20px;align-self:stretch}
+}
+
+/* ---------- 7) Stadium upgrades: full-width lower section ---------- */
+.stadiumUpgradesCard{margin-top:0!important}
+.stadiumUpgradesCard .shopGrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:0!important}
+.stadiumUpgradesCard .shopCard{padding:14px 12px;border-radius:13px;background:linear-gradient(155deg,#122535,#0b1824)}
+.stadiumUpgradesCard .shopIcon{font-size:38px}
+.stadiumUpgradesCard .shopName{font-size:14px;margin:6px 0 4px}
+.stadiumUpgradesCard .shopDesc{font-size:11.5px;line-height:1.7;min-height:40px}
+.stadiumUpgradesCard .shopPrice{font-size:13px}
+.stadiumUpgradesCard .btn{min-height:36px;font-size:12px}
+@media(max-width:1100px){
+  .stadiumUpgradesCard .shopGrid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+}
+
 </style>
 </head>
 <body>
@@ -1757,10 +1886,6 @@ input,button,select,textarea{font-family:inherit}
           </div>
         </div>
           </div>
-          <div class="card stadiumUpgradesCard">
-        <h4 style="font-size:14px;color:var(--muted);margin:18px 0 10px">🛒 ارتقاهای استادیوم</h4>
-                <div class="shopGrid" id="stadiumShopGrid" style="margin-top:6px"></div>
-          </div>
         </div>
         <div class="stadiumShowcase">
           <div class="card stadiumMainCard">
@@ -1779,6 +1904,10 @@ input,button,select,textarea{font-family:inherit}
         </div>
           </div>
         </div>
+      </div>
+      <div class="card stadiumUpgradesCard">
+        <div class="stadiumSettingsHead"><span class="eyebrow">STADIUM UPGRADES</span><h3>🛒 ارتقاهای استادیوم</h3><p>همه ارتقاها را در این بخش می‌بینی؛ هرکدام ظرفیت، درآمد یا ظاهر ورزشگاه رو بهبود می‌بدند.</p></div>
+        <div class="shopGrid" id="stadiumShopGrid" style="margin-top:6px"></div>
       </div>
     </section>
 
@@ -1982,6 +2111,14 @@ function positionTag(pos,extraClass){
  const key=POS_CLASS[pos]||'gk';
  return `<span class="posTag pos-${key}${extraClass?' '+extraClass:''}" title="${POS_FA[pos]||pos}">${POS_FA[pos]||pos}</span>`;
 }
+function posBar(pos){
+ const key=POS_CLASS[pos]||'gk';
+ return `<span class="posBar pos-${key}" aria-hidden="true"></span>`;
+}
+function energyBar(fitness){
+ const v=clamp(Math.round(fitness||0),0,100);
+ return `<span class="eBar"><i style="width:${v}%"></i></span>`;
+}
 const SKINS=['#ffd9b3','#f6cf9f','#eec27f','#deb887','#c68642','#a06a3a'];
 const HAIRS=['#1a120b','#2b1a0e','#4a2c15','#6b4226','#8a5a2b','#111111','#3a3a3a'];
 const FORMATIONS={
@@ -2162,8 +2299,9 @@ function statLabels(p){
 }
 function playerCard(p,team){
  const st=statLabels(p);const tc=tierClass(p.rating);
+ const fit=clamp(Math.round(p.fitness||0),0,100);
  return `<div class="pcard ${tc}" onclick="openPlayer(${team.id},${p.id})">
-   <div class="fcLeft"><div class="fcRating">${fa(p.rating)}</div><div class="fcPos">${positionTag(p.pos)}</div><div class="fcCrest">${crestSVG(team,22)}</div></div>
+   <div class="fcLeft"><div class="fcRating">${fa(p.rating)}</div><div class="fcPos">${positionTag(p.pos)}${posBar(p.pos)}</div><div class="fcCrest">${crestSVG(team,22)}</div></div>
    <div class="fcNum">${fa(p.num)}</div>
    <div class="fcFace">${faceHTML(p,team)}</div>
    <div class="fcName">${p.name}</div>
@@ -2171,6 +2309,7 @@ function playerCard(p,team){
    <div class="fcDiv"></div>
    <div class="pcStats">${st.map(([l,v])=>`<span><b>${fa(v)}</b>${l}</span>`).join('')}</div>
    <div class="pcMorale">❤️ ${fa(Math.round(p.morale))} | ⚽ ${fa(p.goals)}${p.suspended?' | 🚫':''}</div>
+   <div class="pcEnergy">🔋 آمادگی <b style="direction:ltr">${fa(fit)}</b>${energyBar(fit)}</div>
  </div>`;
 }
 
@@ -2566,7 +2705,7 @@ function renderDashboard(){
  const _cl=allKeepers().slice(0,8);
  const _ce=$('cleanList');if(_ce)_ce.innerHTML=_cl.length?_cl.map(({p,t},i)=>`<div class="scorerRow" style="cursor:pointer" onclick="openPlayer(${t.id},${p.id})"><b class="gold" style="width:26px;text-align:center">${fa(i+1)}</b><div class="mFace" style="width:44px;height:44px">${faceHTML(p,t)}</div><div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:14px">${p.name}</div><div class="muted" style="font-size:12px">${t.name}</div></div><b style="color:var(--green)">🧤 ${fa(p.clean||0)}</b></div>`).join(''):'<p class="muted" style="font-size:14px;line-height:2">هنوز هیچ دروازه‌بانی کلین‌شیت نکرده!</p>';
  // news
- {const items=S.news.slice(0,12);$('newsList').innerHTML=items.length?items.map(n=>`<div class="newsRow"><span class="nw">هفتهٔ ${fa(n.week||1)}</span><span class="nx">${n.txt}</span></div>`).join(''):'<p class="muted" style="font-size:12.5px;margin:0">هنوز خبری ثبت نشده است.</p>';}
+ {const items=S.news.slice(0,12);const _nc=document.querySelector('#sec-dashboard .newsCard');if(_nc)_nc.classList.toggle('empty',!items.length);$('newsList').innerHTML=items.length?items.map(n=>`<div class="newsRow"><span class="nw">هفتهٔ ${fa(n.week||1)}</span><span class="nx">${n.txt}</span></div>`).join(''):'<p class="muted" style="font-size:12.5px;margin:0">هنوز خبری ثبت نشده است.</p>';}
  // pack + finance
  const packUsed=S.packWeek===S.week;
  const trEl=$('trainInfo');if(trEl)trEl.innerHTML=`🏋️ سهمیه تمرین این هفته: <b class="gold">${fa(2-(S.trainingsThisWeek||0))} جلسه</b> باقی مونده | سطح کمپ تمرینی: <b>${fa((S.facilities&&S.facilities.training)||1)}</b> | 🚫 بازیکن محروم: <b>${fa(me.players.filter(p=>p.suspended).length)}</b>`;
@@ -2680,7 +2819,7 @@ function renderFormation(){
    const [ac,dp]=spots[i]||[50,50];
    const d=document.createElement('div');
    d.className='token';d.style.left=clamp(6+(90-dp)*1.03,4,96)+'%';d.style.top=clamp(ac,5,95)+'%';d.dataset.idx=i;
-   d.innerHTML=`<div class="tRate">${fa(p.rating)}</div><div class="faceBox">${faceHTML(p,me)}</div><div class="tName"><span class="tNum">${fa(p.num)}</span>${p.name}</div>${positionTag(p.pos,'tokenRole')}${S.captainId===p.id?'<div class="capBadge">کاپیتان</div>':''}`;
+   d.innerHTML=`<div class="tRate">${fa(p.rating)}</div><div class="faceBox">${faceHTML(p,me)}</div><div class="tName"><span class="tNum">${fa(p.num)}</span>${p.name}</div>${positionTag(p.pos,'tokenRole')}${posBar(p.pos)}<div class="tEnergy">🔋 <b style="direction:ltr">${fa(clamp(Math.round(p.fitness||0),0,100))}</b>${energyBar(p.fitness)}</div>${S.captainId===p.id?'<div class="capBadge">کاپیتان</div>':''}`;
    d.dataset.drop='slot';d.onpointerdown=ev=>startSwapDrag(ev,d,{kind:'slot',idx:i});
    pitch.appendChild(d);
  });
@@ -2713,7 +2852,7 @@ function renderFormation(){
    ${S.buff.att||S.buff.def||S.buff.team?`<p style="font-size:13px;color:var(--green);line-height:1.9">🏋️ اثر تمرین فعال: حمله +${fa(S.buff.att)} | دفاع +${fa(S.buff.def)} | تیم +${fa(S.buff.team)}</p>`:''}`;
  const xiIds=new Set(xi.map(p=>p.id));
  const bench=me.players.filter(p=>!xiIds.has(p.id)).sort((a,b)=>b.rating-a.rating);
- $('benchList').innerHTML=bench.length?`<div class="benchSliderWrap"><button class="sldBtn" onclick="slideBench(-1)" aria-label="قبلی">‹</button><div class="benchSlider" id="benchSlider">${bench.map(p=>`<div class="benchItem" data-drop="bench" data-id="${p.id}"><span class="bNum">${fa(p.num)}</span><div class="bFace">${faceHTML(p,me)}</div><b class="bName">${p.name}</b><span class="bMeta bMetaRole">${positionTag(p.pos)}<span class="bRating">⭐ ${fa(p.rating)}</span></span><span class="bMeta">❤️ ${fa(Math.round(p.morale))} 🔋 ${fa(Math.round(p.fitness))}</span></div>`).join('')}</div><button class="sldBtn" onclick="slideBench(1)" aria-label="بعدی">›</button></div>`:'<p class="muted" style="font-size:13.5px">نیمکت خالیه!</p>';
+ $('benchList').innerHTML=bench.length?`<div class="benchSliderWrap"><button class="sldBtn" onclick="slideBench(-1)" aria-label="قبلی">‹</button><div class="benchSlider" id="benchSlider">${bench.map(p=>`<div class="benchItem" data-drop="bench" data-id="${p.id}"><span class="bNum">${fa(p.num)}</span><div class="bFace">${faceHTML(p,me)}</div><b class="bName">${p.name}</b><span class="bMeta bMetaRole">${positionTag(p.pos)}${posBar(p.pos)}<span class="bRating">⭐ ${fa(p.rating)}</span></span><span class="bEnergy">🔋 <b style="direction:ltr">${fa(clamp(Math.round(p.fitness||0),0,100))}</b>${energyBar(p.fitness)}</span><span class="bMeta">❤️ ${fa(Math.round(p.morale))}</span></div>`).join('')}</div><button class="sldBtn" onclick="slideBench(1)" aria-label="بعدی">›</button></div>`:'<p class="muted" style="font-size:13.5px">نیمکت خالیه!</p>';
  $('benchList').querySelectorAll('.benchItem').forEach(el=>{el.onpointerdown=ev=>startSwapDrag(ev,el,{kind:'bench',id:+el.dataset.id})});
 }
 function slideBench(d){const el=$('benchSlider');if(el)el.scrollBy({left:d*240,behavior:'smooth'})}
@@ -2895,8 +3034,9 @@ function renderMarket(){
   <div class="marketRow">
     <div class="mFace" onclick="openPlayer(${t.id},${p.id})" style="cursor:pointer">${faceHTML(p,t)}</div>
     <div class="mInfo" onclick="openPlayer(${t.id},${p.id})" style="cursor:pointer">
-      <span class="mn">${p.name}</span> ${positionTag(p.pos,'marketPos')}
+      <span class="mn">${p.name}</span> ${positionTag(p.pos,'marketPos')}${posBar(p.pos)}
       <div class="mm">${t.name} ـ ${fa(p.age)} ساله ـ ${p.nat} ـ ⚽ ${fa(p.goals)} گل</div>
+      <div class="mEnergy">🔋 آمادگی <b style="direction:ltr">${fa(clamp(Math.round(p.fitness||0),0,100))}</b>${energyBar(p.fitness)}</div>
     </div>
     <div class="mRate">${fa(p.rating)}<small>امتیاز</small></div>
     <div class="mPrice"><div class="pv">${fa(p.value)} میلیارد</div>
@@ -3339,7 +3479,7 @@ function subCardHTML(p,side){
  const fitPct=clamp(Math.round(p.fitness),0,100);
  return `<button type="button" class="subCard ${sel?'sel':''}" onclick="selectSub('${side}',${p.id})" aria-pressed="${sel}" aria-label="${side==='out'?'خروج':'ورود'} ${p.name}">
    <span class="mFace">${faceHTML(p,myTeam())}</span>
-   <span class="subCardInfo"><span class="sn"><span class="shirtBadge">${fa(p.num||0)}</span>${p.name}</span><span class="sm">${positionTag(p.pos)}<span class="subMetric"> ـ ${metric} ـ ⚽ ${fa(p.goals)} گل</span></span><span class="subCardMeta">❤️ ${fa(Math.round(p.morale))} · 🔋 ${fa(Math.round(p.fitness))} · ⭐ ${fa(p.rating)}</span></span>
+   <span class="subCardInfo"><span class="sn"><span class="shirtBadge">${fa(p.num||0)}</span>${p.name}</span><span class="sm">${positionTag(p.pos)}${posBar(p.pos)}<span class="subMetric"> ـ ${metric} ـ ⚽ ${fa(p.goals)} گل</span></span><span class="subCardMeta">❤️ ${fa(Math.round(p.morale))} · 🔋 ${fa(Math.round(p.fitness))} · ⭐ ${fa(p.rating)}</span></span>
    <span class="subSelectMark" aria-hidden="true">${sel?'✓':'+'}</span>
    <span class="sFit"><i style="width:${fitPct}%"></i></span>
  </button>`;
@@ -3977,7 +4117,7 @@ function showFullTimeStats(fx,gate,wages,myRes,fansBefore){
  const evList=M.events.length?M.events.map(ev=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.06)"><span>⚽ <b>${ev.scorer}</b> <span class="muted">(${ev.side==='me'?myTeam().name:opp.name})</span>${ev.assist?` ـ پاس گل: ${ev.assist}`:''}</span><span class="gold" dir="ltr">${fmtMin(ev.minute)}'</span></div>`).join(''):'<p class="muted" style="padding:8px 2px">در این بازی گلی رد و بدل نشد.</p>';
  const cardList=(M.cardEvents&&M.cardEvents.length)?M.cardEvents.map(c=>`<div style="padding:5px 2px;border-bottom:1px solid rgba(255,255,255,.06)">${c.color==='red'?'🟥':'🟨'} <b>${c.player}</b> <span class="muted">(${c.team})</span> ـ دقیقهٔ ${fmtMin(c.minute)}</div>`).join(''):'<p class="muted" style="padding:6px 2px">کارتی داده نشد.</p>';
  const subList=(M.subsLog&&M.subsLog.length)?M.subsLog.map(s=>`<div style="padding:5px 2px;border-bottom:1px solid rgba(255,255,255,.06)">🔄 دقیقهٔ ${fmtMin(s.minute)}: <b>${s.inn}</b> به جای ${s.out}</div>`).join(''):'<p class="muted" style="padding:6px 2px">تعویضی انجام نشد.</p>';
- const rateList=xi=>xi.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 2px"><span class="ftPlayer">${positionTag(p.pos)}<span class="ftPlayerName">${p.name}</span></span><b class="gold">${fa(Math.max(4,Math.min(10,Math.round((6.2+ratingOf(p))*2)/2)))}</b></div>`).join('');
+ const rateList=xi=>xi.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 2px"><span class="ftPlayer">${positionTag(p.pos)}${posBar(p.pos)}<span class="ftPlayerName">${p.name}</span><span class="ftEnergy">🔋 <b style="direction:ltr">${fa(clamp(Math.round(p.fitness||0),0,100))}</b>${energyBar(p.fitness)}</span></span><b class="gold">${fa(Math.max(4,Math.min(10,Math.round((6.2+ratingOf(p))*2)/2)))}</b></div>`).join('');
  const net=gate-wages;
  const fansDelta=Math.round((S.fans||55)-(fansBefore||55));
  const paMe=st.passesMe?Math.round(st.passesOkMe/st.passesMe*100):0,paOp=st.passesOpp?Math.round(st.passesOkOpp/st.passesOpp*100):0;
