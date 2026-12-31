@@ -242,11 +242,49 @@ test('suggested formations sit in one compact row',()=>{
  assert.ok(section.indexOf('id="tacticBtns"')<section.indexOf('class="pitchWrap"'),'the row must sit above the pitch');
 });
 
-test('the dugout sits on the right hand side of the live stage',()=>{
- assert.match(html,/\.matchStage\{grid-template-columns:248px minmax\(0,1fr\)\}/);
- assert.match(html,/\.matchStage>\.compactDugout\{grid-column:1/);
- // …and it collapses to a single column on small screens.
+test('the live match has a right column: intelligence on top, dugout below',()=>{
+ const overlay=html.slice(html.indexOf('id="matchOverlay"')).split('<!-- The report is outside')[0];
+ const side=overlay.slice(overlay.indexOf('<div class="sideColumn">'));
+ const insightsAt=side.indexOf('class="matchInsights"');
+ const dugoutAt=side.indexOf('class="managerConsole compactDugout"');
+ assert.ok(insightsAt>0&&dugoutAt>insightsAt,'MATCH INTELLIGENCE has to sit above THE DUGOUT');
+ assert.match(side,/MATCH INTELLIGENCE/);
+ assert.match(side,/THE DUGOUT/);
+ // the stage keeps the pitch and the side column side by side
+ assert.match(html,/\.matchStage\{grid-template-columns:340px minmax\(0,1fr\);align-items:stretch\}/);
+ assert.match(html,/\.matchStage>\.sideColumn\{grid-column:1;grid-row:1;display:grid;grid-template-rows:minmax\(0,1fr\) minmax\(0,1fr\)/);
+ // …and they collapse to one column on small screens.
  assert.match(html,/@media\(max-width:960px\)\{\s*\.matchStage\{grid-template-columns:minmax\(0,1fr\)\}/);
+});
+
+test('the scoreboard is exactly as wide as the stadium',()=>{
+ const overlay=html.slice(html.indexOf('id="matchOverlay"')).split('<!-- The report is outside')[0];
+ const stage=overlay.slice(overlay.indexOf('<div class="matchStage">'));
+ const main=stage.slice(stage.indexOf('<div class="stageMain">'));
+ assert.ok(main.indexOf('class="scoreboard"')>0,'the scoreboard belongs to the stadium column');
+ const rule=html.slice(html.lastIndexOf('#matchOverlay .scoreboard{width:')).split('}')[0];
+ const frame=html.slice(html.lastIndexOf('#stadiumFrame.stadiumFrame{width:')).split('}')[0];
+ const widthOf=r=>(r.match(/width:([^;]+);/)||[])[1];
+ assert.equal(widthOf(rule),widthOf(frame),'scoreboard and stadium must share the same width');
+});
+
+test('the match view drops the zoom and cinematic buttons and the stadium labels',()=>{
+ assert.doesNotMatch(html,/id="pitchZoomBtn"/);
+ assert.doesNotMatch(html,/id="stadiumFocusBtn"/);
+ assert.doesNotMatch(html,/togglePitchZoom|toggleStadiumFocus/);
+ assert.doesNotMatch(html,/id="liveStadiumName"/);
+ assert.doesNotMatch(html,/id="liveMatchHalf"/);
+ assert.doesNotMatch(html,/focusMode|classList\.toggle\('zoomed'\)/);
+ // the player names button now lives in the broadcast bar next to the sound toggle
+ const bar=html.slice(html.indexOf('class="speedRow"'),html.indexOf('class="matchActions"'));
+ assert.match(bar,/id="namesBtn"/);
+ assert.match(bar,/id="soundBtn"/);
+});
+
+test('a goal is shouted in Persian',()=>{
+ assert.match(html,/<div class="goalBig hidden" id="goalBig" aria-hidden="true">گلللل!<\/div>/);
+ assert.match(html,/<span class="goalEyebrow">گل<\/span>/);
+ assert.match(html,/\.goalBig\{[^}]*direction:rtl/);
 });
 
 test('the stadium customisation uses button groups instead of dropdowns',()=>{
