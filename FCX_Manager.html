@@ -1473,12 +1473,10 @@ body{
 }
 .bg-orbs i{opacity:.13}
 #startScreen{
-  background:linear-gradient(180deg,rgba(2,8,14,.35),rgba(2,8,14,.55) 60%,rgba(2,6,10,.8)),
-    url('assets/images/start-stadium-bg.png') center/cover no-repeat fixed;
-  background-color:#0a1a22;
+  background:radial-gradient(900px 500px at 50% -10%,rgba(46,229,122,.10),transparent 60%),linear-gradient(180deg,#0b1820,#07111a 60%,#050c12);
 }
-.hero{border-color:rgba(255,255,255,.12);background:#0a1a22!important}
-.hero::before{background:linear-gradient(rgba(2,8,14,.25),rgba(2,8,14,.5)),url('assets/images/start-stadium-bg.png') center/cover;filter:none}
+.hero{border-color:rgba(255,255,255,.1);background:#0a1a22!important}
+.hero::before{display:none}
 .startBox{background:rgba(10,16,20,.72);border-color:rgba(255,255,255,.09)}
 #startScreen .card{background:rgba(10,17,22,.8)}
 
@@ -1565,6 +1563,20 @@ body{
   #sec-stadium .stadiumUpgradesCard .shopGrid{grid-template-columns:1fr}
 }
 
+
+/* Stadium photo: menu, dashboard and next-match card, with a slow zoom effect. */
+@keyframes stadiumZoom{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+@keyframes stadiumSweep{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+aside{position:sticky;isolation:isolate;overflow:hidden;background:transparent!important}
+aside::before{content:'';position:absolute;inset:-2%;z-index:-2;background:url('assets/images/start-stadium-bg.png') center/cover no-repeat;animation:stadiumZoom 24s ease-in-out infinite alternate;filter:saturate(1.15) brightness(.85)}
+aside::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,10,16,.55),rgba(3,10,16,.82) 70%,rgba(3,10,16,.92))}
+#sec-dashboard{position:relative;isolation:isolate;border-radius:22px;overflow:hidden}
+#sec-dashboard::before{content:'';position:absolute;inset:-2%;z-index:-2;background:url('assets/images/start-stadium-bg.png') center/cover no-repeat;animation:stadiumZoom 28s ease-in-out infinite alternate;filter:saturate(1.1) brightness(.7)}
+#sec-dashboard::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,10,16,.5),rgba(3,10,16,.86) 65%,rgba(3,10,16,.95))}
+.nextMatch{isolation:isolate;background:transparent!important;border-color:rgba(46,229,122,.45)!important}
+.nextMatch::before{content:'';position:absolute;inset:-2%;z-index:-2;background:url('assets/images/start-stadium-bg.png') center/cover no-repeat;animation:stadiumZoom 20s ease-in-out infinite alternate;filter:saturate(1.2) brightness(.8)}
+.nextMatch::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(500px 260px at 50% -30%,rgba(46,229,122,.35),transparent 65%),linear-gradient(180deg,rgba(3,10,16,.35),rgba(3,10,16,.8))}
+.nextMatch .sweep{position:absolute;top:0;bottom:0;width:35%;left:0;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);animation:stadiumSweep 6s ease-in-out infinite;pointer-events:none}
 </style>
 </head>
 <body>
@@ -2626,7 +2638,7 @@ function renderDashboard(){
    const isHome=fx.home===S.myTeamId;
    const opp=teamById(isHome?fx.away:fx.home);
    const myS=teamStrengths(me,S.tactic,true),opS=teamStrengths(opp,'4-3-3',false);
-   nextEl.innerHTML=`<div class="nextMatch">
+   nextEl.innerHTML=`<div class="nextMatch"><span class="sweep"></span>
      <div style="font-size:13px;color:var(--gold2);font-weight:bold">📅 هفتهٔ ${fa(S.week)} ـ ${jalaliRoundDate(S.week)} | لیگ برتر ایران | 🏟️ ورزشگاه ${isHome?stadiumNameOf(me):opp.stadium}</div>
      <div class="nextVs">
        <div>${crestSVG(isHome?me:opp,84)}<div class="tn">${isHome?me.name:opp.name}</div><div class="muted" style="font-size:12.5px">قدرت: ${fa(Math.round((isHome?myS:opS).ovr))}</div></div>
