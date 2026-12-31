@@ -179,7 +179,7 @@ test('players with a real photo show no generated viewbox behind the picture',()
  const fn=script.slice(script.indexOf('function faceHTML('),script.indexOf('function tierClass('));
  assert.match(fn,/class="faceWrap photoFace"/);
  assert.match(fn,/class="fallbackFace"/);
- assert.match(fn,/onerror="this\.remove\(\);this\.parentNode\.classList\.add\('noPhoto'\)"/);
+ assert.match(fn,/onerror="this\.parentNode\.classList\.add\('noPhoto'\);this\.remove\(\)"/);
  // The generated avatar is only used as a fallback when the photo fails to load.
  const css=html.slice(html.lastIndexOf('.photoFace{')).split('}')[0];
  assert.match(css,/background:transparent/);
