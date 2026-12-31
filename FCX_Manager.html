@@ -820,16 +820,16 @@ input,button,select,textarea{font-family:inherit}
 #sec-dashboard .tItem{padding:0 16px;font-size:12.5px;white-space:nowrap}
 
 /* Fixed five-ring row for team status, with readable labels at every width. */
-#sec-dashboard .ringRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;margin:2px 0 0}
-#sec-dashboard .ringItem{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center;font-size:11px;line-height:1.3;color:var(--muted)}
-#sec-dashboard .ringItem span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
-#sec-dashboard .ring{position:relative;width:100%;max-width:58px;aspect-ratio:1/1;margin:0}
-#sec-dashboard .ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block;overflow:visible}
-#sec-dashboard .rBg{fill:none;stroke:rgba(255,255,255,.10);stroke-width:3.6}
-#sec-dashboard .rFg{fill:none;stroke:var(--rc);stroke-width:3.6;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--rc));transition:stroke-dasharray .6s ease}
-#sec-dashboard .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(11px,1.1vw,15px);font-weight:900;direction:ltr;color:var(--text)}
-#sec-dashboard .statusFoot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:1.8;color:var(--muted);text-align:center}
-#sec-dashboard .statusFoot b{color:var(--gold2)}
+.statusPanel .ringRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;margin:2px 0 0}
+.statusPanel .ringItem{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center;font-size:11px;line-height:1.3;color:var(--muted)}
+.statusPanel .ringItem span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.statusPanel .ring{position:relative;width:100%;max-width:58px;aspect-ratio:1/1;margin:0}
+.statusPanel .ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block;overflow:visible}
+.statusPanel .rBg{fill:none;stroke:rgba(255,255,255,.10);stroke-width:3.6}
+.statusPanel .rFg{fill:none;stroke:var(--rc);stroke-width:3.6;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--rc));transition:stroke-dasharray .6s ease}
+.statusPanel .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(11px,1.1vw,15px);font-weight:900;direction:ltr;color:var(--text)}
+.statusPanel .statusFoot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:1.8;color:var(--muted);text-align:center}
+.statusPanel .statusFoot b{color:var(--gold2)}
 
 /* Balanced dashboard widgets and compact training/finance grids. */
 #sec-dashboard .dashStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px;align-items:start}
@@ -839,10 +839,10 @@ input,button,select,textarea{font-family:inherit}
 @media(max-width:1180px){#sec-dashboard .gridHome{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:960px){#sec-dashboard .dashStats{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){
-  #sec-dashboard .ringRow{gap:4px}
-  #sec-dashboard .ring{max-width:46px}
-  #sec-dashboard .ringItem{font-size:10px;gap:3px}
-  #sec-dashboard .ring b{font-size:12px}
+  .statusPanel .ringRow{gap:4px}
+  .statusPanel .ring{max-width:46px}
+  .statusPanel .ringItem{font-size:10px;gap:3px}
+  .statusPanel .ring b{font-size:12px}
   #sec-dashboard .trainingVisual{height:120px}
 }
 
@@ -854,11 +854,11 @@ input,button,select,textarea{font-family:inherit}
 #sec-dashboard .dashSide{gap:12px}
 #sec-dashboard .statusCard{flex:0 0 auto;padding:11px 16px}
 #sec-dashboard .statusCard h3{margin-bottom:6px;font-size:15px}
-#sec-dashboard .ringRow{gap:6px;margin:0}
-#sec-dashboard .ring{max-width:42px}
-#sec-dashboard .ringItem{font-size:10px;gap:2px;line-height:1.25}
-#sec-dashboard .ring b{font-size:11.5px}
-#sec-dashboard .statusFoot{margin-top:8px;padding-top:7px;font-size:11px;line-height:1.6}
+.statusPanel .ringRow{gap:6px;margin:0}
+.statusPanel .ring{max-width:42px}
+.statusPanel .ringItem{font-size:10px;gap:2px;line-height:1.25}
+.statusPanel .ring b{font-size:11.5px}
+.statusPanel .statusFoot{margin-top:8px;padding-top:7px;font-size:11px;line-height:1.6}
 #sec-dashboard .newsCard{flex:0 1 auto;display:flex;flex-direction:column;min-height:0;padding:11px 16px}
 #sec-dashboard .newsCard h3{margin-bottom:7px;font-size:14px}
 #sec-dashboard .newsScroll{flex:1 1 auto;min-height:88px;max-height:158px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:6px;padding-left:4px}
@@ -1529,6 +1529,19 @@ input,button,select,textarea{font-family:inherit}
   .nextMatch .vsBadge,.nextMatch .btnGreen{animation:none}
 }
 
+/* ================================================================
+   v17 — news card fills column; shared status rings (dashboard+formation)
+   ================================================================ */
+/* The news card always stretches to the exact bottom edge of the next-match
+   card, even when the news list is empty: flex-basis 0 means its height comes
+   from the column layout, never from its (possibly empty) content. */
+#sec-dashboard .newsCard{flex:1 1 0}
+#sec-dashboard .newsScroll{min-height:0;max-height:none}
+/* Formation page "وضعیت تیم" reuses the exact dashboard ring-gauge design via
+   .statusPanel; only 3 rings here (attack / midfield / defence). */
+.formationInfoCard .statusPanel{margin-top:12px}
+.formationInfoCard .statusPanel .ringRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+
 </style>
 </head>
 <body>
@@ -1631,7 +1644,7 @@ input,button,select,textarea{font-family:inherit}
         <div class="dashSide">
           <div class="card statusCard">
             <h3>❤️ وضعیت تیم</h3>
-            <div id="statusBars"></div>
+            <div id="statusBars" class="statusPanel"></div>
           </div>
           <div class="card newsCard">
             <h3>📰 اخبار باشگاه و لیگ</h3>
@@ -1698,7 +1711,7 @@ input,button,select,textarea{font-family:inherit}
           </div>
         </div>
         <div class="formationSide">
-          <div class="card formationInfoCard"><h3>📊 قدرت تیم در این سیستم</h3><div id="formationInfo"></div></div>
+          <div class="card formationInfoCard"><h3>❤️ وضعیت تیم</h3><div id="formationInfo"></div></div>
         </div>
       </div>
       <div class="card benchCard" style="margin-top:16px"><h3>🪑 نیمکت‌نشین‌ها <span class="muted" style="font-size:12px;font-weight:normal">از چپ به راست مرتب شده؛ برای جابه‌جایی روی زمین بکش</span></h3><div id="benchList"></div></div>
@@ -2575,7 +2588,14 @@ function openCupMatch(){
 function currentFixture(){
  return S.fixtures.find(f=>f.round===S.week&&(f.home===S.myTeamId||f.away===S.myTeamId));
 }
-function ringGauge(label,val,color){const v=Math.round(clamp(val,0,100));return `<div class="ringItem" aria-label="${label}: ${fa(v)}"><div class="ring" style="--rc:${color}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rBg" cx="18" cy="18" r="15.5"/><circle class="rFg" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="${v} 100"/></svg><b>${fa(v)}</b></div><span>${label}</span></div>`}
+let ringGradSeq=0;
+function ringGauge(label,val,color,grad){
+ const v=Math.round(clamp(val,0,100));
+ let gid='';
+ if(Array.isArray(grad)&&grad.length>1){++ringGradSeq;gid='rgG'+ringGradSeq}
+ const defs=gid?`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${grad[0]}"/><stop offset="1" stop-color="${grad[1]}"/></linearGradient></defs>`:'';
+ return `<div class="ringItem" aria-label="${label}: ${fa(v)}"><div class="ring" style="--rc:${color}"><svg viewBox="0 0 36 36" aria-hidden="true">${defs}<circle class="rBg" cx="18" cy="18" r="15.5"/><circle class="rFg" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="${v} 100"${gid?` style="stroke:url(#${gid})"`:''}/></svg><b>${fa(v)}</b></div><span>${label}</span></div>`}
+const RING_GRADS={att:['#ff8a8a','#e03131'],mid:['#5cff9d','#12b76a'],def:['#7cc0ff','#2d6cdf']};
 function renderDashboard(){
  const me=myTeam();
  const fx=currentFixture();
@@ -2619,7 +2639,7 @@ function renderDashboard(){
    </div>`;
  }
  const st=teamStrengths(me,S.tactic,true);
- const ringRow=[ringGauge('قدرت حمله',st.att,'#ff7a59'),ringGauge('خط میانی',st.mid,'#4da3ff'),ringGauge('قدرت دفاع',st.def,'#f5c542'),ringGauge('روحیه',st.morale,'#ff5fa2'),ringGauge('آمادگی',st.fitness,'#2ee57a')].join('');
+ const ringRow=[ringGauge('حمله',st.att,'#ff5a5a',RING_GRADS.att),ringGauge('خط میانی',st.mid,'#2ee57a',RING_GRADS.mid),ringGauge('خط دفاع',st.def,'#4da3ff',RING_GRADS.def),ringGauge('روحیه',st.morale,'#ff5fa2'),ringGauge('آمادگی',st.fitness,'#2ee57a')].join('');
  $('statusBars').innerHTML=`<div class="ringRow">${ringRow}</div><div class="statusFoot">قدرت کلی: <b>${fa(Math.round(st.ovr))}</b> · سیستم فعلی: <b>${fa(S.tactic)}</b> (${FORMATIONS[S.tactic].label})${S.streak>=2?` · 🔥 ${fa(S.streak)} برد پیاپی`:''}</div>`;
  // mini table
  const tbl=sortedTable();
@@ -2771,7 +2791,7 @@ function renderFormation(){
  if(penT&&!S.penTakerId)S.penTakerId=penT.id;
  $('formationInfo').innerHTML=
   `<div class="strengthHero"><div><span class="eyebrow">TEAM POWER</span><b>${fa(st.ovr)}</b><small>قدرت کلی ترکیب</small></div><span class="strengthTactic">${fa(S.tactic)}</span></div>
-   <div class="strengthTiles"><span><small>🎯 حمله</small><b>${fa(st.att)}</b></span><span><small>⚙️ خط میانی</small><b>${fa(st.mid)}</b></span><span><small>🛡️ دفاع</small><b>${fa(st.def)}</b></span></div>
+   <div class="statusPanel"><div class="ringRow">${ringGauge('حمله',st.att,'#ff5a5a',RING_GRADS.att)+ringGauge('خط میانی',st.mid,'#2ee57a',RING_GRADS.mid)+ringGauge('خط دفاع',st.def,'#4da3ff',RING_GRADS.def)}</div></div>
    <div class="strengthBars">${barRow('🤝 هماهنگی تیمی',chem100(),'blueFill')+barRow('❤️ روحیه',st.morale,'redFill')+barRow('🔋 آمادگی',st.fitness)}</div>
    <p class="strengthExplain">❤️ روحیه یعنی انگیزه و اعتمادبه‌نفس؛ 🔋 آمادگی یعنی انرژی جسمانی. هر دو از ۰ تا ۱۰۰ هستند و در قدرت مؤثر تیم اثر دارند.</p>` +
   `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
