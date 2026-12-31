@@ -973,12 +973,12 @@ input,button,select,textarea{font-family:inherit}
 /* ---------- 7) Live match: right column = intelligence on top, dugout below ---------- */
 .matchStage{grid-template-columns:340px minmax(0,1fr);align-items:stretch}
 .matchStage>.stageMain{grid-column:2;grid-row:1}
-.matchStage>.sideColumn{grid-column:1;grid-row:1;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:14px;min-width:0;align-content:stretch}
+.matchStage>.sideColumn{grid-column:1;grid-row:1;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;min-width:0;align-content:start}
 .matchStage>.sideColumn>.matchInsights,.matchStage>.sideColumn>.compactDugout{min-height:0;overflow-y:auto;overscroll-behavior:contain}
 /* The scoreboard lines up exactly with the stadium frame below it. */
 #matchOverlay .scoreboard{width:min(100%,940px,calc((100svh - 250px)*1.6));margin-inline:auto}
-#matchOverlay .sideColumn .matchInsights{padding:14px 16px!important;max-width:none;margin:0;border-radius:14px!important;display:flex;flex-direction:column}
-#matchOverlay .sideColumn .matchInsights .commentary{height:auto;flex:1 1 auto;min-height:110px}
+#matchOverlay .sideColumn .matchInsights{padding:12px!important;max-width:none;margin:0;border-radius:14px!important;display:flex;flex-direction:column}
+#matchOverlay .sideColumn .matchInsights .commentary{height:160px;flex:0 0 auto;min-height:0;overflow-y:auto}
 #matchOverlay .sideColumn .matchInsights .insightHeading h3{font-size:17px}
 @media(max-width:960px){
   .matchStage{grid-template-columns:minmax(0,1fr)}
@@ -1437,7 +1437,7 @@ input,button,select,textarea{font-family:inherit}
 
 <!-- The report is outside the inert match overlay. Only Continue dismisses it. -->
 <dialog id="fullTimeModal" aria-labelledby="fullTimeTitle" aria-describedby="fullTimeDescription" aria-modal="true">
-  <header class="fullTimeHeader"><div><span class="eyebrow">FULL TIME / MATCH REPORT</span><h2 id="fullTimeTitle" tabindex="-1">سوت پایان مسابقه</h2><p id="fullTimeDescription">مسابقه تمام شد؛ نتیجه و آمار بازی ثبت شدند.</p></div><span id="fullTimeOutcome" class="fullTimeOutcome"></span></header>
+  <header class="fullTimeHeader"><div class="fullTimeHeadRow"><div><span class="eyebrow">FULL TIME / MATCH REPORT</span><h2 id="fullTimeTitle" tabindex="-1">سوت پایان مسابقه</h2><p id="fullTimeDescription">مسابقه تمام شد؛ نتیجه و آمار بازی ثبت شدند.</p></div><span id="fullTimeOutcome" class="fullTimeOutcome"></span></div><div class="ftHero" id="fullTimeHero" aria-label="نتیجه نهایی"></div></header>
   <div class="fullTimeBody" id="fullTimeBody"><div id="fullTimeBox" class="hidden"></div></div>
   <footer class="fullTimeFooter"><span>گزارش مسابقه ذخیره شد.</span><button type="button" class="btn btnGreen" id="endMatchBtn" onclick="closeMatch()">ادامه به منوی اصلی ←</button></footer>
 </dialog>
@@ -3468,13 +3468,12 @@ function showFullTimeStats(fx,gate,wages,myRes,fansBefore){
  const fansDelta=Math.round((S.fans||55)-(fansBefore||55));
  const paMe=st.passesMe?Math.round(st.passesOkMe/st.passesMe*100):0,paOp=st.passesOpp?Math.round(st.passesOkOpp/st.passesOpp*100):0;
  const resTxt=myRes==='win'?'🏆 برد':myRes==='loss'?'😔 باخت':'🤝 مساوی';
+ $('fullTimeHero').innerHTML=`
+    <div class="ftTm">${crestSVG(h,74)}<b>${h.name}</b><span class="muted">میزبان</span></div>
+    <div class="ftSc"><bdi>${fa(fx.hg)} : ${fa(fx.ag)}</bdi><small>FULL TIME</small></div>
+    <div class="ftTm">${crestSVG(a,74)}<b>${a.name}</b><span class="muted">میهمان</span></div>`;
  box.innerHTML=`
   <h3 style="margin-bottom:6px">📊 گزارش کامل مسابقه ـ ${resTxt}</h3>
-  <div class="ftHero" aria-label="نتیجه نهایی">
-    <div class="ftTm">${crestSVG(h,118)}<b>${h.name}</b><span class="muted">میزبان</span></div>
-    <div class="ftSc"><bdi>${fa(fx.hg)} : ${fa(fx.ag)}</bdi><small>FULL TIME</small></div>
-    <div class="ftTm">${crestSVG(a,118)}<b>${a.name}</b><span class="muted">میهمان</span></div>
-  </div>
   <p class="muted" style="font-size:12px;line-height:1.9;margin-bottom:14px">${motm?`⭐ بهترین بازیکن زمین: <b class="gold">${motm.p.name}</b> (${M.myXI.includes(motm.p)?myTeam().name:opp.name})`:''}</p>
   <div class="ftGrid">
     <div class="ftStat"><span class="muted" style="font-size:12px;display:block">🎛️ مالکیت توپ (تو ـ حریف)</span><span class="v">${fa(pm)}٪ ـ ${fa(100-pm)}٪</span></div>

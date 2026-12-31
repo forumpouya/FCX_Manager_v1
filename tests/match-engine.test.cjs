@@ -252,9 +252,28 @@ test('the live match has a right column: intelligence on top, dugout below',()=>
  assert.match(side,/THE DUGOUT/);
  // the stage keeps the pitch and the side column side by side
  assert.match(html,/\.matchStage\{grid-template-columns:340px minmax\(0,1fr\);align-items:stretch\}/);
- assert.match(html,/\.matchStage>\.sideColumn\{grid-column:1;grid-row:1;display:grid;grid-template-rows:minmax\(0,1fr\) minmax\(0,1fr\)/);
+ // the intelligence panel hugs its content, the dugout sticks right below it
+ assert.match(html,/\.matchStage>\.sideColumn\{grid-column:1;grid-row:1;display:grid;grid-template-rows:auto minmax\(0,1fr\)/);
  // …and they collapse to one column on small screens.
  assert.match(html,/@media\(max-width:960px\)\{\s*\.matchStage\{grid-template-columns:minmax\(0,1fr\)\}/);
+});
+
+test('the commentary shows the last three lines and scrolls for the rest',()=>{
+ const rule=html.slice(html.lastIndexOf('#matchOverlay .sideColumn .matchInsights .commentary{')).split('}')[0];
+ assert.match(rule,/height:1\d\dpx/,'the commentary window must stay short');
+ assert.match(rule,/overflow-y:auto/);
+ assert.match(rule,/flex:0 0 auto/,'it must not stretch over the dugout');
+ // the feed keeps every line and always shows the newest one
+ assert.match(script,/feed\.appendChild\(d\);feed\.scrollTop=feed\.scrollHeight;/);
+});
+
+test('the dugout and the intelligence panel have the same width',()=>{
+ const insights=html.slice(html.lastIndexOf('#matchOverlay .sideColumn .matchInsights{')).split('}')[0];
+ const dugout=html.slice(html.lastIndexOf('#matchOverlay .compactDugout{')).split('}')[0];
+ const pad=r=>(r.match(/padding:([^;]+);/)||[])[1];
+ assert.equal(pad(insights),pad(dugout),'both right hand panels need the same padding');
+ assert.match(insights,/border-radius:14px!important/);
+ assert.match(dugout,/border-radius:14px!important/);
 });
 
 test('the scoreboard is exactly as wide as the stadium',()=>{
@@ -285,6 +304,21 @@ test('a goal is shouted in Persian',()=>{
  assert.match(html,/<div class="goalBig hidden" id="goalBig" aria-hidden="true">گلللل!<\/div>/);
  assert.match(html,/<span class="goalEyebrow">گل<\/span>/);
  assert.match(html,/\.goalBig\{[^}]*direction:rtl/);
+});
+
+test('the full time report keeps the crests and the score fixed above a scrolling report',()=>{
+ const dialog=html.slice(html.indexOf('<dialog id="fullTimeModal"')).split('</dialog>')[0];
+ const header=dialog.slice(dialog.indexOf('<header class="fullTimeHeader">'),dialog.indexOf('<div class="fullTimeBody"'));
+ assert.match(header,/id="fullTimeHero"/,'the crests and the score belong to the fixed header');
+ assert.match(header,/class="fullTimeHeadRow"/);
+ assert.doesNotMatch(header,/ftTm/,'no team crest may stay inside the scrolling body');
+ // the hero is filled from the match data instead of the body markup
+ assert.match(script,/\$\('fullTimeHero'\)\.innerHTML=/);
+ const body=dialog.slice(dialog.indexOf('<div class="fullTimeBody"'));
+ assert.doesNotMatch(body,/ftHero/);
+ // the header does not scroll, the body does
+ assert.match(html,/\.fullTimeHeader\{[^}]*flex-shrink:0/);
+ assert.match(html,/\.fullTimeBody\{[^}]*overflow-y:auto/);
 });
 
 test('the stadium customisation uses button groups instead of dropdowns',()=>{
