@@ -8,6 +8,9 @@ renderer also includes a procedural fallback if the stadium image cannot load.
 - `stadium-aerial.jpg`: night-time stadium backdrop and match/league section headers.
 - `training-ground.jpg`: training, squad, formation and dugout artwork.
 - `club-trophy.jpg`: career, transfers and club facilities artwork.
+- `transfer-market-bg-v2.jpg`: current transfer-market page backdrop (scouting desk
+  with a tactical tablet and the floodlit stadium behind the window). It replaces
+  the oversized `transfer-market-bg.jpg`, which is kept only as an unused spare.
 
 The stadium backdrop is 1600 × 1000 pixels. Its unmarked grass rectangle is covered
 by the Canvas pitch at x=240, y=170, width=1120, height=660. Physics remain in

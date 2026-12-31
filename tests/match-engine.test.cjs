@@ -135,19 +135,101 @@ test('home and away scores bind to separate RTL team-aligned elements',()=>{
   assert.match(get('sbScore')['aria-label'],homeIsMe?/Home 3، Away 1/:/Home 1، Away 3/);
  }
 });
-test('all management sections include a local photographic header',()=>{
- for(const id of ['squad','formation','career','shop']){
+test('photo headers only use local artwork and the squad header stays photo free',()=>{
+ for(const id of ['formation','career','shop']){
   const section=html.slice(html.indexOf(`id="sec-${id}"`)).split('</section>')[0];
   const image=section.match(/class="sectionVisual[^]*?<img src="([^"]+)"/);
   assert.ok(image,`${id} needs its own photographic header`);
   assert.ok(fs.existsSync(require('node:path').join(__dirname,'..',image[1])));
  }
+ // The squad header drops the AI-made backdrop on purpose: the player photos stay.
+ const squad=html.slice(html.indexOf('id="sec-squad"')).split('</section>')[0];
+ assert.match(squad,/class="sectionVisual noPhoto"/);
+ assert.doesNotMatch(squad,/class="sectionVisual[^]*?<img src="assets\/images\/[^"]+"/);
 });
 
-test('transfers market uses its photo as page background', ()=>{
- const css=html.slice(html.indexOf('#sec-transfers.marketPage')).split('}')[0];
- assert.ok(css.includes('assets/images/transfer-market-bg.jpg'));
- assert.ok(fs.existsSync(require('node:path').join(__dirname,'..','assets/images/transfer-market-bg.jpg')));
+test('transfers market background uses the new high quality artwork',()=>{
+ assert.ok(!html.includes("url('assets/images/transfer-market-bg.jpg')"),'the oversized market photo must be gone');
+ const rule=html.slice(html.lastIndexOf('#sec-transfers.marketPage{background')).split('}')[0];
+ assert.ok(rule.includes("url('assets/images/transfer-market-bg-v2.jpg')"),'the market page needs the new artwork');
+ assert.ok(rule.includes('linear-gradient'),'the artwork needs a dark readability overlay');
+ assert.ok(fs.existsSync(require('node:path').join(__dirname,'../assets/images/transfer-market-bg-v2.jpg')),'the new market artwork must exist');
+});
+
+test('cards of 90+ players render on a purple background',()=>{
+ assert.match(script,/function tierClass\(r\)\{return r>=90\?'tierIcon'/);
+ const rule=html.slice(html.lastIndexOf('.pcard.tierIcon{')).split('}')[0];
+ assert.ok(/8b5cf6|7c3aed|6d28d9|5b21b6|9333ea|a78bfa/i.test(rule),'tierIcon must be a purple gradient');
+});
+
+test('the player placeholder is a transparent avatar instead of a question mark box',()=>{
+ const fn=script.slice(script.indexOf('function faceHTML('),script.indexOf('function tierClass('));
+ assert.doesNotMatch(fn,/mysteryFace/);
+ assert.doesNotMatch(fn,/<\/text>/);
+ assert.match(fn,/faceSVG\(p,team\)/);
+});
+
+test('every league club has a real home kit and away kit',()=>{
+ const shorts=[...html.matchAll(/"short":"([A-Z]{3})"/g)].map(m=>m[1]);
+ assert.ok(shorts.length>=18,`expected at least 18 clubs, found ${shorts.length}`);
+ const kits=[...script.matchAll(/([A-Z]{3}):\{home:\['#[0-9a-f]{6}','#[0-9a-f]{6}'\],away:\['#[0-9a-f]{6}','#[0-9a-f]{6}'\]\}/gi)];
+ assert.equal(kits.length,shorts.length,'every club needs exactly one kit entry');
+ const kitCodes=kits.map(m=>m[1]);
+ for(const code of shorts) assert.ok(kitCodes.includes(code),`${code} has no kit`);
+ assert.match(script,/colors:\[myKit\.shirt,oppKit\.shirt\],kits:\[myKit,oppKit\]/);
+ assert.doesNotMatch(script,/colors:\['#ffd23f','#e8453c'\]/);
+ // Home and away strips must differ, and kitFor must return the right one for each side.
+ const kitSrc=script.slice(script.indexOf('const KIT_DATA='),script.indexOf('const FORM_LINES='));
+ const lumStart=script.indexOf('function hexLum(');
+ const lumSrc=script.slice(lumStart,script.indexOf('\nfunction ',lumStart+10));
+ const context=vm.createContext({});
+ vm.runInContext(lumSrc+kitSrc,context);
+ for(const code of shorts){
+  const team={short:code,color:'#123456',color2:'#ffffff'};
+  const home=vm.runInContext(`kitFor(${JSON.stringify(team)},true,0)`,context);
+  const away=vm.runInContext(`kitFor(${JSON.stringify(team)},false,1)`,context);
+  assert.notEqual(home.shirt,away.shirt,`${code} home and away strips must differ`);
+  assert.match(home.shirt,/^#[0-9a-f]{6}$/);
+  assert.ok(home.shorts&&home.socks&&home.gk,`${code} kit is missing shorts, socks or keeper strip`);
+  assert.equal(typeof home.light,'boolean');
+  assert.equal(typeof home.gkLight,'boolean');
+ }
+});
+
+test('suggested formations sit in one row and are not shrunk',()=>{
+ const row=html.slice(html.lastIndexOf('#tacticBtns{')).split('}')[0];
+ assert.match(row,/flex-wrap:nowrap/,'the systems must stay on one row');
+ assert.match(row,/overflow-x:auto/);
+ const card=html.slice(html.lastIndexOf('#tacticBtns .tacCard{')).split('}')[0];
+ assert.match(card,/min-width:1\d\dpx/,'cards must not become smaller than the old 136px layout');
+ assert.match(card,/flex:1 1 0/);
+ // The row has to live above the pitch so it can use the full page width.
+ const section=html.slice(html.indexOf('id="sec-formation"')).split('<!-- CAREER -->')[0];
+ assert.ok(section.indexOf('id="tacticBtns"')>0);
+ assert.ok(section.indexOf('id="tacticBtns"')<section.indexOf('class="pitchWrap"'),'the row must sit above the pitch');
+});
+
+test('the dugout sits on the right hand side of the live stage',()=>{
+ assert.match(html,/\.matchStage\{grid-template-columns:248px minmax\(0,1fr\)\}/);
+ assert.match(html,/\.matchStage>\.compactDugout\{grid-column:1/);
+ // …and it collapses to a single column on small screens.
+ assert.match(html,/@media\(max-width:960px\)\{\s*\.matchStage\{grid-template-columns:minmax\(0,1fr\)\}/);
+});
+
+test('the stadium customisation uses button groups instead of dropdowns',()=>{
+ const section=html.slice(html.indexOf('id="sec-stadium"')).split('</section>')[0];
+ assert.doesNotMatch(section,/<select[^>]+id="(seatSel|pitchCondSel|crowdSel)"/);
+ for(const id of ['seatBtns','pitchCondBtns','crowdBtns','themeBtns','patternBtns','netBtns']){
+  assert.match(section,new RegExp(`id="${id}"`),`${id} panel is missing`);
+ }
+});
+
+test('the dashboard keeps the team status short and gives the club news the room',()=>{
+ const status=html.slice(html.lastIndexOf('#sec-dashboard .statusCard{')).split('}')[0];
+ assert.match(status,/flex:0 0 auto/);
+ const news=html.slice(html.lastIndexOf('#sec-dashboard .newsCard{')).split('}')[0];
+ assert.match(news,/flex:1 1 auto/);
+ assert.match(html,/class="newsScroll" id="newsList"/);
 });
 
 test('formation labels retain their separators when localized to Persian',()=>{
