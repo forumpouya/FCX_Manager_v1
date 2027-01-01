@@ -1794,9 +1794,6 @@ input,button,select,textarea{font-family:inherit}
 #matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msBar{height:5px;border-radius:99px;background:#07111e;overflow:hidden}
 #matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msBar i{display:block;height:100%;width:0;margin-left:auto;background:linear-gradient(270deg,#12b76a,#5cff9d);border-radius:99px;transition:width .5s ease}
 #matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msBar.msBarR i{margin-left:0;background:linear-gradient(90deg,#e8590c,#ff9f43)}
-#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msMomBlock{margin-top:6px;padding-top:6px;border-top:1px solid #ffffff14}
-#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msMomBlock .msCenterLbl{font-size:10px}
-#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .momTrack{height:7px}
 
 /* --- Substitution centre: 3-column layout --- */
 #matchOverlay .matchSubDock.subDockV2{width:100%;margin-top:14px;padding:16px;border:1px solid #9fc4d12b;border-radius:18px;background:linear-gradient(145deg,#122535,#0b1824 75%);box-shadow:0 14px 34px #0003;direction:rtl}
@@ -1891,23 +1888,24 @@ input,button,select,textarea{font-family:inherit}
 
 /* ---- v22c: vertical tactics rail between the pitch and the team-status card ---- */
 #sec-formation .pitchWrap{grid-template-columns:minmax(0,1.6fr) minmax(330px,.85fr);align-items:stretch}
-#sec-formation .formationSide{flex-direction:row!important;gap:10px;align-items:stretch}
+#sec-formation .formationSide{flex-direction:row!important;gap:10px;align-items:stretch;min-height:0;overflow:hidden}
 #sec-formation .formationSystemsDock{margin:0;flex:0 0 118px;min-width:0;display:flex;flex-direction:column}
 #sec-formation .formationDockHead h3{font-size:11px;margin:0 0 6px;color:#a5bdcb;letter-spacing:.3px}
-#sec-formation #tacticBtns{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;flex:1;gap:4px;direction:rtl;padding:2px;margin:0;scrollbar-width:thin;scrollbar-color:#3c7255 #0b1922}
+#sec-formation #tacticBtns{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;gap:4px;direction:rtl;padding:2px;margin:0;scrollbar-width:thin;scrollbar-color:#3c7255 #0b1922}
 #sec-formation #tacticBtns::-webkit-scrollbar{width:6px}
 #sec-formation #tacticBtns::-webkit-scrollbar-thumb{background:#3c7255;border-radius:99px}
 #sec-formation #tacticBtns .tacCard{flex:0 0 auto;width:100%;min-width:0;flex-direction:row;align-items:center;gap:7px;padding:4px 6px;border-radius:9px;text-align:right}
 #sec-formation #tacticBtns .tacCard .miniPitch{width:36px;flex:0 0 36px;aspect-ratio:5/3;border-radius:4px}
 #sec-formation #tacticBtns .tacCard b{font-size:11px}
 #sec-formation #tacticBtns .tacCard small{display:none}
-#sec-formation .formationInfoCard{flex:1;min-width:0;margin:0;display:flex;flex-direction:column}
-#sec-formation .formationInfoCard #formationInfo{flex:1;min-height:0;display:flex;flex-direction:column}
+#sec-formation .formationInfoCard{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;overflow:hidden}
+#sec-formation .formationInfoCard>h3{flex-shrink:0}
+#sec-formation .formationInfoCard #formationInfo{flex:1;min-height:0;overflow-y:auto;padding-left:4px;scrollbar-width:thin;scrollbar-color:#3c7255 #0b1922;display:flex;flex-direction:column}
 #sec-formation .formationInfoCard .rolePanel{flex-shrink:0}
-#sec-formation .benchCard{margin-top:12px!important}
+#sec-formation .benchCard{margin-top:14px!important}
 @media(max-width:1200px){
   #sec-formation .pitchWrap{grid-template-columns:minmax(0,1fr);align-items:start}
-  #sec-formation .formationSide{flex-direction:row!important;flex-wrap:wrap}
+  #sec-formation .formationSide{flex-direction:row!important;flex-wrap:wrap;overflow:visible}
   #sec-formation .formationSystemsDock{flex:1 1 200px}
   #sec-formation #tacticBtns{flex-direction:column;flex-wrap:nowrap;overflow-y:auto;overflow-x:hidden;max-height:230px}
   #sec-formation .formationInfoCard{flex:1 1 260px}
@@ -1928,6 +1926,26 @@ input,button,select,textarea{font-family:inherit}
 /* ---- v22e: player modal crest chip ---- */
 .pdChip.pdTeamChip{display:inline-flex;align-items:center;gap:6px}
 .pdTeamChip svg,.pdTeamChip img{width:18px;height:18px;flex:0 0 18px}
+
+/* ---- v22i: scoreboard title above the score, compact dugout ---- */
+.scoreCenter .matchTitle{font-size:9px;font-weight:700;color:#9fb7c6;line-height:1.75;letter-spacing:.2px;text-align:center;margin:0 auto 5px;max-width:250px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scoreCenter .sbState{font-size:10px;color:#8399ac}
+#fullTimeBox .reportSummary.ftSummary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:linear-gradient(140deg,#132e3c,#0a1723);border:1px solid #f5c54238;margin:0 0 12px}
+#fullTimeBox .ftResBadge{font-size:13px;font-weight:900;padding:7px 16px;border-radius:999px;white-space:nowrap}
+#fullTimeBox .ftResBadge.res-win{color:#04240f;background:linear-gradient(135deg,#5cff9d,#12b76a)}
+#fullTimeBox .ftResBadge.res-loss{color:#fff;background:linear-gradient(135deg,#e03131,#b02525)}
+#fullTimeBox .ftResBadge.res-draw{color:#231a02;background:linear-gradient(135deg,#ffe08a,#f5c542)}
+#fullTimeBox .ftSumScore{font-size:22px;font-weight:900;color:#fff;letter-spacing:1px}
+#fullTimeBox .ftSumChips{display:flex;flex-wrap:wrap;gap:6px;margin-right:auto}
+#fullTimeBox .ftSumChips span{font-size:10.5px;color:#c9dde9;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:999px;padding:4px 10px;white-space:nowrap}
+#matchOverlay .sideColumn .managerConsole.compactDugout .dugoutHeadV2{margin:0 0 8px;padding-bottom:7px}
+#matchOverlay .sideColumn .managerConsole.compactDugout .dugBlock{margin:0 0 7px;padding:0 0 7px}
+#matchOverlay .sideColumn .managerConsole.compactDugout .dugLabel{margin-bottom:6px}
+#matchOverlay .sideColumn .managerConsole.compactDugout .mentalBtn.mental5{min-height:33px;padding:4px 11px!important;gap:8px}
+#matchOverlay .sideColumn .managerConsole.compactDugout .mentalBtn>span{font-size:13px}
+#matchOverlay .sideColumn .managerConsole.compactDugout .mentalBtn>b{font-size:12px}
+#matchOverlay .sideColumn .managerConsole.compactDugout .tacSel{min-height:27px;padding:4px 6px}
+#matchOverlay .sideColumn .managerConsole.compactDugout .tacticalFeedback{margin-top:5px;padding:5px 9px}
 
 /* ---- v22h: achievements card = one scrollable column, same height as the coach card ---- */
 .careerGrid{align-items:stretch!important}
@@ -2181,7 +2199,6 @@ input,button,select,textarea{font-family:inherit}
             <span class="pitchTag">HALF PITCH · نیمهٔ زمین</span>
           </div>
           <p class="formationHint">💡 جایگاه‌ها ثابته؛ برای تعویض، بازیکن رو <b>بکش</b> و روی هم‌تیمی روی زمین یا روی نیمکت رها کن.</p>
-          <div class="card benchCard"><h3>🪑 نیمکت‌نشین‌ها <span class="muted" style="font-size:12px;font-weight:normal">برای جابه‌جایی، بازیکن را روی زمین بکش</span></h3><div id="benchList"></div></div>
         </div>
         <div class="formationSide">
           <div class="formationSystemsDock" id="systemsDock">
@@ -2191,6 +2208,7 @@ input,button,select,textarea{font-family:inherit}
           <div class="card formationInfoCard"><h3>❤️ وضعیت تیم</h3><div id="formationInfo"></div></div>
         </div>
       </div>
+      <div class="card benchCard" style="margin-top:14px"><h3>🪑 نیمکت‌نشین‌ها <span class="muted" style="font-size:12px;font-weight:normal">از چپ به راست مرتب شده؛ برای جابه‌جایی روی زمین بکش</span></h3><div id="benchList"></div></div>
     </section>
 
     <!-- CAREER -->
@@ -2421,8 +2439,9 @@ input,button,select,textarea{font-family:inherit}
     <div class="scoreboard" aria-label="نتیجه مسابقه">
       <div class="sbTeam"><div id="sbHomeCrest"></div><div><span class="teamVenue">میزبان</span><div class="nm" id="sbHomeName"></div></div></div>
       <div class="scoreCenter">
+        <div class="matchTitle" id="sbStatus">هفتهٔ ۱</div>
         <div class="sbScore" id="sbScore" aria-label="نتیجه میزبان و میهمان"><b id="sbHomeGoals">۰</b><span class="scoreSeparator">:</span><b id="sbAwayGoals">۰</b></div>
-        <div class="scoreMeta"><span class="sbMin" id="sbMinute">۰:۰۰</span><span id="sbStatus">در حال برگزاری</span></div>
+        <div class="scoreMeta"><span class="sbMin" id="sbMinute">۰:۰۰</span><span class="sbState" id="sbState">در حال برگزاری</span></div>
       </div>
       <div class="sbTeam"><div id="sbAwayCrest"></div><div><span class="teamVenue">میهمان</span><div class="nm" id="sbAwayName"></div></div></div>
     </div>
@@ -2457,7 +2476,6 @@ input,button,select,textarea{font-family:inherit}
           <div class="msStatRow"><span class="msVal msVMe" id="msShotsMe">۰</span><span class="msBar"><i id="msShotsL"></i></span><span class="msCenterLbl"><span class="msIco">🎯</span>شوت‌ها</span><span class="msBar msBarR"><i id="msShotsR"></i></span><span class="msVal msVOpp" id="msShotsOpp">۰</span></div>
           <div class="msStatRow"><span class="msVal msVMe" id="msPassMe">۰٪</span><span class="msBar"><i id="msPassL"></i></span><span class="msCenterLbl"><span class="msIco">🎩</span>دقت پاس</span><span class="msBar msBarR"><i id="msPassR"></i></span><span class="msVal msVOpp" id="msPassOpp">۰٪</span></div>
           <div class="msStatRow"><span class="msVal msVMe" id="msCornersMe">۰</span><span class="msBar"><i id="msCornersL"></i></span><span class="msCenterLbl"><span class="msIco">🚩</span>کرنر</span><span class="msBar msBarR"><i id="msCornersR"></i></span><span class="msVal msVOpp" id="msCornersOpp">۰</span></div>
-          <div class="msMomBlock"><span class="msCenterLbl">⚔️ برتری بازی</span><div class="msPair"><span class="muted">حریف</span><div class="momTrack"><div id="momFill"></div></div><span class="muted">تو</span></div></div>
         </div>
         <div class="commHead"><span class="liveDot"></span><span>گزارش لحظه‌به‌لحظه</span></div><div class="commentary" id="commentary" role="log" aria-label="رویدادهای مسابقه"></div>
       </section>
@@ -3462,7 +3480,6 @@ function openPlayer(teamId,playerId,isPack){
     ${infoItem('👕 بازی‌ها',fa(p.apps))}
     ${infoItem('📏 قد',p.height?fa(p.height)+' سانتی‌متر':'—')}
     ${infoItem('🦶 پای تخصصی',p.foot||'—')}
-    ${infoItem('⏱️ دقایق لیگ',fa(p.minutes||0)+' دقیقه')}
     ${infoItem('🟨 زرد / 🟥 قرمز',fa(p.yellows||0)+' / '+fa(p.reds||0))}
     ${infoItem('🧤 کلین‌شیت',fa(p.clean||0))}
     ${infoItem('💎 ارزش',fmtB(p.value))}
@@ -4380,7 +4397,8 @@ function openMatch(quick){
  const h=teamById(fx.home),a=teamById(fx.away);
  $('sbHomeCrest').innerHTML=crestSVG(h,112);$('sbHomeName').textContent=h.name;
  $('sbAwayCrest').innerHTML=crestSVG(a,112);$('sbAwayName').textContent=a.name;
- $('sbStatus').textContent=fx.cup?(CUP_STAGE_NAMES[fx.stage]+' | 🏟️ ورزشگاه '+stadiumNameOf(h)):('هفتهٔ\u00A0\u00A0'+fa(S.week)+' | '+jalaliRoundDate(S.week)+' | لیگ برتر ایران | 🏟️ ورزشگاه '+stadiumNameOf(h));
+ $('sbStatus').textContent=fx.cup?(CUP_STAGE_NAMES[fx.stage]+' | 🏟️ ورزشگاه '+stadiumNameOf(h)):('هفتهٔ '+fa(S.week)+' | '+jalaliRoundDate(S.week)+' | لیگ برتر ایران | 🏟️ ورزشگاه '+stadiumNameOf(h));
+ const _sbst=$('sbState');if(_sbst)_sbst.textContent='در حال برگزاری';
  $('commentary').textContent='';$('fullTimeBox').classList.add('hidden');
  setMatchControlsLocked(false);$('skipBtn').classList.remove('hidden');$('skipBtn').disabled=false;
  $('pauseBtn').textContent='⏸️ مکث';
@@ -4554,13 +4572,6 @@ function updateScoreboard(){
  duo('msCorners',st.cornersMe,st.cornersOpp);
  const paMe=st.passesMe?Math.round(st.passesOkMe/st.passesMe*100):0,paOp=st.passesOpp?Math.round(st.passesOkOpp/st.passesOpp*100):0;
  duo('msPass',paMe,paOp,v=>fa(v)+'٪');
- const mf=e('momFill');
- if(mf){
-   const mom=clamp(M.mom||0,-100,100);
-   mf.style.width=(Math.abs(mom)/2)+'%';
-   mf.style.marginLeft=mom>=0?'50%':(50-Math.abs(mom)/2)+'%';
-   mf.style.background=mom>=0?'linear-gradient(90deg,#f5c542,#2ee57a)':'linear-gradient(90deg,#ff5a5a,#f5c542)';
- }
  const bs=e('bigScreen');
  if(bs&&bs.style.display!=='none')bs.textContent=`${teamById(M.fx.home).name} ${fa(h)} | ${teamById(M.fx.away).name} ${fa(a)} · ${fmtClock()}`;
 }
@@ -4609,7 +4620,17 @@ function showFullTimeStats(fx,gate,wages,myRes,fansBefore){
     <div class="ftSc" aria-label="${scoreLabel}"><bdi dir="rtl"><b class="ftHomeScore">${fa(fx.hg)}</b><span class="ftScoreSep">:</span><b class="ftAwayScore">${fa(fx.ag)}</b></bdi><small>FULL TIME</small></div>
     <div class="ftTm ftAwayTeam">${crestSVG(a,74)}<b>${a.name}</b><span class="muted">میهمان</span></div>`;
  box.innerHTML=`
-  <div class="reportSummary"><span>📊 خلاصهٔ مسابقه</span><b>${resTxt}</b></div>
+  <div class="reportSummary ftSummary">
+    <span class="ftResBadge res-${myRes}">${resTxt}</span>
+    <span class="ftSumScore"><bdi dir="ltr">${fa(fx.hg)} : ${fa(fx.ag)}</bdi></span>
+    <div class="ftSumChips">
+      <span>📊 مالکیت ${fa(pm)}٪ ـ ${fa(100-pm)}٪</span>
+      <span>🎯 شوت ${fa(st.shotsMe)} ـ ${fa(st.shotsOpp)}</span>
+      <span>🎩 پاس ${fa(paMe)}٪ ـ ${fa(paOp)}٪</span>
+      <span>🚩 کرنر ${fa(st.cornersMe)} ـ ${fa(st.cornersOpp)}</span>
+      <span>📈 xG ${fa(st.xgMe.toFixed(2))} ـ ${fa(st.xgOpp.toFixed(2))}</span>
+    </div>
+  </div>
   <p class="muted" style="font-size:12px;line-height:1.9;margin-bottom:14px">${motm?`⭐ بهترین بازیکن زمین: <b class="gold">${motm.p.name}</b> (${M.myXI.includes(motm.p)?myTeam().name:opp.name})`:''}</p>
   <div class="ftGrid">
     <div class="ftStat"><span class="muted" style="font-size:12px;display:block">🎛️ مالکیت توپ (تو ـ حریف)</span><span class="v">${fa(pm)}٪ ـ ${fa(100-pm)}٪</span></div>
@@ -4699,7 +4720,7 @@ function finishMatch(){
      addNews(`😔 حذف از جام حذفی! ${myTeam().name} برابر ${oppNameC} با نتیجهٔ ${fa(fx.hg)} ـ ${fa(fx.ag)} شکست خورد${pensTxt}.`);
    }
    S.teams.forEach(t=>t.players.forEach(p=>p.fitness=clamp(p.fitness+12+(t.id===S.myTeamId?(((S.facilities||{}).medical||1)-1)*5:0),0,100)));
-   $('sbStatus').textContent='🏁 پایان بازی جام';
+   $('sbStatus').textContent='🏁 پایان بازی جام';const _sbst2=$('sbState');if(_sbst2)_sbst2.textContent='پایان بازی';
    $('skipBtn').classList.add('hidden');
    updateClockDisplay();updateScoreboard();
    addComm(`🔔 سوت پایان جام! ${myTeam().name} ${fa(M.myGoals)} ـ ${fa(M.opGoals)} ${oppNameC}${pensTxt}`,null,90);
@@ -4734,7 +4755,7 @@ function finishMatch(){
  S.teams.forEach(t=>t.players.forEach(p=>p.fitness=clamp(p.fitness+12+(t.id===S.myTeamId?(((S.facilities||{}).medical||1)-1)*5:0),0,100)));
  S.buff.att=Math.max(0,S.buff.att-1);S.buff.def=Math.max(0,S.buff.def-1);S.buff.team=Math.max(0,S.buff.team-1);
  // UI
- $('sbStatus').textContent='🏁 پایان بازی';
+ $('sbStatus').textContent='🏁 پایان بازی';const _sbst3=$('sbState');if(_sbst3)_sbst3.textContent='پایان بازی';
  $('skipBtn').classList.add('hidden');
  if(!M.quick){
    updateClockDisplay();
