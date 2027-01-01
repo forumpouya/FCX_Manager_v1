@@ -4166,7 +4166,8 @@ function updateScoreboard(){
  /* each stat row: my value grows a green bar leftwards, the opponent's an orange bar rightwards */
  const duo=(id,vm,vo,fmt)=>{fmt=fmt||(x=>fa(Math.round(x)));set(id+'Me',fmt(vm));set(id+'Opp',fmt(vo));
   const t=(vm+vo)||1;const L=e(id+'L'),R=e(id+'R');
-  if(L)L.style.width=cl(vm/t*100,6,96)+'%';if(R)R.style.width=cl(vo/t*100,6,96)+'%';};
+  const cap=v=>Math.max(6,Math.min(96,v));
+  if(L)L.style.width=cap(vm/t*100)+'%';if(R)R.style.width=cap(vo/t*100)+'%';};
  duo('msShots',st.shotsMe,st.shotsOpp);
  duo('msOn',st.onMe,st.onOp);
  duo('msCorners',st.cornersMe,st.cornersOpp);
