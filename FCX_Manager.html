@@ -1531,12 +1531,12 @@ input,button,select,textarea{font-family:inherit}
 /* ================================================================
    v18 — coach chip, tickets widget, league stats tabs, my-team highlight
    ================================================================ */
-.coachChip{display:flex;align-items:center;gap:12px;background:linear-gradient(140deg,rgba(245,197,66,.16),rgba(255,255,255,.05) 58%,rgba(46,229,122,.10));border:1px solid rgba(245,197,66,.55);border-radius:18px;padding:7px 20px 7px 10px;cursor:pointer;transition:.22s;color:var(--text);font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12)}
-.coachChip:hover{background:linear-gradient(140deg,rgba(245,197,66,.26),rgba(255,255,255,.08) 58%,rgba(46,229,122,.16));border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.3),0 0 18px rgba(245,197,66,.25)}
-.coachAvatar{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:21px;color:#231a02;background:radial-gradient(circle at 30% 25%,#ffe08a,#f5c542 55%,#d99a16);box-shadow:0 4px 12px rgba(245,197,66,.4);flex-shrink:0}
+.coachChip{display:flex;align-items:center;gap:12px;background:linear-gradient(140deg,rgba(167,139,250,.20),rgba(255,255,255,.05) 58%,rgba(122,90,248,.14));border:1px solid rgba(167,139,250,.6);border-radius:18px;padding:7px 20px 7px 10px;cursor:pointer;transition:.22s;color:var(--text);font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+.coachChip:hover{background:linear-gradient(140deg,rgba(167,139,250,.30),rgba(255,255,255,.08) 58%,rgba(122,90,248,.22));border-color:#c4b0ff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.3),0 0 18px rgba(167,139,250,.35)}
+.coachAvatar{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:21px;color:#231a02;background:radial-gradient(circle at 30% 25%,#d9c9ff,#a78bfa 55%,#7a5af8);box-shadow:0 4px 12px rgba(167,139,250,.45);flex-shrink:0}
 .coachInfo{display:flex;flex-direction:column;align-items:flex-start;line-height:1.35}
 .coachInfo b{font-size:15.5px;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
-.coachInfo small{font-size:11px;color:var(--gold2);white-space:nowrap}
+.coachInfo small{font-size:11px;color:#cfc0ff;white-space:nowrap}
 .statTabs{display:flex;gap:8px;flex-wrap:wrap}
 .statTab{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#cfe0d4;border-radius:99px;padding:9px 22px;font-size:14px;font-weight:bold;transition:.2s;font-family:inherit}
 .statTab:hover{background:rgba(255,255,255,.12)}
@@ -1648,6 +1648,20 @@ input,button,select,textarea{font-family:inherit}
 .coachAvatar img{width:100%;height:100%;object-fit:cover;display:block}
 .formLegend{margin-top:10px;font-size:12px;color:var(--muted)}
 .formLegend .formDot{margin:0 3px}
+
+/* ---- v18e: purple coach chip, modern management desk, sticky bars z900 ---- */
+.mgrHead{padding:13px 15px;border-radius:16px;background:linear-gradient(135deg,rgba(167,139,250,.20),rgba(255,255,255,.06) 55%,rgba(245,197,66,.12));border:1px solid rgba(167,139,250,.4)}
+.mgrHead .mgrAvatar{box-shadow:0 6px 20px rgba(167,139,250,.35)}
+.mgrCard .mgrTiles .mgrTile{background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(0,0,0,.26));transition:.18s}
+.mgrCard .mgrTiles .mgrTile:hover{border-color:rgba(167,139,250,.5);transform:translateY(-2px)}
+.careerList{counter-reset:ach}
+.careerList .achRow{position:relative;border-radius:14px;padding:11px 14px 11px 56px;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(0,0,0,.24))}
+.careerList .achRow::before{counter-increment:ach;content:counter(ach,decimal);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:var(--muted);background:rgba(0,0,0,.35);border:1px solid var(--line);direction:ltr}
+.careerList .achRow.done::before{color:#04240f;background:linear-gradient(135deg,#5cff9d,#12b76a);border-color:transparent;box-shadow:0 3px 10px rgba(18,183,106,.35)}
+.careerList .achRow.done{border-color:rgba(46,229,122,.55)}
+.careerList .achRow:not(.done):hover{opacity:.9;border-color:rgba(167,139,250,.5)}
+.careerList .achRow .astatus{margin-right:auto;font-size:10.5px;white-space:nowrap}
+#sec-squad .sectionVisual,#sec-fixtures .fixturesVisual,.marketHeadCard,#sec-stadium .sectionVisual{z-index:900}
 
 /* ---- v18d: squad bar, crest sizing, dock slim, weeks grid 3 ---- */
 #sec-squad .sectionVisual{min-height:0;padding:9px 14px;margin-bottom:10px;position:sticky;top:8px;z-index:8;display:block;box-shadow:0 14px 30px rgba(0,0,0,.35)}
@@ -1852,7 +1866,7 @@ input,button,select,textarea{font-family:inherit}
 
     <!-- CAREER -->
     <section id="sec-career" class="page">
-      <div class="sectionVisual trophyVisual"><img src="assets/images/club-trophy.jpg" alt="جام قهرمانی و تجهیزات باشگاه در دفتر مدیریت" loading="lazy" width="1440" height="900"><div><span class="eyebrow">BUILD A LEGACY</span><h3>جای تو در تالار افتخارات</h3><p>مسیر مربیگری، دستاوردها و جام‌هایی که داستان تو را می‌نویسند.</p></div><span class="visualTag">CAREER / HONOURS</span></div>
+      <div class="sectionVisual trophyVisual"><img src="assets/images/club-trophy.jpg" alt="جام قهرمانی روی میز مدیریت باشگاه" loading="lazy" width="1440" height="900"><div><span class="eyebrow">MANAGEMENT DESK</span><h3>میز مدیریت</h3><p>پروفایل تو، دستاوردها و تاریخچهٔ باشگاه در یک میز شیک.</p></div><span class="visualTag">CAREER / HONOURS</span></div>
       <div class="careerGrid">
         <div class="card"><h3>👤 کارنامهٔ مربیگری</h3><div id="careerInfo"></div></div>
         <div class="card"><h3>🏅 افتخارات و دستاوردها</h3><div id="achieveList"></div></div>
@@ -2793,7 +2807,7 @@ function renderDashboard(){
      <div class="nextVs">
        <div>${crestSVG(isHome?me:opp,116)}<div class="tn">${isHome?me.name:opp.name}</div><div class="tnStr"><b>${fa(Math.round((isHome?myS:opS).ovr))}</b> امتیاز کلی</div></div>
        <div class="vsBadge">⚔️</div>
-       <div>${crestSVG(isHome?opp:me,84)}<div class="tn">${isHome?opp.name:me.name}</div><div class="muted" style="font-size:12.5px">قدرت: ${fa(Math.round((isHome?opS:myS).ovr))}</div></div>
+       <div>${crestSVG(isHome?opp:me,116)}<div class="tn">${isHome?opp.name:me.name}</div><div class="tnStr"><b>${fa(Math.round((isHome?opS:myS).ovr))}</b> امتیاز کلی</div></div>
      </div>
 
      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
@@ -3425,16 +3439,27 @@ function renderCareer(){
    </div>
  </div>`;
  const sc0=allScorers()[0];
+ const gkBest=myTeam().players.filter(p=>p.pos==='GK').reduce((m,p)=>Math.max(m,p.clean||0),0);
  const ach=[
   {icon:'🎉',name:'اولین پیروزی',desc:'اولین بازی لیگ را ببر',done:cs.w>=1},
   {icon:'🔥',name:'آتشین',desc:'۳ برد پیاپی داشته باش',done:(S.bestStreak||0)>=3},
+  {icon:'🌋',name:'موج برنده',desc:'۵ برد پیاپی داشته باش',done:(S.bestStreak||0)>=5},
+  {icon:'⚡',name:'بی‌توقف',desc:'۱۰ برد پیاپی داشته باش',done:(S.bestStreak||0)>=10},
+  {icon:'📈',name:'صدرنشینی',desc:'یک هفته صدرنشین لیگ باش',done:S.week>1&&myPosition()===1},
   {icon:'👑',name:'قهرمان لیگ',desc:'لیگ برتر ایران را فتح کن',done:(S.leagueTitles||0)>=1},
+  {icon:'🏛️',name:'سلسله قهرمانی',desc:'دو قهرمانی لیگ جمع کن',done:(S.leagueTitles||0)>=2},
   {icon:'🏆',name:'قهرمان جام',desc:'جام حذفی را ببر',done:(S.cupTitles||0)>=1},
+  {icon:'🏆',name:'جام‌باز',desc:'دو جام حذفی جمع کن',done:(S.cupTitles||0)>=2},
   {icon:'🎯',name:'آقای گل‌ساز',desc:'بازیکنی از تیمت آقای گل لیگ شود',done:!!(sc0&&sc0.t.id===S.myTeamId)},
   {icon:'⚽',name:'خط حملهٔ آتشین',desc:'در یک فصل ۵۰ گل بزنی',done:me.gf>=50},
-  {icon:'🧤',name:'دیوار دفاعی',desc:'دروازه‌بان تیمت ۵ کلین‌شیت داشته باشد',done:myTeam().players.some(p=>p.pos==='GK'&&(p.clean||0)>=5)},
+  {icon:'💥',name:'ماشین گل',desc:'در یک فصل ۷۵ گل بزنی',done:me.gf>=75},
+  {icon:'🛡️',name:'حصار امتیاز',desc:'در یک فصل ۶۰ امتیاز بگیر',done:me.pts>=60},
+  {icon:'🧤',name:'دیوار دفاعی',desc:'دروازه‌بان تیمت ۵ کلین‌شیت داشته باشد',done:gkBest>=5},
+  {icon:'🚧',name:'صدامحکم',desc:'دروازه‌بان تیمت ۱۰ کلین‌شیت داشته باشد',done:gkBest>=10},
   {icon:'💰',name:'مدیر ثروتمند',desc:'بودجهٔ باشگاه به ۱۵۰ میلیارد برسد',done:S.budget>=150},
-  {icon:'⭐',name:'ستاره‌ساز',desc:'بازیکنی با پتانسیل ۹۰+ داشته باشی',done:myTeam().players.some(p=>(p.pot||0)>=90)}
+  {icon:'🏦',name:'امپراتوری مالی',desc:'بودجهٔ باشگاه به ۳۰۰ میلیارد برسد',done:S.budget>=300},
+  {icon:'⭐',name:'ستاره‌ساز',desc:'بازیکنی با پتانسیل ۹۰+ داشته باشی',done:myTeam().players.some(p=>(p.pot||0)>=90)},
+  {icon:'💎',name:'الماس خام',desc:'بازیکنی با پتانسیل ۹۵+ داشته باشی',done:myTeam().players.some(p=>(p.pot||0)>=95)}
  ];
  $('achieveList').innerHTML='<div class="careerList">'+ach.map(a=>`<div class="achRow ${a.done?'done':''}"><span class="ai">${a.icon}</span><div style="flex:1;min-width:0"><div class="an">${a.name}</div><div class="ad">${a.desc}</div></div><span class="astatus">${a.done?'✅ کسب شد':'🔒 قفل'}</span></div>`).join('')+'</div>';
  const hist=[];
