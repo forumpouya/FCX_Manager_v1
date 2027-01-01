@@ -235,7 +235,7 @@ test('suggested formations sit below the pitch in a scrollable row',()=>{
  assert.match(row,/overflow-x:auto/);
  const card=html.slice(html.lastIndexOf('#tacticBtns .tacCard{')).split('}')[0];
  const width=Number((card.match(/flex:0 0 (\d+)px/)||[])[1]);
- assert.ok(width>=70&&width<=100,`the system cards must stay small, found ${width}px`);
+ assert.ok(width>=56&&width<=100,`the system cards must stay small, found ${width}px`);
  assert.match(card,/width:\d+px/);
  // The dock belongs below the pitch and inside its column, so a narrow
  // pitch can scroll the systems instead of stretching the whole page.

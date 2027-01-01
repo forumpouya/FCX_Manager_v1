@@ -1343,7 +1343,7 @@ input,button,select,textarea{font-family:inherit}
 .stadiumSettings .rowFlex{flex-wrap:wrap}
 .stadiumSettings .rowFlex .inp{min-width:100%!important;min-height:36px}
 .stadiumUpgradesCard h4{font-size:13px!important;color:#f5c542!important;margin:0 0 10px!important}
-.stadiumUpgradesCard .shopGrid{grid-template-columns:1fr;gap:8px;margin-top:0!important}
+.stadiumUpgradesCard .shopGrid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin-top:0!important}
 .stadiumUpgradesCard .shopCard{padding:10px;border-radius:11px;background:#091722}
 .stadiumUpgradesCard .shopDesc{font-size:10px;line-height:1.6}
 
@@ -1529,14 +1529,14 @@ input,button,select,textarea{font-family:inherit}
 #sec-dashboard .newsCard{flex:1 1 0}
 #sec-dashboard .newsScroll{min-height:0;max-height:none}
 /* ================================================================
-   v18 — coach chip, tickets pill, league stats tabs, my-team highlight
+   v18 — coach chip, tickets widget, league stats tabs, my-team highlight
    ================================================================ */
-.coachChip{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid rgba(245,197,66,.45);border-radius:99px;padding:4px 14px 4px 5px;cursor:pointer;transition:.2s;color:var(--text);font-family:inherit}
-.coachChip:hover{background:rgba(245,197,66,.15);border-color:var(--gold);transform:translateY(-1px)}
-.coachAvatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#231a02;background:radial-gradient(circle at 30% 25%,#ffe08a,#f5c542 55%,#d99a16);box-shadow:0 3px 10px rgba(245,197,66,.35);flex-shrink:0}
-.coachInfo{display:flex;flex-direction:column;align-items:flex-start;line-height:1.3}
-.coachInfo b{font-size:13px;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
-.coachInfo small{font-size:10px;color:var(--gold2);white-space:nowrap}
+.coachChip{display:flex;align-items:center;gap:12px;background:linear-gradient(140deg,rgba(245,197,66,.16),rgba(255,255,255,.05) 58%,rgba(46,229,122,.10));border:1px solid rgba(245,197,66,.55);border-radius:18px;padding:7px 20px 7px 10px;cursor:pointer;transition:.22s;color:var(--text);font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+.coachChip:hover{background:linear-gradient(140deg,rgba(245,197,66,.26),rgba(255,255,255,.08) 58%,rgba(46,229,122,.16));border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.3),0 0 18px rgba(245,197,66,.25)}
+.coachAvatar{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:21px;color:#231a02;background:radial-gradient(circle at 30% 25%,#ffe08a,#f5c542 55%,#d99a16);box-shadow:0 4px 12px rgba(245,197,66,.4);flex-shrink:0}
+.coachInfo{display:flex;flex-direction:column;align-items:flex-start;line-height:1.35}
+.coachInfo b{font-size:15.5px;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.coachInfo small{font-size:11px;color:var(--gold2);white-space:nowrap}
 .statTabs{display:flex;gap:8px;flex-wrap:wrap}
 .statTab{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#cfe0d4;border-radius:99px;padding:9px 22px;font-size:14px;font-weight:bold;transition:.2s;font-family:inherit}
 .statTab:hover{background:rgba(255,255,255,.12)}
@@ -1552,6 +1552,33 @@ input,button,select,textarea{font-family:inherit}
 .formationInfoCard .statusPanel .ring{max-width:50px}
 .formationInfoCard .strengthExplain{margin:8px 0 0;padding:6px 9px;font-size:9.5px;line-height:1.6}
 .formationInfoCard .statusPanel{margin-top:8px}
+
+/* ---- v18b: ticket widget, tactics slider, stadium layout ---- */
+.ticketWidget{display:flex;flex-direction:column;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 12px;min-width:176px}
+.twHead{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted)}
+.twHead b{color:var(--gold2);font-size:12.5px;white-space:nowrap}
+.twCells{display:flex;gap:3px;direction:rtl}
+.tkCell{flex:1;height:12px;border-radius:3px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);transition:.3s}
+.tkCell.on{background:linear-gradient(180deg,#5cff9d,#12b76a);border-color:transparent;box-shadow:0 0 6px rgba(46,229,122,.5)}
+.twTimer{display:flex;align-items:center;gap:7px}
+.twTimerBar{flex:1;height:4px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}
+.twTimerBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5c542,#ffe08a);transition:width 1s linear}
+.twTimer span{font-size:9.5px;color:var(--muted);white-space:nowrap;min-width:88px;text-align:left}
+.btnTicketTag{display:inline-block;background:rgba(0,0,0,.22);border-radius:8px;padding:1px 8px;font-size:11.5px;margin-right:6px;vertical-align:1px}
+.ticketNote{font-size:12px;color:var(--muted);text-align:center;margin-top:9px;line-height:1.8}
+.tacticSlider{display:flex;align-items:center;gap:7px;direction:ltr}
+.tacticSlider .sldBtn{flex:0 0 30px;width:30px;height:58px;border-radius:10px;font-size:17px}
+.tacticSlider .sldBtn:hover{background:rgba(245,197,66,.2);border-color:var(--gold)}
+#sec-formation #tacticBtns{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 7px}
+#sec-formation #tacticBtns .tacCard{flex:0 0 62px;width:62px;min-width:62px;padding:4px 3px 6px;border-radius:9px;gap:2px;background:linear-gradient(170deg,#13291f,#0c1a22);border-color:#9fc4d126;box-shadow:0 3px 10px #0003}
+#sec-formation #tacticBtns .tacCard.on{box-shadow:0 0 0 2px rgba(245,197,66,.3),0 0 14px rgba(245,197,66,.28)}
+#sec-formation #tacticBtns .tacCard b{font-size:11px}
+#sec-formation #tacticBtns .tacCard small{font-size:7.5px;line-height:1.25}
+#sec-formation #tacticBtns .miniPitch{border-radius:5px}
+#sec-formation #tacticBtns .miniPitch i{width:5px;height:5px;margin:-2.5px 0 0 -2.5px}
+.stadiumLayout{align-items:stretch}
+.stadiumSettings{display:flex;flex-direction:column;min-width:0}
+.stadiumSettings .stadiumSettingsCard{flex:1 1 auto;display:flex;flex-direction:column}
 
 </style>
 </head>
@@ -1639,15 +1666,18 @@ input,button,select,textarea{font-family:inherit}
     <div class="topbar">
       <h2 id="pageTitle">🏠 داشبورد باشگاه</h2>
       <div class="pills">
-        <button class="coachChip" id="coachChip" onclick="showSection('career')" title="کارنامهٔ مربی">
-          <span class="coachAvatar" id="coachAvatar">م</span>
-          <span class="coachInfo"><b id="coachName">مدیر باشگاه</b><small>👑 کارنامهٔ مربی</small></span>
-        </button>
         <span class="pill">📅 هفتهٔ <b id="topWeek">۱</b> از <span id="topTotal">۳۴</span></span>
         <span class="pill">🎯 رتبهٔ لیگ: <b id="topPos">—</b></span>
-        <span class="pill">📋 سیستم: <b id="topTactic" dir="ltr" style="unicode-bidi:isolate">4-3-3</b></span>
-        <span class="pill" title="هر بازی یک تیکت مصرف می‌کند؛ هر ۱ دقیقه یک تیکت شارژ می‌شود">🎟️ تیکت: <b id="topTickets">۱۰</b></span>
+        <div class="ticketWidget" id="ticketWidget" title="هر بازی یک تیکت مصرف می‌کند؛ هر ۱ دقیقه یک تیکت شارژ می‌شود">
+          <div class="twHead"><span>🎟️ تیکت بازی</span><b id="topTickets">۱۰ از ۱۰</b></div>
+          <div class="twCells" id="ticketCells"></div>
+          <div class="twTimer"><div class="twTimerBar"><i id="ticketTimerFill"></i></div><span id="ticketTimerTxt">شارژ بعدی: ۶۰ ثانیه</span></div>
+        </div>
       </div>
+      <button class="coachChip" id="coachChip" onclick="showSection('career')" title="کارنامهٔ مربی ـ پروفایل من">
+        <span class="coachAvatar" id="coachAvatar">م</span>
+        <span class="coachInfo"><b id="coachName">مدیر باشگاه</b><small>👑 کارنامهٔ مربی ـ مشاهدهٔ پروفایل</small></span>
+      </button>
     </div>
 
     <!-- DASHBOARD -->
@@ -1667,9 +1697,7 @@ input,button,select,textarea{font-family:inherit}
       </div>
       <div class="grid2 dashStats">
         <div class="card"><h3>🏆 جدول لیگ (خلاصه)</h3><div id="miniTable"></div></div>
-        <div class="card"><h3>⚽ آقای گل‌های لیگ</h3><div id="scorerList"></div></div>
-        <div class="card"><h3>🎯 آقای پاس گل‌های لیگ</h3><div id="assistList"></div></div>
-        <div class="card"><h3>🧤 بهترین دروازه‌بان‌ها (کلین‌شیت)</h3><div id="cleanList"></div></div>
+        <div class="card"><h3>⚽ آقای گل‌های لیگ</h3><div id="scorerList"></div><button class="btnGhost btn" style="margin-top:12px;width:100%" onclick="openLeagueStats()">مشاهدهٔ آمار کامل بازیکنان 🏆</button></div>
       </div>
       <div class="grid2 trainRow dashTrain">
         <div class="card">
@@ -1720,7 +1748,11 @@ input,button,select,textarea{font-family:inherit}
           <p class="formationHint">💡 جایگاه‌ها ثابته؛ برای تعویض، بازیکن رو <b>بکش</b> و روی هم‌تیمی روی زمین یا روی نیمکت رها کن.</p>
           <div class="formationSystemsDock">
             <div class="formationDockHead"><div><span class="eyebrow">SYSTEMS / FORMATIONS</span><h3>سیستم‌های پیشنهادی</h3></div><span>برای دیدن همهٔ سیستم‌ها، ردیف را کنار بکش</span></div>
-            <div class="tacticBtns" id="tacticBtns" tabindex="0" aria-label="سیستم‌های پیشنهادی ترکیب"></div>
+            <div class="tacticSlider">
+              <button class="sldBtn" onclick="slideTactics(-1)" aria-label="سیستم‌های قبلی">‹</button>
+              <div class="tacticBtns" id="tacticBtns" tabindex="0" aria-label="سیستم‌های پیشنهادی ترکیب"></div>
+              <button class="sldBtn" onclick="slideTactics(1)" aria-label="سیستم‌های بعدی">›</button>
+            </div>
           </div>
         </div>
         <div class="formationSide">
@@ -1842,10 +1874,6 @@ input,button,select,textarea{font-family:inherit}
           </div>
         </div>
           </div>
-          <div class="card stadiumUpgradesCard">
-        <h4 style="font-size:14px;color:var(--muted);margin:18px 0 10px">🛒 ارتقاهای استادیوم</h4>
-                <div class="shopGrid" id="stadiumShopGrid" style="margin-top:6px"></div>
-          </div>
         </div>
         <div class="stadiumShowcase">
           <div class="card stadiumMainCard">
@@ -1864,6 +1892,10 @@ input,button,select,textarea{font-family:inherit}
         </div>
           </div>
         </div>
+      </div>
+      <div class="card stadiumUpgradesCard" style="margin-top:16px">
+        <h4 style="font-size:14px;color:var(--muted);margin:0 0 12px">🛒 ارتقاهای استادیوم</h4>
+        <div class="shopGrid" id="stadiumShopGrid"></div>
       </div>
     </section>
 
@@ -2082,13 +2114,30 @@ const SKINS=['#ffd9b3','#f6cf9f','#eec27f','#deb887','#c68642','#a06a3a'];
 const HAIRS=['#1a120b','#2b1a0e','#4a2c15','#6b4226','#8a5a2b','#111111','#3a3a3a'];
 const FORMATIONS={
  '4-3-3':{def:4,mid:3,fwd:3,label:'حمله‌ای و سرعتی'},
+ '4-3-3B':{def:4,mid:3,fwd:3,label:'پرس بالا ـ وینگر تیز'},
  '4-4-2':{def:4,mid:4,fwd:2,label:'متعادل و کلاسیک'},
+ '4-4-2B':{def:4,mid:4,fwd:2,label:'بازی مستقیم'},
+ '4-5-1':{def:4,mid:5,fwd:1,label:'کنترل ـ ضدحمله'},
  '4-2-3-1':{def:4,mid:5,fwd:1,label:'کنترل میانهٔ میدان'},
- '3-5-2':{def:3,mid:5,fwd:2,label:'مالکیت توپ بالا'},
- '5-3-2':{def:5,mid:3,fwd:2,label:'دفاع مستحکم'},
- '3-4-3':{def:3,mid:4,fwd:3,label:'هجومی و پهن'},
  '4-1-4-1':{def:4,mid:5,fwd:1,label:'کنترل و ضدحمله'},
- '5-4-1':{def:5,mid:4,fwd:1,label:'فوق دفاعی'}
+ '4-2-4A':{def:4,mid:2,fwd:4,label:'هجومی ـ چهار مهاجم'},
+ '4-2-4B':{def:4,mid:2,fwd:4,label:'آل‌اوت اتک ـ ریسک بالا'},
+ '3-5-2':{def:3,mid:5,fwd:2,label:'مالکیت توپ بالا'},
+ '3-4-3':{def:3,mid:4,fwd:3,label:'هجومی و پهن'},
+ '3-4-3B':{def:3,mid:4,fwd:3,label:'فشار تمام‌عیار'},
+ '3-3-4A':{def:3,mid:3,fwd:4,label:'هجوم از جناحین'},
+ '3-3-4B':{def:3,mid:3,fwd:4,label:'شوت از هر جا'},
+ '3-2-5':{def:3,mid:2,fwd:5,label:'همه‌تهاجمی ـ آخرین برگ'},
+ '3-2-3-2':{def:3,mid:5,fwd:2,label:'الماس تهاجمی'},
+ '3-3-2-2':{def:3,mid:5,fwd:2,label:'دو زوج مهاجم'},
+ '5-3-2':{def:5,mid:3,fwd:2,label:'دفاع مستحکم'},
+ '5-2-3A':{def:5,mid:2,fwd:3,label:'ضدهاجم ـ سه وینگر'},
+ '5-2-3B':{def:5,mid:2,fwd:3,label:'انتقال سریع'},
+ '5-3-1-1':{def:5,mid:4,fwd:1,label:'دفاع خشن ـ گیره'},
+ '5-4-1':{def:5,mid:4,fwd:1,label:'فوق دفاعی'},
+ '5-4-1B':{def:5,mid:4,fwd:1,label:'جنگندگی مضاعف'},
+ '6-3-1A':{def:6,mid:3,fwd:1,label:'قطار دفاعی'},
+ '6-3-1B':{def:6,mid:3,fwd:1,label:'حفظ نتیجه'}
 };
 /* Lines per formation: [players, depth]. Coordinates are generated so every system is evenly spaced. */
 /* Real kits: home strip, away strip and keeper strip for every league club. */
@@ -2129,8 +2178,8 @@ function kitFor(team,isHome,index){
  return {shirt,trim,shorts:kitShade(shirt,-.45),socks:kitShade(trim,-.08),
   gk:gkShirt,light:hexLum(shirt)>.52,gkLight:hexLum(gkShirt)>.52,sash:hexLum(shirt)<.6};
 }
-const FORM_LINES={'4-3-3':[[4,74],[3,52],[3,22]],'4-4-2':[[4,74],[4,52],[2,20]],'4-2-3-1':[[4,74],[2,58],[3,36],[1,14]],'3-5-2':[[3,74],[5,52],[2,20]],'5-3-2':[[5,74],[3,52],[2,20]],'3-4-3':[[3,74],[4,52],[3,20]],'4-1-4-1':[[4,74],[1,60],[4,38],[1,14]],'5-4-1':[[5,74],[4,50],[1,18]]};
-const LINE_GAP={1:0,2:36,3:26,4:22,5:20};
+const FORM_LINES={'4-3-3':[[4,74],[3,52],[3,22]],'4-3-3B':[[4,74],[3,58],[3,16]],'4-4-2':[[4,74],[4,52],[2,20]],'4-4-2B':[[4,74],[4,56],[2,16]],'4-5-1':[[4,74],[5,50],[1,16]],'4-2-3-1':[[4,74],[2,58],[3,36],[1,14]],'4-1-4-1':[[4,74],[1,60],[4,38],[1,14]],'4-2-4A':[[4,74],[2,54],[4,18]],'4-2-4B':[[4,74],[2,60],[4,12]],'3-5-2':[[3,74],[5,52],[2,20]],'3-4-3':[[3,74],[4,52],[3,20]],'3-4-3B':[[3,74],[4,58],[3,14]],'3-3-4A':[[3,74],[3,52],[4,20]],'3-3-4B':[[3,74],[3,58],[4,12]],'3-2-5':[[3,74],[2,54],[5,18]],'3-2-3-2':[[3,74],[2,56],[3,36],[2,16]],'3-3-2-2':[[3,74],[3,54],[2,34],[2,16]],'5-3-2':[[5,74],[3,52],[2,20]],'5-2-3A':[[5,74],[2,52],[3,18]],'5-2-3B':[[5,74],[2,58],[3,12]],'5-3-1-1':[[5,74],[3,52],[1,32],[1,14]],'5-4-1':[[5,74],[4,50],[1,18]],'5-4-1B':[[5,74],[4,56],[1,12]],'6-3-1A':[[6,76],[3,50],[1,16]],'6-3-1B':[[6,76],[3,56],[1,12]]};
+const LINE_GAP={1:0,2:36,3:26,4:22,5:20,6:18};
 function buildCoords(f){const out=[[50,90]];for(const [n,dp] of FORM_LINES[f]){for(let i=0;i<n;i++)out.push([+(50+(i-(n-1)/2)*LINE_GAP[n]).toFixed(1),dp])}return out}
 const COORDS={};for(const f of Object.keys(FORMATIONS))COORDS[f]=buildCoords(f);
 function makeStats(pos,rating,R){
@@ -2308,7 +2357,7 @@ function newGameState(teamIdx,manager){
  const teams=TEAMS_DATA.map((t,i)=>({...t,id:i,players:buildSquad(i),played:0,won:0,drawn:0,lost:0,gf:0,ga:0,pts:0}));
  const budget=Math.round(150-TEAMS_DATA[teamIdx].rating*0.85);
  return {
-   myTeamId:teamIdx, manager:manager||'مدیر باشگاه', budget, week:1, tickets:10,
+   myTeamId:teamIdx, manager:manager||'مدیر باشگاه', budget, week:1, tickets:10, ticketLastAt:Date.now(),
    tactic:'4-3-3', teams, fixtures:generateFixtures(),
    news:[{txt:`🔥 دوران مربیگری در ${TEAMS_DATA[teamIdx].name} شروع شد! هواداران منتظر قهرمانی‌اند.`,week:1},{txt:'📊 عکس، سن، قد و مشخصات واقعی بازیکنان از فوتبال ۱۱ به‌روز شده؛ اما آمار گل، بازی و آقای گل داخل این بازی فقط از مسابقه‌هایی حساب می‌شه که خودت اینجا بازی می‌کنی!',week:1}],
    buff:{att:0,def:0,team:0}, packWeek:0, streak:0, trophies:0, season:1,
@@ -2494,6 +2543,8 @@ function ensureDefaults(){
  if(!S)return;
  if(S.fans==null)S.fans=55;
  if(S.tickets==null)S.tickets=10;
+ if(S.ticketLastAt==null)S.ticketLastAt=Date.now();
+ if(S.tickets<10){const miss=Math.floor((Date.now()-S.ticketLastAt)/60000);if(miss>0){S.tickets=Math.min(10,S.tickets+miss);S.ticketLastAt+=miss*60000;if(S.tickets>=10)S.ticketLastAt=Date.now()}}
  S.inventory=S.inventory||{};
  S.facilities=Object.assign({training:1,stadium:1,medical:1,academy:1},S.facilities||{});
  if(S.trainingsThisWeek==null)S.trainingsThisWeek=0;
@@ -2538,7 +2589,24 @@ function setDuty(pid,d){
 function updateTopbarExtras(){
  const cn=$('coachName');if(cn)cn.textContent=S.manager||'مدیر باشگاه';
  const ca=$('coachAvatar');if(ca)ca.textContent=(S.manager||'مدیر باشگاه').trim().charAt(0)||'م';
- const tk=$('topTickets');if(tk)tk.textContent=fa(S.tickets==null?10:S.tickets);
+}
+function ticketSecLeft(){
+ if(!S)return 0;
+ if((S.tickets==null?10:S.tickets)>=10)return 0;
+ return Math.max(0,Math.ceil(((S.ticketLastAt||Date.now())+60000-Date.now())/1000));
+}
+function updateTicketUI(){
+ if(!S)return;
+ const tk=S.tickets==null?10:S.tickets;
+ const cnt=$('topTickets');if(cnt)cnt.textContent=fa(tk)+' از ۱۰';
+ const cells=$('ticketCells');
+ if(cells){let h='';for(let i=0;i<10;i++)h+=`<span class="tkCell${i<tk?' on':''}"></span>`;cells.innerHTML=h}
+ const sec=ticketSecLeft();
+ const txt=$('ticketTimerTxt');if(txt)txt.textContent=tk>=10?'پر است ✅':`شارژ بعدی: ${fa(sec)} ثانیه`;
+ const fill=$('ticketTimerFill');if(fill)fill.style.width=(tk>=10?100:Math.round((1-sec/60)*100))+'%';
+ document.querySelectorAll('.nextMatch .btnGreen').forEach(b=>{b.disabled=tk<=0;b.style.opacity=tk<=0?'.45':''});
+ const note=$('ticketNote');
+ if(note)note.innerHTML=`🎟️ این بازی <b>۱ تیکت</b> مصرف می‌کنه ـ الان <b class="gold">${fa(tk)} از ۱۰</b> تیکت داری${tk<10?` ـ شارژ بعدی: ${fa(sec)} ثانیه`:' ـ تیکت‌هات پر است'}${tk<=0?' ـ <b style="color:#ff8a8a">صبر کن تا تیکت شارژ بشه</b>':''}`;
 }
 function renderAll(){
  if(!S)return;
@@ -2550,7 +2618,6 @@ function renderAll(){
  $('sideBudgetVal').textContent=fmtB(S.budget);
  $('topWeek').textContent=fa(Math.min(S.week,totalRounds()));$('topTotal').textContent=fa(totalRounds());
  $('topPos').textContent=S.week>1?fa(myPosition()):'—';
- $('topTactic').textContent=fa(S.tactic);
  renderDashboard();renderSquad();renderFormation();renderMarket();renderLeague();renderFixtures();renderStadiumCard();updateTopbarExtras();
  save();
 }
@@ -2636,8 +2703,9 @@ function renderDashboard(){
        <span class="pill">🛡️ دفاع تو: <b>${fa(myS.def)}</b> ـ حملهٔ حریف: <b>${fa(opS.att)}</b></span>
      </div>
      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
-       <button class="btn btnGreen" onclick="openMatch(false)" style="font-size:16px;padding:14px 34px">▶️ شروع بازی</button>
+       <button class="btn btnGreen" onclick="openMatch(false)" style="font-size:16px;padding:14px 34px">▶️ شروع بازی <span class="btnTicketTag">🎟️ −۱</span></button>
      </div>
+     <div class="ticketNote" id="ticketNote"></div>
      <p class="muted" style="font-size:12.5px;margin-top:10px">در بازی زنده می‌تونی وسط مسابقه تاکتیک رو از دفاعی به حمله‌ای تغییر بدی!</p>
    </div>`;
  }
@@ -2815,6 +2883,7 @@ function renderFormation(){
  $('benchList').querySelectorAll('.benchItem').forEach(el=>{el.onpointerdown=ev=>startSwapDrag(ev,el,{kind:'bench',id:+el.dataset.id})});
 }
 function slideBench(d){const el=$('benchSlider');if(el)el.scrollBy({left:d*240,behavior:'smooth'})}
+function slideTactics(d){const el=$('tacticBtns');if(el)el.scrollBy({left:d*320,behavior:'smooth'})}
 function startSwapDrag(ev,el,src){
  if(ev.button!==undefined&&ev.button!==0)return;
  ev.preventDefault();
@@ -3022,6 +3091,7 @@ function renderLeague(){
  const _a=$('lgAssists');if(_a)_a.innerHTML=statListHTML(allAssists(),'🎯',15,'هنوز پاس گلی ثبت نشده!');
  const _c=$('lgCleans');if(_c)_c.innerHTML=statListHTML(allKeepers(),'🧤',15,'هنوز هیچ دروازه‌بانی کلین‌شیت نکرده!');
 }
+function openLeagueStats(){showSection('league');showLeagueTab('stats')}
 function showLeagueTab(t){
  const bt=$('leagueTabTable'),bs=$('leagueTabStats');
  if(!bt||!bs)return;
@@ -3717,7 +3787,9 @@ function openMatch(quick){
  const fx=cupFxOverride||currentFixture();cupFxOverride=null;
  if(!fx||fx.played){toast('⚠️ مسابقه‌ای برای این هفته نیست');return}
  if((S.tickets||0)<=0){toast('🎟️ تیکتی برای شروع بازی نمونده! هر ۱ دقیقه یک تیکت شارژ می‌شه.');return}
- S.tickets=Math.max(0,(S.tickets||0)-1);const _tk=$('topTickets');if(_tk)_tk.textContent=fa(S.tickets);
+ const wasFull=(S.tickets||0)>=10;
+ S.tickets=Math.max(0,(S.tickets||0)-1);if(wasFull)S.ticketLastAt=Date.now();
+ updateTicketUI();
  toast(`🎟️ یک تیکت مصرف شد ـ باقی‌مانده: ${fa(S.tickets)}`);
  const me=myTeam(),opp=teamById(fx.home===S.myTeamId?fx.away:fx.home);
  const oppTactic=pick(Object.keys(FORMATIONS));
@@ -4244,8 +4316,17 @@ renderTeamPicker();
 $('fullTimeModal').addEventListener('cancel',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fullTimeModal').open)closePlayer()});
 $('managerName').addEventListener('keydown',e=>{if(e.key==='Enter'&&selectedTeamIdx!==null)startNewGame()});
-/* Tickets: +1 charge per minute up to 10 */
-setInterval(()=>{if(!S||S.tickets==null)return;if(S.tickets<10){S.tickets++;const el=$('topTickets');if(el)el.textContent=fa(S.tickets);save();}},60000);
+/* Tickets: +1 charge per minute up to 10; live widget refresh every second */
+setInterval(()=>{
+ if(!S)return;
+ S.tickets=S.tickets==null?10:S.tickets;
+ if(S.tickets<10){
+   const last=S.ticketLastAt||Date.now();
+   const miss=Math.floor((Date.now()-last)/60000);
+   if(miss>0){S.tickets=Math.min(10,S.tickets+miss);S.ticketLastAt=last+miss*60000;if(S.tickets>=10)S.ticketLastAt=Date.now();save()}
+ }
+ updateTicketUI();
+},1000);
 </script>
 </body>
 </html>
