@@ -1759,6 +1759,130 @@ input,button,select,textarea{font-family:inherit}
 @media(max-width:820px){.landingFeatures{grid-template-columns:minmax(0,1fr)}.featCard img{height:150px}}
 @media(prefers-reduced-motion:reduce){.landingHero::before{animation:none}.featCard img{transition:none}}
 
+/* ================================================================
+   v21 — spacious broadcast match-stats + substitution centre
+   ================================================================ */
+
+/* Wider side rail so stats breathe (pitch keeps the rest). */
+#matchOverlay .matchStage{display:grid;grid-template-columns:clamp(380px,36vw,460px) minmax(0,1fr);gap:16px;align-items:start}
+#matchOverlay .matchStage>.stageMain{grid-column:2;grid-row:1;min-width:0}
+#matchOverlay .matchStage>.sideColumn{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:14px;min-width:0;align-content:start}
+#matchOverlay .sideColumn .matchInsights{padding:14px!important;border-radius:14px!important}
+#matchOverlay .sideColumn .matchInsights .insightHeading{margin-bottom:12px}
+#matchOverlay .sideColumn .matchInsights .commentary{height:180px;min-height:180px;max-height:180px;flex:0 0 auto;overflow-y:auto;font-size:11.5px;line-height:1.8}
+
+/* --- Match stats: broadcast board --- */
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2{display:block!important;padding:16px!important;border:1px solid #a8c7d426!important;border-radius:16px!important;background:linear-gradient(160deg,#10263a,#0a1622)!important;box-shadow:inset 0 1px 0 #ffffff0d,0 10px 26px #0004;margin:0 0 14px!important;direction:rtl}
+.msHeadV2{display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);align-items:center;gap:10px;margin-bottom:12px}
+.msTeamV2{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#eef6fb;min-width:0}
+.msTeamV2>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msTeamMe{justify-content:flex-start}
+.msTeamOpp{justify-content:flex-end}
+.msDonutV2{width:96px;height:96px;position:relative;flex-shrink:0;justify-self:center}
+.msDonutV2 .msDonutRing{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#2ee57a 0 50%,#ff9f43 50% 100%);-webkit-mask:radial-gradient(circle at center,transparent 0 60%,#000 61%);mask:radial-gradient(circle at center,transparent 0 60%,#000 61%)}
+.msDonutCenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.msDonutCenter b{font-size:19px;line-height:1.1;color:#fff;text-shadow:0 2px 8px #000}
+.msDonutCenter small{font-size:9px;color:#9fb7c6}
+.msPossSplit{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#07111e;border:1px solid #ffffff14;margin-bottom:8px}
+.msPossMeBar{height:100%;width:50%;background:linear-gradient(90deg,#12b76a,#5cff9d);transition:width .5s ease}
+.msPossOppBar{height:100%;flex:1;background:linear-gradient(90deg,#ff9f43,#e8590c)}
+.msPossLabels{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:12px}
+.msPossLbl{font-size:11px;color:#9fb7c6;text-align:center}
+.msGroupLbl{font-size:10.5px;font-weight:800;color:#79c9b2;letter-spacing:.5px;margin:10px 0 6px;display:flex;align-items:center;gap:8px}
+.msGroupLbl::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#2b4256,transparent)}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msStatRow{display:grid;grid-template-columns:38px minmax(0,1fr) 104px minmax(0,1fr) 38px;align-items:center;gap:8px;margin:0 0 7px!important;padding:8px 10px;border:1px solid #a8c7d41c;border-radius:12px;background:linear-gradient(145deg,#122636,#0d1b28)}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msVal{font-size:17px;font-weight:900;color:#eef6fb;text-align:center;min-width:0;line-height:1.2;transition:color .3s,text-shadow .3s}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msVMe{color:#7df1b5}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msVOpp{color:#ffb066}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msVal.lead{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.45)}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msVal:not(.lead){opacity:.72}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msCenterLbl{font-size:11.5px;color:#c9dde9;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:5px}
+.msIco{font-size:13px}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msBar{height:8px;border-radius:99px;background:#07111e;overflow:hidden}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msBar i{display:block;height:100%;width:0;margin-left:auto;background:linear-gradient(270deg,#12b76a,#5cff9d);border-radius:99px;transition:width .5s ease}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msBar.msBarR i{margin-left:0;background:linear-gradient(90deg,#e8590c,#ff9f43)}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msMomBlock{margin-top:12px;padding-top:10px;border-top:1px solid #ffffff14}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msMomBlock .msCenterLbl{font-size:11px}
+#matchOverlay .sideColumn .matchStatsBar.msPanelV2 .momTrack{height:10px}
+
+/* --- Substitution centre: 3-column layout --- */
+#matchOverlay .matchSubDock.subDockV2{width:100%;margin-top:18px;padding:20px;border:1px solid #9fc4d12b;border-radius:20px;background:linear-gradient(145deg,#122535,#0b1824 75%);box-shadow:0 14px 34px #0003;direction:rtl}
+.subDockV2 .subDockHead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.subDockV2 .subDockHead h3{font-size:23px;line-height:1.35;margin:3px 0 5px;color:#f1f8fb}
+.subDockV2 .subDockHead p{font-size:12px;line-height:1.9;color:#91acbb;margin:0;max-width:560px}
+.subCountWrap{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.subDots{display:flex;gap:6px}
+.subDots i{width:14px;height:14px;border-radius:50%;border:2px solid #62d9c1;background:transparent;transition:background .3s,border-color .3s}
+.subDots i.on{background:#2ee57a;border-color:#2ee57a;box-shadow:0 0 10px rgba(46,229,122,.5)}
+.subDots i.used{background:#3a4a56;border-color:#3a4a56;box-shadow:none}
+.subDockGrid{display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);gap:14px;margin-top:16px;align-items:start}
+.subDockV2 .subDockStep{min-width:0;padding:14px;border:1px solid #a8c7d41c;border-radius:16px;background:#091521}
+.subDockV2 .subDockStepHead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.subDockV2 .subDockStepHead b{display:block;font-size:15px;line-height:1.4;color:#edf6fa}
+.subDockV2 .subDockStepHead small{display:block;font-size:10.5px;line-height:1.5;color:#7895a7;margin-top:2px}
+.subStepCount{margin-inline-start:auto;font-size:10px;color:#91acbb;background:#ffffff0a;border:1px solid #ffffff14;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.subDockListV2{display:flex!important;flex-direction:column!important;gap:8px;max-height:360px!important;overflow-y:auto!important;overflow-x:hidden!important;direction:rtl!important;padding:2px 2px 8px!important;scrollbar-width:thin;scrollbar-color:#355466 #091521}
+.subDockListV2::-webkit-scrollbar{width:6px}
+.subDockListV2::-webkit-scrollbar-thumb{background:#355466;border-radius:99px}
+.subDockListV2 .subCard{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:64px;margin:0!important;padding:9px 11px!important;border:1px solid #a8c7d426!important;border-radius:14px!important;background:linear-gradient(145deg,#122636,#0c1925)!important;color:#e8f2f7!important;text-align:right;direction:rtl;font-family:inherit;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+.subDockListV2 .subCard:hover{transform:translateX(-2px);border-color:#f5c54288!important;box-shadow:0 7px 18px #0004}
+.subDockListV2 .subCard.sel{border-color:#f5c542!important;background:linear-gradient(145deg,#3b3520,#182b29)!important;box-shadow:0 0 0 2px #f5c54224,0 8px 20px #0004}
+.subDockListV2 .subCard .mFace{width:52px;height:52px;flex:0 0 52px}
+.subDockListV2 .subCard .mFace .faceWrap,.subDockListV2 .subCard .mFace svg,.subDockListV2 .subCard .mFace img{width:52px;height:52px}
+.subDockListV2 .subCardInfo{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.subDockListV2 .subCardInfo .sn{display:block;font-size:13.5px;line-height:1.4;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subDockListV2 .subCardInfo .sm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10px;line-height:1.4}
+.subDockListV2 .subCardInfo .subMetric{font-size:10px;color:#8da8b8}
+.subDockListV2 .subCardMeta{display:block;font-size:10px;line-height:1.4;color:#91acbb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subDockListV2 .subCard .subSelectMark{flex:0 0 24px;width:24px;height:24px;font-size:15px}
+.subDockListV2 .subCard .sFit{position:static;width:100%;height:5px;margin:0;background:#050d14;border-radius:99px;overflow:hidden}
+.subDockListV2 .subCard .sFit i{display:block;height:100%;background:linear-gradient(90deg,#e03131,#f5c542,#2ee57a)}
+.subDockListV2 .subFitWrap{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.subDockListV2 .subFitLbl{font-size:9px;color:#7895a7}
+
+/* Swap preview panel */
+.subSwapPanel{position:sticky;top:10px;display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #f5c54238;border-radius:16px;background:radial-gradient(circle at 50% 0%,#f5c54214,transparent 65%),linear-gradient(160deg,#132a2e,#0b1824);text-align:center}
+.subSwapTitle{font-size:12px;font-weight:800;color:#ffe08a;letter-spacing:.5px}
+.subSwapSlot{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;border:1px dashed #8da8b84d;background:#091521;min-height:64px;text-align:right}
+.subSwapSlot.filled{border-style:solid}
+.subSwapOutSlot.filled{border-color:#e0604166;background:#2a12181a}
+.subSwapInSlot.filled{border-color:#2ee57a66;background:#0b2a221a}
+.subSwapSlot .mFace{width:48px;height:48px;flex:0 0 48px}
+.subSwapSlot .mFace .faceWrap,.subSwapSlot .mFace svg,.subSwapSlot .mFace img{width:48px;height:48px}
+.subSwapSlot .swapInfo{flex:1;min-width:0}
+.subSwapSlot .swapInfo b{display:block;font-size:13px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subSwapSlot .swapInfo small{display:block;font-size:10px;color:#91acbb;margin-top:2px}
+.subSwapSlot .swapEmpty{font-size:11.5px;color:#7895a7;line-height:1.7}
+.subSwapArrow{font-size:22px;color:#f5c542;line-height:1;text-shadow:0 0 14px #f5c54255}
+.subSwapMeta{font-size:10.5px;line-height:1.8;color:#a5bdcb;min-height:20px}
+.subSwapMeta .ok{color:#7dffb0;font-weight:700}
+.subSwapMeta .warn{color:#ffb066;font-weight:700}
+#matchOverlay .subDockV2 #subSelectionHint{font-size:11.5px;line-height:1.8;color:#a5bdcb}
+#matchOverlay .subDockV2 .subApplyBtn{width:100%;min-height:48px;margin:0;padding:12px 16px;border-radius:13px;font-size:14px;font-weight:800}
+#matchOverlay .subDockV2 .subApplyBtn:disabled{opacity:.55;cursor:not-allowed}
+#matchOverlay.isFinished .subDockListV2 .subCard{cursor:default;pointer-events:none}
+
+@media(max-width:1100px){
+  #matchOverlay .matchStage{grid-template-columns:minmax(0,1fr)}
+  #matchOverlay .matchStage>.stageMain,#matchOverlay .matchStage>.sideColumn{grid-column:1;grid-row:auto}
+  #matchOverlay .sideColumn .matchInsights .commentary{height:160px;min-height:160px;max-height:160px;flex:0 0 auto;overflow-y:auto}
+  .subDockGrid{grid-template-columns:minmax(0,1fr)}
+  .subSwapPanel{position:static;order:-1}
+}
+@media(max-width:560px){
+  #matchOverlay .sideColumn .matchStatsBar.msPanelV2{padding:13px!important}
+  .msHeadV2{grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr)}
+  .msDonutV2{width:80px;height:80px}
+  .msDonutCenter b{font-size:16px}
+  #matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msStatRow{grid-template-columns:32px minmax(0,1fr) 92px minmax(0,1fr) 32px;gap:6px;padding:7px 8px}
+  #matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msVal{font-size:15px}
+  #matchOverlay .sideColumn .matchStatsBar.msPanelV2 .msCenterLbl{font-size:10.5px}
+  .subDockV2 .subDockHead h3{font-size:19px}
+  .subDockListV2{max-height:280px!important}
+  .subDockListV2 .subCard .mFace{width:44px;height:44px;flex-basis:44px}
+  .subDockListV2 .subCard .mFace .faceWrap,.subDockListV2 .subCard .mFace svg,.subDockListV2 .subCard .mFace img{width:44px;height:44px}
+}
+
 </style>
 </head>
 <body>
@@ -2185,26 +2309,25 @@ input,button,select,textarea{font-family:inherit}
           <div><span class="eyebrow">MATCH STATS</span><h3>آمار مسابقه</h3></div>
           <span class="pulseLive"><i></i> LIVE</span>
         </div>
-        <div class="matchStatsBar card msPanel" aria-label="آمار مسابقه">
-          <div class="msHead">
-            <span class="msTeamTag msTagMe"><i class="msDot me"></i><span id="msMyName">—</span></span>
-            <div class="msDonut"><div class="msDonutRing" id="msPossFill"></div><span class="msBall">⚽</span></div>
-            <span class="msTeamTag msTagOpp"><span id="msOppName">—</span><i class="msDot opp"></i></span>
+        <div class="matchStatsBar card msPanel msPanelV2" aria-label="آمار مسابقه">
+          <div class="msHeadV2">
+            <div class="msTeamV2 msTeamMe"><i class="msDot me"></i><span id="msMyName">—</span></div>
+            <div class="msDonutV2"><div class="msDonutRing" id="msPossFill"></div><div class="msDonutCenter"><b id="msPossCenter">۵۰٪</b><small>مالکیت تو</small></div></div>
+            <div class="msTeamV2 msTeamOpp"><span id="msOppName">—</span><i class="msDot opp"></i></div>
           </div>
-          <div class="msRow2 msPossRow">
-            <span class="msVal msVMe" id="msPossMe">۵۰٪</span>
-            <span class="msCenterLbl">مالکیت توپ</span>
-            <span class="msVal msVOpp" id="msPossOpp">۵۰٪</span>
-          </div>
-          <div class="msRow2"><span class="msVal msVMe" id="msShotsMe">۰</span><span class="msBar"><i id="msShotsL"></i></span><span class="msCenterLbl">شوت‌ها</span><span class="msBar msBarR"><i id="msShotsR"></i></span><span class="msVal msVOpp" id="msShotsOpp">۰</span></div>
-          <div class="msRow2"><span class="msVal msVMe" id="msOnMe">۰</span><span class="msBar"><i id="msOnL"></i></span><span class="msCenterLbl">در چارچوب</span><span class="msBar msBarR"><i id="msOnR"></i></span><span class="msVal msVOpp" id="msOnOpp">۰</span></div>
-          <div class="msRow2"><span class="msVal msVMe" id="msCornersMe">۰</span><span class="msBar"><i id="msCornersL"></i></span><span class="msCenterLbl">کرنر</span><span class="msBar msBarR"><i id="msCornersR"></i></span><span class="msVal msVOpp" id="msCornersOpp">۰</span></div>
-          <div class="msRow2"><span class="msVal msVMe" id="msSavesMe">۰</span><span class="msBar"><i id="msSavesL"></i></span><span class="msCenterLbl">سیو</span><span class="msBar msBarR"><i id="msSavesR"></i></span><span class="msVal msVOpp" id="msSavesOpp">۰</span></div>
-          <div class="msRow2"><span class="msVal msVMe" id="msFoulsMe">۰</span><span class="msBar"><i id="msFoulsL"></i></span><span class="msCenterLbl">خطا</span><span class="msBar msBarR"><i id="msFoulsR"></i></span><span class="msVal msVOpp" id="msFoulsOpp">۰</span></div>
-          <div class="msRow2"><span class="msVal msVMe" id="msCardsMe">۰</span><span class="msBar"><i id="msCardsL"></i></span><span class="msCenterLbl">کارت</span><span class="msBar msBarR"><i id="msCardsR"></i></span><span class="msVal msVOpp" id="msCardsOpp">۰</span></div>
-          <div class="msRow2"><span class="msVal msVMe" id="msPassMe">۰٪</span><span class="msBar"><i id="msPassL"></i></span><span class="msCenterLbl">دقت پاس</span><span class="msBar msBarR"><i id="msPassR"></i></span><span class="msVal msVOpp" id="msPassOpp">۰٪</span></div>
-          <div class="msRow2"><span class="msVal msVMe" id="msOffsidesMe">۰</span><span class="msBar"><i id="msOffsidesL"></i></span><span class="msCenterLbl">آفساید</span><span class="msBar msBarR"><i id="msOffsidesR"></i></span><span class="msVal msVOpp" id="msOffsidesOpp">۰</span></div>
-          <div class="msRow2"><span class="msVal msVMe" id="msXgMe">۰</span><span class="msBar"><i id="msXgL"></i></span><span class="msCenterLbl">امید گلزنی</span><span class="msBar msBarR"><i id="msXgR"></i></span><span class="msVal msVOpp" id="msXgOpp">۰</span></div>
+          <div class="msPossSplit"><div class="msPossMeBar" id="msPossBarMe"></div><div class="msPossOppBar"></div></div>
+          <div class="msPossLabels"><span class="msVal msVMe" id="msPossMe">۵۰٪</span><span class="msPossLbl">مالکیت توپ</span><span class="msVal msVOpp" id="msPossOpp">۵۰٪</span></div>
+          <div class="msGroupLbl">⚔️ حمله</div>
+          <div class="msRow2 msStatRow"><span class="msVal msVMe" id="msShotsMe">۰</span><span class="msBar"><i id="msShotsL"></i></span><span class="msCenterLbl"><span class="msIco">🎯</span>شوت‌ها</span><span class="msBar msBarR"><i id="msShotsR"></i></span><span class="msVal msVOpp" id="msShotsOpp">۰</span></div>
+          <div class="msRow2 msStatRow"><span class="msVal msVMe" id="msOnMe">۰</span><span class="msBar"><i id="msOnL"></i></span><span class="msCenterLbl"><span class="msIco">🥅</span>در چارچوب</span><span class="msBar msBarR"><i id="msOnR"></i></span><span class="msVal msVOpp" id="msOnOpp">۰</span></div>
+          <div class="msRow2 msStatRow"><span class="msVal msVMe" id="msXgMe">۰</span><span class="msBar"><i id="msXgL"></i></span><span class="msCenterLbl"><span class="msIco">📈</span>امید گلزنی</span><span class="msBar msBarR"><i id="msXgR"></i></span><span class="msVal msVOpp" id="msXgOpp">۰</span></div>
+          <div class="msRow2 msStatRow"><span class="msVal msVMe" id="msCornersMe">۰</span><span class="msBar"><i id="msCornersL"></i></span><span class="msCenterLbl"><span class="msIco">🚩</span>کرنر</span><span class="msBar msBarR"><i id="msCornersR"></i></span><span class="msVal msVOpp" id="msCornersOpp">۰</span></div>
+          <div class="msGroupLbl">🛡️ دفاع و بازی</div>
+          <div class="msRow2 msStatRow"><span class="msVal msVMe" id="msSavesMe">۰</span><span class="msBar"><i id="msSavesL"></i></span><span class="msCenterLbl"><span class="msIco">🧤</span>سیو</span><span class="msBar msBarR"><i id="msSavesR"></i></span><span class="msVal msVOpp" id="msSavesOpp">۰</span></div>
+          <div class="msRow2 msStatRow"><span class="msVal msVMe" id="msPassMe">۰٪</span><span class="msBar"><i id="msPassL"></i></span><span class="msCenterLbl"><span class="msIco">🎩</span>دقت پاس</span><span class="msBar msBarR"><i id="msPassR"></i></span><span class="msVal msVOpp" id="msPassOpp">۰٪</span></div>
+          <div class="msRow2 msStatRow"><span class="msVal msVMe" id="msFoulsMe">۰</span><span class="msBar"><i id="msFoulsL"></i></span><span class="msCenterLbl"><span class="msIco">⚠️</span>خطا</span><span class="msBar msBarR"><i id="msFoulsR"></i></span><span class="msVal msVOpp" id="msFoulsOpp">۰</span></div>
+          <div class="msRow2 msStatRow"><span class="msVal msVMe" id="msCardsMe">۰</span><span class="msBar"><i id="msCardsL"></i></span><span class="msCenterLbl"><span class="msIco">🟨</span>کارت</span><span class="msBar msBarR"><i id="msCardsR"></i></span><span class="msVal msVOpp" id="msCardsOpp">۰</span></div>
+          <div class="msRow2 msStatRow"><span class="msVal msVMe" id="msOffsidesMe">۰</span><span class="msBar"><i id="msOffsidesL"></i></span><span class="msCenterLbl"><span class="msIco">🚫</span>آفساید</span><span class="msBar msBarR"><i id="msOffsidesR"></i></span><span class="msVal msVOpp" id="msOffsidesOpp">۰</span></div>
           <div class="msMomBlock"><span class="msCenterLbl">⚔️ برتری بازی</span><div class="msPair"><span class="muted">حریف</span><div class="momTrack"><div id="momFill"></div></div><span class="muted">تو</span></div></div>
         </div>
         <div class="commHead"><span class="liveDot"></span><span>گزارش لحظه‌به‌لحظه</span></div><div class="commentary" id="commentary" role="log" aria-label="رویدادهای مسابقه"></div>
@@ -2232,20 +2355,30 @@ input,button,select,textarea{font-family:inherit}
     </div>
     </div>
 
-    <section class="matchSubDock" aria-label="تعویض بازیکنان">
-      <div class="subDockHead"><div><span class="eyebrow">DUGOUT / SUBSTITUTIONS</span><h3>تعویض بازیکنان</h3><p>یک بازیکن بزرگ را از زمین انتخاب کن، سپس جایگزینش را از نیمکت انتخاب کن.</p></div><span class="subCount" id="subCount">۳ تعویض باقی مانده</span></div>
-      <div class="subDockSteps" dir="ltr">
-        <div class="subDockStep" dir="rtl">
-          <div class="subDockStepHead"><span class="subStepNum">۱</span><div><b>بازیکن خروجی</b><small>از سمت چپ، بازیکن داخل زمین را انتخاب کن</small></div></div>
-          <div id="subOutList" class="subList subDockList"></div>
+    <section class="matchSubDock subDockV2" aria-label="تعویض بازیکنان">
+      <div class="subDockHead">
+        <div><span class="eyebrow">DUGOUT / SUBSTITUTIONS</span><h3>مرکز تعویض بازیکنان</h3><p>از لیست راست بازیکن خروجی و از لیست چپ بازیکن ورودی را انتخاب کن؛ پیش‌نمایش تعویض در وسط نمایش داده می‌شود.</p></div>
+        <div class="subCountWrap"><span class="subCount" id="subCount">۳ تعویض باقی مانده</span><span class="subDots" id="subDots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+      </div>
+      <div class="subDockGrid">
+        <div class="subDockStep subStepOut">
+          <div class="subDockStepHead"><span class="subStepNum">۱</span><div><b>بازیکن خروجی</b><small>بازیکنان داخل زمین</small></div><span class="subStepCount" id="subOutCount"></span></div>
+          <div id="subOutList" class="subList subDockListV2"></div>
         </div>
-        <div class="subDockArrow" aria-hidden="true">→</div>
-        <div class="subDockStep" dir="rtl">
-          <div class="subDockStepHead"><span class="subStepNum">۲</span><div><b>بازیکن ورودی</b><small>از سمت راست، بازیکن نیمکت را انتخاب کن</small></div></div>
-          <div id="subInList" class="subList subDockList"></div>
+        <div class="subSwapPanel">
+          <div class="subSwapTitle">پیش‌نمایش تعویض</div>
+          <div class="subSwapSlot subSwapOutSlot" id="subSwapOut"></div>
+          <div class="subSwapArrow" aria-hidden="true">⇅</div>
+          <div class="subSwapSlot subSwapInSlot" id="subSwapIn"></div>
+          <div class="subSwapMeta" id="subSwapMeta"></div>
+          <span id="subSelectionHint">ابتدا بازیکن خروجی را از لیست راست انتخاب کن</span>
+          <button class="btn btnGreen subApplyBtn" id="applySubBtn" onclick="applySub()" disabled>بازیکن خروجی و ورودی را انتخاب کن</button>
+        </div>
+        <div class="subDockStep subStepIn">
+          <div class="subDockStepHead"><span class="subStepNum">۲</span><div><b>بازیکن ورودی</b><small>نیمکت ذخیره‌ها</small></div><span class="subStepCount" id="subInCount"></span></div>
+          <div id="subInList" class="subList subDockListV2"></div>
         </div>
       </div>
-      <div class="subDockFooter"><span id="subSelectionHint">ابتدا بازیکن خروجی را از سمت چپ انتخاب کن</span><button class="btn btnGreen" id="applySubBtn" onclick="applySub()" disabled>بازیکن خروجی و ورودی را انتخاب کن</button></div>
     </section>
 
   </div>
@@ -3614,14 +3747,17 @@ let subSel={out:null,in:null};
 function populateSubSelects(){renderSubCards()}
 function subCardHTML(p,side){
  const sel=subSel[side]===p.id;
- const metric=side==='out'?`🔋 ${fa(Math.round(p.fitness))} آمادگی`:`⭐ ${fa(p.rating)} امتیاز`;
  const fitPct=clamp(Math.round(p.fitness),0,100);
+ const fitTxt=fitPct>=80?'آماده':fitPct>=55?'نیمه‌آماده':'خسته';
  return `<button type="button" class="subCard ${sel?'sel':''}" onclick="selectSub('${side}',${p.id})" aria-pressed="${sel}" aria-label="${side==='out'?'خروج':'ورود'} ${p.name}">
    <span class="mFace">${faceHTML(p,myTeam())}</span>
-   <span class="subCardInfo"><span class="sn"><span class="shirtBadge">${fa(p.num||0)}</span>${p.name}</span><span class="sm">${positionTag(p.pos)}<span class="subMetric"> ـ ${metric} ـ ⚽ ${fa(p.goals)} گل</span></span><span class="subCardMeta">🔋 ${fa(Math.round(p.fitness))} · ⭐ ${fa(p.rating)}</span></span>
+   <span class="subCardInfo"><span class="sn"><span class="shirtBadge">${fa(p.num||0)}</span>${p.name}</span><span class="sm">${positionTag(p.pos)}<span class="subMetric">⭐ ${fa(p.rating)} · ⚽ ${fa(p.goals)} گل</span></span><span class="subFitWrap"><span class="subFitLbl">🔋 ${fa(fitPct)}٪ ـ ${fitTxt}</span><span class="sFit"><i style="width:${fitPct}%"></i></span></span></span>
    <span class="subSelectMark" aria-hidden="true">${sel?'✓':'+'}</span>
-   <span class="sFit"><i style="width:${fitPct}%"></i></span>
  </button>`;
+}
+function subSwapSlotHTML(p,label){
+ if(!p)return `<span class="swapEmpty">${label}</span>`;
+ return `<span class="mFace">${faceHTML(p,myTeam())}</span><span class="swapInfo"><b><span class="shirtBadge">${fa(p.num||0)}</span>${p.name}</b><small>${positionTag(p.pos)} · ⭐ ${fa(p.rating)} · 🔋 ${fa(Math.round(p.fitness))}٪</small></span>`;
 }
 function selectSub(side,id){
  if(!M||M.finished||M.skipMode)return;
@@ -3629,27 +3765,50 @@ function selectSub(side,id){
 }
 function renderSubCards(){
  const outL=$('subOutList'),inL=$('subInList');if(!outL||!inL||!M)return;
- outL.innerHTML=M.myXI.filter(p=>{if(!M.ents)return true;const e=M.ents.me.find(x=>x.p.id===p.id);return !e||!e.sentOff}).map(p=>subCardHTML(p,'out')).join('');
+ const outPlayers=M.myXI.filter(p=>{if(!M.ents)return true;const e=M.ents.me.find(x=>x.p.id===p.id);return !e||!e.sentOff});
+ outL.innerHTML=outPlayers.length?outPlayers.map(p=>subCardHTML(p,'out')).join(''):'<p class="muted" style="font-size:13px">بازیکنی در زمین نیست!</p>';
  const xiIds=new Set(M.myXI.map(p=>p.id));
  const bench=myTeam().players.filter(p=>!xiIds.has(p.id)&&!p.suspended&&!p.subbedOut).sort((a,b)=>b.rating-a.rating).slice(0,12);
  inL.innerHTML=bench.length?bench.map(p=>subCardHTML(p,'in')).join(''):'<p class="muted" style="font-size:13px">نیمکت خالیه!</p>';
+ const oc=$('subOutCount'),ic=$('subInCount');
+ if(oc)oc.textContent=fa(outPlayers.length)+' نفر';
+ if(ic)ic.textContent=fa(bench.length)+' نفر';
+ const outP=subSel.out!=null?M.myXI.find(p=>p.id===subSel.out):null;
+ const inP=subSel.in!=null?myTeam().players.find(p=>p.id===subSel.in):null;
+ const swapOut=$('subSwapOut'),swapIn=$('subSwapIn'),swapMeta=$('subSwapMeta');
+ if(swapOut){swapOut.innerHTML=subSwapSlotHTML(outP,'خروجی انتخاب نشده');swapOut.classList.toggle('filled',!!outP)}
+ if(swapIn){swapIn.innerHTML=subSwapSlotHTML(inP,'ورودی انتخاب نشده');swapIn.classList.toggle('filled',!!inP)}
+ if(swapMeta){
+   if(outP&&inP){
+     const samePos=outP.pos===inP.pos;
+     const dFit=Math.round(inP.fitness-outP.fitness);
+     swapMeta.innerHTML=samePos?`<span class="ok">✅ پست یکسان ـ ${POS_FA[outP.pos]||outP.pos}</span> · 🔋 ${dFit>=0?'+':''}${fa(dFit)}٪ آمادگی`:`<span class="warn">⚠️ پست متفاوت</span> ـ ${POS_FA[outP.pos]||outP.pos} ← ${POS_FA[inP.pos]||inP.pos} · 🔋 ${dFit>=0?'+':''}${fa(dFit)}٪ آمادگی`;
+   }else if(outP)swapMeta.textContent='حالا بازیکن ورودی را از لیست چپ انتخاب کن';
+   else if(inP)swapMeta.textContent='حالا بازیکن خروجی را از لیست راست انتخاب کن';
+   else swapMeta.textContent='هر دو بازیکن را انتخاب کن تا پیش‌نمایش اینجا نمایش داده شود';
+ }
  const btn=$('applySubBtn');
  if(btn){
-   const ok=subSel.out!=null&&subSel.in!=null;
+   const ok=outP&&inP;
    btn.disabled=!ok||M.finished||M.skipMode||M.subsUsed>=3;
-   if(ok){const o=M.myXI.find(p=>p.id===subSel.out);const i2=myTeam().players.find(p=>p.id===subSel.in);btn.textContent=`🔄 انجام تعویض: ${i2?i2.name:''} ← ${o?o.name:''}`}
-   else btn.textContent='ابتدا خروجی و ورودی را از کارت‌ها انتخاب کن';
+   if(ok)btn.textContent=`🔄 انجام تعویض: ${inP.name} ← ${outP.name}`;
+   else if(M.subsUsed>=3)btn.textContent='هر سه تعویض انجام شده!';
+   else btn.textContent='بازیکن خروجی و ورودی را انتخاب کن';
  }
  const hint=$('subSelectionHint');
  if(hint){
-   if(subSel.out==null)hint.textContent='ابتدا بازیکن خروجی را از سمت چپ انتخاب کن';
-   else if(subSel.in==null)hint.textContent='حالا بازیکن ورودی را از سمت راست انتخاب کن';
-   else{const o=M.myXI.find(p=>p.id===subSel.out),i2=myTeam().players.find(p=>p.id===subSel.in);hint.textContent=`✅ ${i2?i2.name:''} جایگزین ${o?o.name:''} می‌شود`}
+   if(subSel.out==null)hint.textContent='ابتدا بازیکن خروجی را از لیست راست انتخاب کن';
+   else if(subSel.in==null)hint.textContent='حالا بازیکن ورودی را از لیست چپ انتخاب کن';
+   else hint.textContent=`✅ ${inP?inP.name:''} جایگزین ${outP?outP.name:''} می‌شود`;
  }
  updateSubUI();
 }
 
-function updateSubUI(){const e=$('subCount');if(e&&M)e.textContent=`(${fa(3-(M.subsUsed||0))} تعویض باقی مونده)`}
+function updateSubUI(){
+ const e=$('subCount');if(e&&M)e.textContent=`${fa(3-(M.subsUsed||0))} تعویض باقی مانده`;
+ const dots=$('subDots');
+ if(dots&&M){const left=3-(M.subsUsed||0);dots.querySelectorAll('i').forEach((d,i)=>{d.className=i<left?'on':'used'})}
+}
 const stadiumArtwork=new Image();stadiumArtwork.src='assets/images/stadium-aerial.jpg';
 stadiumArtwork.addEventListener('load',()=>renderStadiumPreview());
 
@@ -4208,10 +4367,15 @@ function updateScoreboard(){
  const set=(id,v)=>{const el=e(id);if(el)el.textContent=v};
  const myName=teamById(M.homeIsMe?M.fx.home:M.fx.away),oppName=teamById(M.homeIsMe?M.fx.away:M.fx.home);
  set('msMyName',myName?myName.name:'تیم من');set('msOppName',oppName?oppName.name:'حریف');
- set('msPossMe',fa(pm)+'٪');set('msPossOpp',fa(100-pm)+'٪');
+ set('msPossMe',fa(pm)+'٪');set('msPossOpp',fa(100-pm)+'٪');set('msPossCenter',fa(pm)+'٪');
  const donut=e('msPossFill');if(donut)donut.style.background=`conic-gradient(#2ee57a 0 ${pm}%,#ff9f43 ${pm}% 100%)`;
+ const possBar=e('msPossBarMe');if(possBar)possBar.style.width=pm+'%';
+ const pmEl=e('msPossMe'),poEl=e('msPossOpp');
+ if(pmEl&&poEl&&pmEl.classList&&poEl.classList){pmEl.classList.toggle('lead',pm>=100-pm);poEl.classList.toggle('lead',100-pm>pm)}
  /* each stat row: my value grows a green bar leftwards, the opponent's an orange bar rightwards */
  const duo=(id,vm,vo,fmt)=>{fmt=fmt||(x=>fa(Math.round(x)));set(id+'Me',fmt(vm));set(id+'Opp',fmt(vo));
+  const meEl=e(id+'Me'),opEl=e(id+'Opp');
+  if(meEl&&opEl&&meEl.classList&&opEl.classList){meEl.classList.toggle('lead',vm>vo);opEl.classList.toggle('lead',vo>vm)}
   const t=(vm+vo)||1;const L=e(id+'L'),R=e(id+'R');
   const cap=v=>Math.max(6,Math.min(96,v));
   if(L)L.style.width=cap(vm/t*100)+'%';if(R)R.style.width=cap(vo/t*100)+'%';};
