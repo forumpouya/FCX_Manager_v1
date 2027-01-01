@@ -6,8 +6,11 @@ image supplied with the design request. The images are served locally; the match
 renderer also includes a procedural fallback if the stadium image cannot load.
 
 - `stadium-aerial.jpg`: night-time stadium backdrop and match/league section headers.
+- `stadium-epic.jpg`: dramatic floodlit arena artwork for the "ورزشگاه من" section header.
 - `training-ground.jpg`: training, squad, formation and dugout artwork.
 - `club-trophy.jpg`: career, transfers and club facilities artwork.
+- `manager-portrait.png`: illustrated manager avatar (career card + topbar coach chip).
+- `market-lens.png`: golden scouting magnifier badge for the transfer-market header.
 - `transfer-market-bg-v2.jpg`: current transfer-market page backdrop (scouting desk
   with a tactical tablet and the floodlit stadium behind the window). It replaces
   the oversized `transfer-market-bg.jpg`, which is kept only as an unused spare.
