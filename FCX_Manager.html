@@ -1183,12 +1183,13 @@ input,button,select,textarea{font-family:inherit}
 #sec-formation .formationPitchColumn,#sec-formation .formationSide{min-width:0}
 #sec-formation .formationSide{display:flex;flex-direction:column}
 #sec-formation .formationInfoCard{flex:1;margin-bottom:0!important}
-#sec-formation #pitchEl.pitch{aspect-ratio:16/10!important;border-radius:14px}
+#sec-formation #pitchEl.pitch{aspect-ratio:4/3.2!important;border-radius:14px}
 #sec-formation #pitchEl .token{width:76px}
 #sec-formation #pitchEl .token .faceBox{width:42px;height:42px}
 #sec-formation #pitchEl .token .faceBox svg{width:42px;height:48px}
-#sec-formation #pitchEl .token .tName{font-size:9px;padding:2px 3px}
+#sec-formation #pitchEl .token .tName{font-size:10px;padding:2px 4px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
 #sec-formation #pitchEl .token .tRate{font-size:10px;padding:1px 5px}
+#sec-formation #pitchEl .token .tEnergy{font-size:10px;padding:1px 5px}
 #sec-formation .formationHint{font-size:11px;margin-top:8px;line-height:1.7}
 #sec-formation .benchCard{margin-top:12px!important}
 #sec-formation .benchItem{flex-basis:126px}
@@ -1544,6 +1545,30 @@ input,button,select,textarea{font-family:inherit}
 .scorerRow.myStatRow{background:rgba(245,197,66,.10);border-right:3px solid rgba(245,197,66,.8);border-radius:10px;padding-right:8px}
 .statTabsCard{margin-bottom:14px;padding:12px 16px}
 
+/* Status foot: power chip with meter + tactic chip, compact */
+.statusPanel .statusFoot{margin-top:10px;padding-top:0;border-top:0}
+.sfChips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sfChip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:12px;color:var(--muted)}
+.sfChip b{color:var(--gold2);font-size:13px}
+.sfChip small{color:var(--muted);font-size:10px}
+.sfPower{border-color:rgba(245,197,66,.45);background:linear-gradient(140deg,rgba(245,197,66,.16),rgba(255,255,255,.05))}
+.sfPower b{color:var(--gold)}
+.sfMeter{width:64px;height:6px;border-radius:99px;background:rgba(0,0,0,.45);overflow:hidden;display:inline-block}
+.sfMeter i{display:block;height:100%;background:linear-gradient(90deg,#d99a16,#ffe08a);border-radius:99px}
+.sfStreak{border-color:rgba(255,138,138,.4);color:#ff8a8a}
+
+/* Scorers card: button hugs the bottom, aligned with the league-table card */
+#sec-dashboard .scorersCard{display:flex;flex-direction:column}
+#sec-dashboard .scorersCard #scorerList{flex:1 1 auto}
+#sec-dashboard .scorersCard .statsBtn{margin-top:auto;margin-bottom:0}
+
+/* Pitch tokens: out-of-position warning + energy badge (mirrors the rating badge) */
+.token .tEnergy{position:absolute;top:-7px;right:8px;background:linear-gradient(135deg,#5cff9d,#12b76a);color:#03240f;font-size:12px;font-weight:bold;border-radius:8px;padding:1px 6px;direction:ltr;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.token .tRate.tRateLow{background:#e03131;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.token .posWarn{position:absolute;bottom:-7px;right:8px;font-size:12px;line-height:1;background:#2b0b0b;border:1px solid #ff8a8a;color:#ffd0d0;border-radius:8px;padding:2px 5px;z-index:3}
+#sec-formation #pitchEl .token .tEnergy{background:linear-gradient(135deg,#5cff9d,#12b76a)}
+#sec-formation #pitchEl .token .posWarn{bottom:-6px;font-size:10px;padding:1px 4px}
+
 /* Formation page "وضعیت تیم" reuses the exact dashboard ring-gauge design via
    .statusPanel (4 rings: حمله / خط میانی / دفاع / آمادگی), kept compact. */
 .formationInfoCard .strengthHero{padding:9px 12px;border-radius:11px}
@@ -1553,17 +1578,20 @@ input,button,select,textarea{font-family:inherit}
 .formationInfoCard .strengthExplain{margin:8px 0 0;padding:6px 9px;font-size:9.5px;line-height:1.6}
 .formationInfoCard .statusPanel{margin-top:8px}
 
-/* ---- v18b: ticket widget, tactics slider, stadium layout ---- */
-.ticketWidget{display:flex;flex-direction:column;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 12px;min-width:176px}
-.twHead{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted)}
-.twHead b{color:var(--gold2);font-size:12.5px;white-space:nowrap}
-.twCells{display:flex;gap:3px;direction:rtl}
+/* ---- v18b: lives widget, tactics slider, stadium layout ---- */
+.topCluster{display:flex;align-items:stretch;gap:10px}
+.weekPill{display:flex;align-items:center;padding:0 18px;font-size:14px;border-radius:14px;white-space:nowrap}
+.weekPill b{color:var(--gold2)}
+.lifeWidget{display:flex;flex-direction:column;justify-content:center;gap:4px;background:linear-gradient(160deg,rgba(255,90,90,.14),rgba(255,255,255,.05));border:1px solid rgba(255,90,90,.45);border-radius:14px;padding:7px 12px;min-width:176px}
+.lwHead{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted)}
+.lwHead b{color:#ff8a8a;font-size:12.5px;white-space:nowrap}
+.lwCells{display:flex;gap:3px;direction:rtl}
 .tkCell{flex:1;height:12px;border-radius:3px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);transition:.3s}
-.tkCell.on{background:linear-gradient(180deg,#5cff9d,#12b76a);border-color:transparent;box-shadow:0 0 6px rgba(46,229,122,.5)}
-.twTimer{display:flex;align-items:center;gap:7px}
-.twTimerBar{flex:1;height:4px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}
-.twTimerBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5c542,#ffe08a);transition:width 1s linear}
-.twTimer span{font-size:9.5px;color:var(--muted);white-space:nowrap;min-width:88px;text-align:left}
+.tkCell.on{background:linear-gradient(180deg,#ff8a8a,#e03131);border-color:transparent;box-shadow:0 0 6px rgba(255,90,90,.55)}
+.lwTimer{display:flex;align-items:center;gap:7px}
+.lwTimerBar{flex:1;height:4px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}
+.lwTimerBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e03131,#ff8a8a);transition:width 1s linear}
+.lwTimer span{font-size:9.5px;color:var(--muted);white-space:nowrap;min-width:88px;text-align:left}
 .btnTicketTag{display:inline-block;background:rgba(0,0,0,.22);border-radius:8px;padding:1px 8px;font-size:11.5px;margin-right:6px;vertical-align:1px}
 .ticketNote{font-size:12px;color:var(--muted);text-align:center;margin-top:9px;line-height:1.8}
 .tacticSlider{display:flex;align-items:center;gap:7px;direction:ltr}
@@ -1665,19 +1693,18 @@ input,button,select,textarea{font-family:inherit}
   <main>
     <div class="topbar">
       <h2 id="pageTitle">🏠 داشبورد باشگاه</h2>
-      <div class="pills">
-        <span class="pill">📅 هفتهٔ <b id="topWeek">۱</b> از <span id="topTotal">۳۴</span></span>
-        <span class="pill">🎯 رتبهٔ لیگ: <b id="topPos">—</b></span>
-        <div class="ticketWidget" id="ticketWidget" title="هر بازی یک تیکت مصرف می‌کند؛ هر ۱ دقیقه یک تیکت شارژ می‌شود">
-          <div class="twHead"><span>🎟️ تیکت بازی</span><b id="topTickets">۱۰ از ۱۰</b></div>
-          <div class="twCells" id="ticketCells"></div>
-          <div class="twTimer"><div class="twTimerBar"><i id="ticketTimerFill"></i></div><span id="ticketTimerTxt">شارژ بعدی: ۶۰ ثانیه</span></div>
+      <div class="topCluster">
+        <span class="pill weekPill">📅 هفتهٔ <b id="topWeek">۱</b> از <span id="topTotal">۳۴</span></span>
+        <div class="lifeWidget" id="lifeWidget" title="هر بازی یک جون مصرف می‌کند؛ هر ۱ دقیقه یک جون شارژ می‌شود">
+          <div class="lwHead"><span>❤️ جون</span><b id="topTickets">۱۰ از ۱۰</b></div>
+          <div class="lwCells" id="ticketCells"></div>
+          <div class="lwTimer"><div class="lwTimerBar"><i id="ticketTimerFill"></i></div><span id="ticketTimerTxt">شارژ بعدی: ۶۰ ثانیه</span></div>
         </div>
+        <button class="coachChip" id="coachChip" onclick="showSection('career')" title="کارنامهٔ مربی ـ پروفایل من">
+          <span class="coachInfo"><b id="coachName">مدیر باشگاه</b><small>👑 کارنامهٔ مربی ـ مشاهدهٔ پروفایل</small></span>
+          <span class="coachAvatar" id="coachAvatar">م</span>
+        </button>
       </div>
-      <button class="coachChip" id="coachChip" onclick="showSection('career')" title="کارنامهٔ مربی ـ پروفایل من">
-        <span class="coachAvatar" id="coachAvatar">م</span>
-        <span class="coachInfo"><b id="coachName">مدیر باشگاه</b><small>👑 کارنامهٔ مربی ـ مشاهدهٔ پروفایل</small></span>
-      </button>
     </div>
 
     <!-- DASHBOARD -->
@@ -1697,7 +1724,7 @@ input,button,select,textarea{font-family:inherit}
       </div>
       <div class="grid2 dashStats">
         <div class="card"><h3>🏆 جدول لیگ (خلاصه)</h3><div id="miniTable"></div></div>
-        <div class="card"><h3>⚽ آقای گل‌های لیگ</h3><div id="scorerList"></div><button class="btnGhost btn" style="margin-top:12px;width:100%" onclick="openLeagueStats()">مشاهدهٔ آمار کامل بازیکنان 🏆</button></div>
+        <div class="card scorersCard"><h3>⚽ آقای گل‌های لیگ</h3><div id="scorerList"></div><button class="btnGhost btn statsBtn" onclick="openLeagueStats()">مشاهدهٔ آمار کامل بازیکنان 🏆</button></div>
       </div>
       <div class="grid2 trainRow dashTrain">
         <div class="card">
@@ -2386,13 +2413,25 @@ function autoXI(team,tactic){
  return xi;
 }
 function avg(arr){return arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:50}
+/* Slot positions of the active tactic, in the same order as bestXI/COORDS. */
+function slotPosOf(tactic){
+ const f=FORMATIONS[tactic]||FORMATIONS['4-3-3'];
+ const out=['GK'];
+ [['DF',f.def],['MF',f.mid],['FW',f.fwd]].forEach(([k,n])=>{for(let i=0;i<n;i++)out.push(k)});
+ return out;
+}
+const OUTPOS_PENALTY=0.7; /* playing out of position cuts the player's power by 30% */
 function teamStrengths(team,tactic,isMine,xiOverride){
  const xi=xiOverride||bestXI(team,tactic||'4-3-3');
- const xiR=xi.length?avg(xi.map(p=>p.rating)):60;
- const avgPos=(list,fn)=>list.length?avg(list.map(fn)):xiR;
- const att=avgPos(xi.filter(p=>p.pos==='FW'),p=>(p.st.sho+p.st.dri+p.st.pac)/3);
- const mid=avgPos(xi.filter(p=>p.pos==='MF'),p=>(p.st.pas+p.st.dri+p.st.def)/3);
- const def=avgPos(xi.filter(p=>p.pos==='DF'),p=>(p.st.def+p.st.phy)/2);
+ const slots=slotPosOf(tactic||'4-3-3');
+ const xiR=xi.length?avg(xi.map((p,i)=>p.rating*(slots[i]===p.pos?1:OUTPOS_PENALTY))):60;
+ const lineAvg=(key,fn)=>{
+   const vals=xi.map((p,i)=>slots[i]===key?fn(p)*(p.pos===key?1:OUTPOS_PENALTY):null).filter(v=>v!=null);
+   return vals.length?avg(vals):xiR;
+ };
+ const att=lineAvg('FW',p=>(p.st.sho+p.st.dri+p.st.pac)/3);
+ const mid=lineAvg('MF',p=>(p.st.pas+p.st.dri+p.st.def)/3);
+ const def=lineAvg('DF',p=>(p.st.def+p.st.phy)/2);
  const fitness=avg(xi.map(p=>p.fitness));
  let a=att,m=mid,d=def;
  if(isMine){a+=S.buff.att;m+=S.buff.team;d+=S.buff.def}
@@ -2606,7 +2645,7 @@ function updateTicketUI(){
  const fill=$('ticketTimerFill');if(fill)fill.style.width=(tk>=10?100:Math.round((1-sec/60)*100))+'%';
  document.querySelectorAll('.nextMatch .btnGreen').forEach(b=>{b.disabled=tk<=0;b.style.opacity=tk<=0?'.45':''});
  const note=$('ticketNote');
- if(note)note.innerHTML=`🎟️ این بازی <b>۱ تیکت</b> مصرف می‌کنه ـ الان <b class="gold">${fa(tk)} از ۱۰</b> تیکت داری${tk<10?` ـ شارژ بعدی: ${fa(sec)} ثانیه`:' ـ تیکت‌هات پر است'}${tk<=0?' ـ <b style="color:#ff8a8a">صبر کن تا تیکت شارژ بشه</b>':''}`;
+ if(note)note.innerHTML=`❤️ این بازی <b>۱ جون</b> مصرف می‌کنه ـ الان <b style="color:#ff8a8a">${fa(tk)} از ۱۰</b> جون داری${tk<10?` ـ شارژ بعدی: ${fa(sec)} ثانیه`:' ـ جون‌هات پر است'}${tk<=0?' ـ <b style="color:#ff8a8a">صبر کن تا جون شارژ بشه</b>':''}`;
 }
 function renderAll(){
  if(!S)return;
@@ -2617,7 +2656,6 @@ function renderAll(){
  $('sideManager').textContent='👤 '+S.manager;
  $('sideBudgetVal').textContent=fmtB(S.budget);
  $('topWeek').textContent=fa(Math.min(S.week,totalRounds()));$('topTotal').textContent=fa(totalRounds());
- $('topPos').textContent=S.week>1?fa(myPosition()):'—';
  renderDashboard();renderSquad();renderFormation();renderMarket();renderLeague();renderFixtures();renderStadiumCard();updateTopbarExtras();
  save();
 }
@@ -2703,7 +2741,7 @@ function renderDashboard(){
        <span class="pill">🛡️ دفاع تو: <b>${fa(myS.def)}</b> ـ حملهٔ حریف: <b>${fa(opS.att)}</b></span>
      </div>
      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
-       <button class="btn btnGreen" onclick="openMatch(false)" style="font-size:16px;padding:14px 34px">▶️ شروع بازی <span class="btnTicketTag">🎟️ −۱</span></button>
+       <button class="btn btnGreen" onclick="openMatch(false)" style="font-size:16px;padding:14px 34px">▶️ شروع بازی <span class="btnTicketTag">❤️ −۱</span></button>
      </div>
      <div class="ticketNote" id="ticketNote"></div>
      <p class="muted" style="font-size:12.5px;margin-top:10px">در بازی زنده می‌تونی وسط مسابقه تاکتیک رو از دفاعی به حمله‌ای تغییر بدی!</p>
@@ -2724,7 +2762,7 @@ function renderDashboard(){
  }
  const st=teamStrengths(me,S.tactic,true);
  const ringRow=[ringGauge('حمله',st.att,'#ff5a5a',RING_GRADS.att),ringGauge('خط میانی',st.mid,'#f5c542',RING_GRADS.mid),ringGauge('دفاع',st.def,'#4da3ff',RING_GRADS.def),ringGauge('آمادگی',st.fitness,'#2ee57a',RING_GRADS.fit)].join('');
- $('statusBars').innerHTML=`<div class="ringRow">${ringRow}</div><div class="statusFoot">قدرت کلی: <b>${fa(Math.round(st.ovr))}</b> · سیستم فعلی: <b>${fa(S.tactic)}</b> (${FORMATIONS[S.tactic].label})${S.streak>=2?` · 🔥 ${fa(S.streak)} برد پیاپی`:''}</div>`;
+ $('statusBars').innerHTML=`<div class="ringRow">${ringRow}</div><div class="statusFoot"><div class="sfChips"><span class="sfChip sfPower">💪 قدرت کلی <b>${fa(Math.round(st.ovr))}</b><i class="sfMeter"><i style="width:${Math.round(st.ovr)}%"></i></i></span><span class="sfChip sfTactic">📋 سیستم <b>${fa(S.tactic)}</b><small>${FORMATIONS[S.tactic].label}</small></span>${S.streak>=2?`<span class="sfChip sfStreak">🔥 ${fa(S.streak)} برد پیاپی</span>`:''}</div></div>`;
  // mini table
  const tbl=sortedTable();
  $('miniTable').innerHTML=`<table><tr><th>#</th><th style="text-align:right">تیم</th><th>بازی</th><th>برد</th><th>امتیاز</th></tr>${
@@ -2843,11 +2881,13 @@ function renderFormation(){
  const spots=COORDS[S.tactic];
  const pitch=$('pitchEl');
  pitch.querySelectorAll('.token').forEach(t=>t.remove());
+ const slotPos=slotPosOf(S.tactic);
  xi.forEach((p,i)=>{
    const [ac,dp]=spots[i]||[50,50];
+   const wrong=slotPos[i]!==p.pos;
    const d=document.createElement('div');
    d.className='token';d.style.left=clamp(6+(90-dp)*1.03,4,96)+'%';d.style.top=clamp(ac,5,95)+'%';d.dataset.idx=i;
-   d.innerHTML=`<div class="tRate">${fa(p.rating)}</div><div class="faceBox">${faceHTML(p,me)}</div><div class="tName"><span class="tNum">${fa(p.num)}</span>${p.name}</div>${positionTag(p.pos,'tokenRole')}${S.captainId===p.id?'<div class="capBadge">کاپیتان</div>':''}`;
+   d.innerHTML=`<div class="tRate${wrong?' tRateLow':''}">${fa(Math.round(p.rating*(wrong?OUTPOS_PENALTY:1)))}</div><div class="tEnergy" title="انرژی">${fa(Math.round(p.fitness))}</div><div class="faceBox">${faceHTML(p,me)}</div><div class="tName"><span class="tNum">${fa(p.num)}</span>${p.name}</div>${positionTag(p.pos,'tokenRole')}${wrong?'<span class="posWarn" title="خارج از پست تخصصی! قدرت ۳۰٪ کم شده">⚠️</span>':''}${S.captainId===p.id?'<div class="capBadge">کاپیتان</div>':''}`;
    d.dataset.drop='slot';d.onpointerdown=ev=>startSwapDrag(ev,d,{kind:'slot',idx:i});
    pitch.appendChild(d);
  });
@@ -3786,11 +3826,11 @@ function openMatch(quick){
  if(M)return;
  const fx=cupFxOverride||currentFixture();cupFxOverride=null;
  if(!fx||fx.played){toast('⚠️ مسابقه‌ای برای این هفته نیست');return}
- if((S.tickets||0)<=0){toast('🎟️ تیکتی برای شروع بازی نمونده! هر ۱ دقیقه یک تیکت شارژ می‌شه.');return}
+ if((S.tickets||0)<=0){toast('❤️ جونی برای شروع بازی نمونده! هر ۱ دقیقه یک جون شارژ می‌شه.');return}
  const wasFull=(S.tickets||0)>=10;
  S.tickets=Math.max(0,(S.tickets||0)-1);if(wasFull)S.ticketLastAt=Date.now();
  updateTicketUI();
- toast(`🎟️ یک تیکت مصرف شد ـ باقی‌مانده: ${fa(S.tickets)}`);
+ toast(`❤️ یک جون مصرف شد ـ باقی‌مانده: ${fa(S.tickets)}`);
  const me=myTeam(),opp=teamById(fx.home===S.myTeamId?fx.away:fx.home);
  const oppTactic=pick(Object.keys(FORMATIONS));
  const myStr=teamStrengths(me,S.tactic,true),opStr=teamStrengths(opp,oppTactic,false);
