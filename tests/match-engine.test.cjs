@@ -144,16 +144,15 @@ test('photo headers only use local artwork and the squad header stays photo free
  }
  // The squad header drops the AI-made backdrop on purpose: the player photos stay.
  const squad=html.slice(html.indexOf('id="sec-squad"')).split('</section>')[0];
- assert.match(squad,/class="sectionVisual noPhoto"/);
+ assert.match(squad,/class="sectionVisual noPhoto[^"]*"/);
  assert.doesNotMatch(squad,/class="sectionVisual[^]*?<img src="assets\/images\/[^"]+"/);
 });
 
-test('transfers market background uses the new high quality artwork',()=>{
+test('transfers market uses clean gradients instead of a photo backdrop',()=>{
  assert.ok(!html.includes("url('assets/images/transfer-market-bg.jpg')"),'the oversized market photo must be gone');
+ assert.ok(!html.includes("url('assets/images/transfer-market-bg-v2.jpg')"),'the market photo backdrop was dropped by user request');
  const rule=html.slice(html.lastIndexOf('#sec-transfers.marketPage{background')).split('}')[0];
- assert.ok(rule.includes("url('assets/images/transfer-market-bg-v2.jpg')"),'the market page needs the new artwork');
- assert.ok(rule.includes('linear-gradient'),'the artwork needs a dark readability overlay');
- assert.ok(fs.existsSync(require('node:path').join(__dirname,'../assets/images/transfer-market-bg-v2.jpg')),'the new market artwork must exist');
+ assert.ok(rule.includes('linear-gradient'),'the market page keeps a dark gradient background');
 });
 
 test('cards of 90+ players render on a purple background and 98+ are legendary red',()=>{

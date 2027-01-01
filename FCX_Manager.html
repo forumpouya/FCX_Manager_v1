@@ -876,7 +876,6 @@ input,button,select,textarea{font-family:inherit}
 #sec-transfers.marketPage{background:
   linear-gradient(180deg,rgba(6,18,27,.78) 0%,rgba(8,25,36,.86) 45%,rgba(5,14,21,.94) 100%),
   radial-gradient(760px 320px at 92% -10%,rgba(245,197,66,.13),transparent 62%),
-  url('assets/images/transfer-market-bg-v2.jpg') center/cover no-repeat;
   background-color:#0a1c27}
 #sec-transfers.marketPage .card{background:rgba(6,16,24,.88)}
 
@@ -1608,19 +1607,7 @@ input,button,select,textarea{font-family:inherit}
 .stadiumSettings{display:flex;flex-direction:column;min-width:0}
 .stadiumSettings .stadiumSettingsCard{flex:1 1 auto;display:flex;flex-direction:column}
 
-/* ---- v18c: power duel, fixture banner, market sticky head, manager card ---- */
-.powerDuel{display:flex;align-items:stretch;gap:10px;margin-top:14px;justify-content:center;flex-wrap:wrap}
-.pdSide{flex:1 1 190px;max-width:280px;display:flex;flex-direction:column;align-items:center;gap:5px;background:rgba(4,12,8,.55);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 14px}
-.pdMe{border-color:rgba(46,229,122,.5);background:linear-gradient(160deg,rgba(46,229,122,.14),rgba(4,12,8,.6))}
-.pdOpp{border-color:rgba(255,90,90,.5);background:linear-gradient(160deg,rgba(255,90,90,.13),rgba(4,12,8,.6))}
-.pdLabel{font-size:11.5px;color:var(--muted)}
-.pdSide b{font-size:26px;line-height:1;color:var(--gold2);text-shadow:0 2px 10px #0008}
-.pdOpp b{color:#ff9d9d}
-.pdBar{width:100%;height:7px;border-radius:99px;background:rgba(0,0,0,.5);overflow:hidden}
-.pdBar i{display:block;height:100%;background:linear-gradient(90deg,#12b76a,#5cff9d)}
-.pdBarOpp i{background:linear-gradient(90deg,#e03131,#ff8a8a)}
-.pdVs{align-self:center;font-weight:900;font-size:15px;color:var(--gold);background:rgba(0,0,0,.45);border:2px solid var(--gold);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-
+/* ---- v18c: fixture banner, market sticky head, manager card ---- */
 #sec-fixtures .fixturesVisual{min-height:96px;margin-bottom:14px;padding:12px 18px;position:sticky;top:8px;z-index:8;display:block;box-shadow:0 14px 30px rgba(0,0,0,.35)}
 .fxBannerInner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .fxNext{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -1661,6 +1648,25 @@ input,button,select,textarea{font-family:inherit}
 .coachAvatar img{width:100%;height:100%;object-fit:cover;display:block}
 .formLegend{margin-top:10px;font-size:12px;color:var(--muted)}
 .formLegend .formDot{margin:0 3px}
+
+/* ---- v18d: squad bar, crest sizing, dock slim, weeks grid 3 ---- */
+#sec-squad .sectionVisual{min-height:0;padding:9px 14px;margin-bottom:10px;position:sticky;top:8px;z-index:8;display:block;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+#sec-squad .sectionVisual .controls{position:relative;z-index:1;margin:0}
+.squadScroll{max-height:calc(100vh - 205px);overflow-y:auto;padding:2px 6px 0 0;scrollbar-width:thin;scrollbar-color:#3c7255 #0b1722}
+.squadScroll::-webkit-scrollbar{width:7px}
+.squadScroll::-webkit-scrollbar-thumb{background:#3c7255;border-radius:99px}
+.nextVs>div>div:first-child{display:flex;justify-content:center}
+.nextVs svg,.nextVs img{width:116px!important;height:auto!important}
+.tnStr{display:inline-flex;align-items:center;gap:5px;background:rgba(4,12,8,.55);border:1px solid rgba(245,197,66,.5);border-radius:99px;padding:3px 12px;margin-top:7px;font-size:11.5px;color:var(--gold2)}
+.tnStr b{font-size:14px;color:var(--gold)}
+#sec-fixtures .fxTeam img,#sec-fixtures .fxTeam svg{position:static!important;width:38px!important;height:38px!important;object-fit:contain!important;z-index:1;filter:none!important}
+#sec-fixtures .fixturesRounds{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1180px){#sec-fixtures .fixturesRounds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#sec-fixtures .fixturesRounds{grid-template-columns:minmax(0,1fr)}}
+#sec-formation .formationSystemsDock{margin-top:8px;padding:8px 10px}
+#sec-formation .formationDockHead{margin-bottom:5px}
+#sec-formation .formationDockHead h3{font-size:13.5px;margin:0}
+#sec-stadium .sectionVisual{min-height:74px}
 
 </style>
 </head>
@@ -1798,8 +1804,7 @@ input,button,select,textarea{font-family:inherit}
 
     <!-- SQUAD -->
     <section id="sec-squad" class="page">
-      <div class="sectionVisual noPhoto"><div><span class="eyebrow">THE FIRST TEAM</span><h3>ستاره‌هایت را بهتر بشناس</h3><p>ترکیب اصلی، استعدادهای جوان و جزئیات فنی هر بازیکن در یک نگاه.</p></div><span class="visualTag">SQUAD / PLAYER PROFILES</span></div>
-      <div class="controls">
+      <div class="sectionVisual noPhoto squadBar"><div class="controls">
         <input id="squadSearch" class="inp" type="text" placeholder="🔍 جستجوی بازیکن..." oninput="renderSquad()" style="flex:1;min-width:170px">
         <button class="filterBtn on" data-pf="ALL" onclick="setSquadFilter('ALL',this)">همه</button>
         <button class="filterBtn" data-pf="GK" onclick="setSquadFilter('GK',this)">دروازه‌بان</button>
@@ -1812,9 +1817,11 @@ input,button,select,textarea{font-family:inherit}
           <option value="age">سن (کم به زیاد)</option>
           <option value="goals">گل‌ها</option>
         </select>
-      </div>
+      </div></div>
+      <div class="squadScroll">
       <p class="muted" id="squadCount" style="font-size:13.5px"></p>
       <div class="squadGrid" id="squadGrid"></div>
+      </div>
     </section>
 
     <!-- FORMATION -->
@@ -1828,7 +1835,7 @@ input,button,select,textarea{font-family:inherit}
           </div>
           <p class="formationHint">💡 جایگاه‌ها ثابته؛ برای تعویض، بازیکن رو <b>بکش</b> و روی هم‌تیمی روی زمین یا روی نیمکت رها کن.</p>
           <div class="formationSystemsDock">
-            <div class="formationDockHead"><div><span class="eyebrow">SYSTEMS / FORMATIONS</span><h3>سیستم‌های پیشنهادی</h3></div></div>
+            <div class="formationDockHead"><h3>سیستم‌های پیشنهادی</h3></div>
             <div class="tacticSlider">
               <button class="sldBtn" onclick="slideTactics(-1)" aria-label="سیستم‌های قبلی">‹</button>
               <div class="tacticBtns" id="tacticBtns" tabindex="0" aria-label="سیستم‌های پیشنهادی ترکیب"></div>
@@ -2784,15 +2791,11 @@ function renderDashboard(){
    nextEl.innerHTML=`<div class="nextMatch">
      <div style="font-size:13px;color:var(--gold2);font-weight:bold">📅 هفتهٔ ${fa(S.week)} ـ ${jalaliRoundDate(S.week)} | لیگ برتر ایران | 🏟️ ورزشگاه ${isHome?stadiumNameOf(me):opp.stadium}</div>
      <div class="nextVs">
-       <div>${crestSVG(isHome?me:opp,84)}<div class="tn">${isHome?me.name:opp.name}</div><div class="muted" style="font-size:12.5px">قدرت: ${fa(Math.round((isHome?myS:opS).ovr))}</div></div>
+       <div>${crestSVG(isHome?me:opp,116)}<div class="tn">${isHome?me.name:opp.name}</div><div class="tnStr"><b>${fa(Math.round((isHome?myS:opS).ovr))}</b> امتیاز کلی</div></div>
        <div class="vsBadge">⚔️</div>
        <div>${crestSVG(isHome?opp:me,84)}<div class="tn">${isHome?opp.name:me.name}</div><div class="muted" style="font-size:12.5px">قدرت: ${fa(Math.round((isHome?opS:myS).ovr))}</div></div>
      </div>
-     <div class="powerDuel">
-       <div class="pdSide pdMe"><span class="pdLabel">💪 قدرت کلی تیمت</span><b>${fa(myS.ovr)}</b><i class="pdBar"><i style="width:${Math.round(myS.ovr)}%"></i></i></div>
-       <div class="pdVs">VS</div>
-       <div class="pdSide pdOpp"><span class="pdLabel">💪 قدرت کلی حریف</span><b>${fa(opS.ovr)}</b><i class="pdBar pdBarOpp"><i style="width:${Math.round(opS.ovr)}%"></i></i></div>
-     </div>
+
      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
        <button class="btn btnGreen" onclick="openMatch(false)" style="font-size:16px;padding:14px 34px">▶️ شروع بازی <span class="btnTicketTag">❤️ −۱</span></button>
      </div>
@@ -2805,9 +2808,9 @@ function renderDashboard(){
    nextEl.innerHTML+=`<div class="nextMatch" style="margin-top:14px;border:2px solid var(--gold)">
      <div style="font-size:13px;color:var(--gold2);font-weight:bold">🏆 ${CUP_STAGE_NAMES[cStage]} ـ جام حذفی ایران</div>
      <div class="nextVs">
-       <div>${crestSVG(me,72)}<div class="tn">${me.name}</div></div>
+       <div>${crestSVG(me,92)}<div class="tn">${me.name}</div></div>
        <div class="vsBadge">⚔️</div>
-       <div>${crestSVG(copp,72)}<div class="tn">${copp.name}</div><div class="muted" style="font-size:12.5px">قدرت: ${fa(copp.rating)}</div></div>
+       <div>${crestSVG(copp,92)}<div class="tn">${copp.name}</div><div class="tnStr"><b>${fa(copp.rating)}</b> امتیاز کلی</div></div>
      </div>
      <p class="muted" style="font-size:13px;line-height:1.9;margin-top:8px">بازی حذفی تک‌حذفیه! اگه ببری می‌ری مرحلهٔ بعد؛ اگه مساوی بشه، سرنوشت با ضربات پنالتی معلوم می‌شه. این بازی هفتهٔ لیگ رو جلو نمی‌بره.</p>
      <div style="text-align:center;margin-top:12px"><button class="btn btnGreen" onclick="openCupMatch()" style="font-size:15px;padding:12px 30px">🏆 شروع بازی جام</button></div>
@@ -2815,7 +2818,7 @@ function renderDashboard(){
  }
  const st=teamStrengths(me,S.tactic,true);
  const ringRow=[ringGauge('حمله',st.att,'#ff5a5a',RING_GRADS.att),ringGauge('خط میانی',st.mid,'#f5c542',RING_GRADS.mid),ringGauge('دفاع',st.def,'#4da3ff',RING_GRADS.def),ringGauge('آمادگی',st.fitness,'#2ee57a',RING_GRADS.fit)].join('');
- $('statusBars').innerHTML=`<div class="ringRow">${ringRow}</div><div class="statusFoot"><div class="sfChips"><span class="sfChip sfPower">💪 قدرت کلی <b>${fa(Math.round(st.ovr))}</b><i class="sfMeter"><i style="width:${Math.round(st.ovr)}%"></i></i></span><span class="sfChip sfTactic">📋 سیستم <b>${fa(S.tactic)}</b><small>${FORMATIONS[S.tactic].label}</small></span>${S.streak>=2?`<span class="sfChip sfStreak">🔥 ${fa(S.streak)} برد پیاپی</span>`:''}</div></div>`;
+ $('statusBars').innerHTML=`<div class="ringRow">${ringRow}</div><div class="statusFoot"><div class="sfChips"><span class="sfChip sfPower">⭐ امتیاز کلی <b>${fa(Math.round(st.ovr))}</b><i class="sfMeter"><i style="width:${Math.round(st.ovr)}%"></i></i></span><span class="sfChip sfTactic">📋 سیستم <b>${fa(S.tactic)}</b><small>${FORMATIONS[S.tactic].label}</small></span>${S.streak>=2?`<span class="sfChip sfStreak">🔥 ${fa(S.streak)} برد پیاپی</span>`:''}</div></div>`;
  // mini table
  const tbl=sortedTable();
  $('miniTable').innerHTML=`<table><tr><th>#</th><th style="text-align:right">تیم</th><th>بازی</th><th>برد</th><th>امتیاز</th></tr>${
@@ -2955,7 +2958,7 @@ function renderFormation(){
  const corT=[...xi].sort((a,b)=>b.st.pas-a.st.pas)[0];
  if(penT&&!S.penTakerId)S.penTakerId=penT.id;
  $('formationInfo').innerHTML=
-  `<div class="strengthHero"><div><span class="eyebrow">TEAM POWER</span><b>${fa(st.ovr)}</b><small>قدرت کلی ترکیب</small></div><span class="strengthTactic">${fa(S.tactic)}</span></div>
+  `<div class="strengthHero"><div><span class="eyebrow">TEAM POWER</span><b>${fa(st.ovr)}</b><small>امتیاز کلی ترکیب</small></div><span class="strengthTactic">${fa(S.tactic)}</span></div>
    <div class="statusPanel"><div class="ringRow">${ringGauge('حمله',st.att,'#ff5a5a',RING_GRADS.att)+ringGauge('خط میانی',st.mid,'#f5c542',RING_GRADS.mid)+ringGauge('دفاع',st.def,'#4da3ff',RING_GRADS.def)+ringGauge('آمادگی',st.fitness,'#2ee57a',RING_GRADS.fit)}</div></div>
    <p class="strengthExplain">🔋 آمادگی یعنی انرژی جسمانی بازیکنان؛ از ۰ تا ۱۰۰ است و در قدرت مؤثر تیم اثر دارد.</p>` +
   `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
