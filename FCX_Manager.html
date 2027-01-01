@@ -304,9 +304,6 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(600px 
 .matchStatsBar .msLbl{color:var(--muted);white-space:nowrap}
 .matchStatsBar .msVal{min-width:58px;font-weight:bold}
 .matchStatsBar .barTrack{flex:1}
-.momTrack{position:relative;flex:1;height:12px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
-.momTrack::after{content:'';position:absolute;left:50%;top:0;width:2px;height:100%;background:rgba(255,255,255,.5)}
-#momFill{height:100%;width:0;transition:all .4s ease}
 .speedRow{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .speedBtn{background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 15px;font-weight:bold;direction:ltr}
 .speedBtn.on{background:var(--gold);color:#231a02;border-color:var(--gold)}
@@ -730,7 +727,6 @@ input,button,select,textarea{font-family:inherit}
 #matchOverlay .matchInsights .msLbl{width:118px!important;font-size:10px!important}
 #matchOverlay .matchInsights .msVal{font-size:11px!important}
 #matchOverlay .matchInsights .msRow .muted{font-size:10px!important}
-#matchOverlay .matchInsights .momTrack{height:8px}
 
 #fullTimeBox .ftGrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 #fullTimeBox .ftStat{padding:9px 10px;border-radius:12px;background:linear-gradient(160deg,#10263a,#0a1622);border:1px solid #8daebc22;box-shadow:inset 0 1px 0 #ffffff0d}
@@ -1082,13 +1078,6 @@ input,button,select,textarea{font-family:inherit}
 #matchOverlay .sideColumn .matchStatsBar .msWide{grid-column:1/-1}
 #matchOverlay .sideColumn .matchStatsBar .msPossession{grid-column:1/-1;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}
 #matchOverlay .sideColumn .matchStatsBar .msPossession .msPair{grid-column:auto}
-.msPair{display:grid;grid-template-columns:auto minmax(30px,1fr) auto;align-items:center;gap:6px;min-width:0}
-.msPair .barTrack{height:6px;min-width:30px;background:#050e17}
-.msPair .barFill{background:linear-gradient(90deg,#2ea88d,#8ce8c5)}
-.msPair>.muted{font-size:8px!important;white-space:nowrap}
-#matchOverlay .sideColumn .matchStatsBar .msMomentum{grid-template-columns:1fr;gap:5px}
-#matchOverlay .sideColumn .matchStatsBar .msMomentum .msPair{grid-template-columns:auto minmax(30px,1fr) auto}
-#matchOverlay .sideColumn .matchStatsBar .msMomentum .momTrack{height:7px;min-width:30px;background:#050e17}
 #matchOverlay .sideColumn .matchInsights .commHead{border-top:1px solid #c5d9e31a;padding-top:10px;font-size:11px;color:#c9dde9}
 #matchOverlay .sideColumn .matchInsights .commentary{height:120px;min-height:120px;max-height:120px;flex:0 0 auto;overflow-y:auto;padding:8px;border-radius:10px;background:#08141f;font-size:10px;line-height:1.65}
 #matchOverlay .sideColumn .matchInsights .commentary .commItem{padding:7px 8px;margin-bottom:5px;font-size:10px;border-radius:8px}
@@ -1700,8 +1689,6 @@ input,button,select,textarea{font-family:inherit}
 .msBar{height:6px;border-radius:99px;background:#07111e;overflow:hidden}
 .msBar i{display:block;height:100%;width:0;margin-left:auto;background:linear-gradient(270deg,#12b76a,#5cff9d);border-radius:99px;transition:width .5s ease}
 .msBar.msBarR i{margin-left:0;background:linear-gradient(90deg,#e8590c,#ff9f43)}
-.msMomBlock{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:5px}
-#matchOverlay .sideColumn .matchStatsBar .msMomentum .momTrack{height:8px}
 /* shorter MATCH STATS + THE DUGOUT */
 .managerConsole,.matchInsights{padding:13px 15px!important}
 .consoleHeading,.matchInsights .insightHeading{margin-bottom:8px}
